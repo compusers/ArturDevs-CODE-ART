@@ -6,22 +6,35 @@
     {
       "id": "scene-01",
       "duration": 3,
-      "description": "Ilustración informativa original que representa el primer concepto narrado",
-      "visual_intent": "Explicar la idea mediante una escena, acción o diagrama significativo; el personaje aparece solo si aporta al contenido.",
+      "description": "Ilustración informativa original que representa el primer concepto narrado con un personaje generado para el tema.",
+      "visual_intent": "Explicar la idea mediante una escena o diagrama significativo con el personaje integrado.",
       "assets": {
         "horizontal": {
           "path": "scene-01-horizontal.png",
           "sha256": "",
           "origin": "generated-image",
-          "approved": false
+          "approved": false,
+          "visible_characters": [
+            "presenter-01"
+          ]
         },
         "vertical": {
           "path": "scene-01-vertical.png",
           "sha256": "",
           "origin": "generated-image",
-          "approved": false
+          "approved": false,
+          "visible_characters": [
+            "presenter-01"
+          ]
         }
       }
+    }
+  ],
+  "characters": [
+    {
+      "id": "presenter-01",
+      "name": "Personaje original de la producción",
+      "identity_source": "new-generated-character"
     }
   ]
 }

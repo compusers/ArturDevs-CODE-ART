@@ -1,6 +1,6 @@
 {
   "name": "ArturDevs CODE ART Direct",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "channel": "experimental",
   "workflow": "editorial-cinema",
   "stable_approved": false,
@@ -38,6 +38,20 @@
     "scene_generation": "fresh-per-production",
     "character_identity_reference": "characters/ahtziri.json",
     "character_identity_scope": "facial-features-only",
-    "fixed_presenter": false
+    "fixed_presenter": false,
+    "character_policy": {
+      "required": true,
+      "minimum_per_production": 1,
+      "applies_to": [
+        "promotional",
+        "informational",
+        "educational"
+      ],
+      "visible_in_each_requested_format": true,
+      "required_in_every_scene": false,
+      "generate_new_character_if_unspecified": true,
+      "ahtziri_profile_required_when_requested": true,
+      "verification": "visual-review"
+    }
   }
 }

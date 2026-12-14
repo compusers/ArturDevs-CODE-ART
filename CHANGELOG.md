@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.1 — Editorial Cinema (experimental)
+
+- Presencia obligatoria de al menos un personaje generado para cada videoclip promocional, informativo o educativo, visible en cada formato solicitado.
+- Identidad coherente entre planos y formatos, sin exigir un presentador fijo ni su aparición en todas las escenas.
+- Lectura obligatoria de la ficha facial JSON de Ahtziri cuando se solicite ese personaje; no recuperar locaciones ni poses históricas.
+- Revisión perceptual previa al render y metadatos ilustrativos de personajes en el manifiesto; sin modificar el validador estructural.
+
 ## 0.5.0 — Editorial Cinema (experimental)
 
 - Dirección artística informativa y publicitaria determinada por el guion; nuevos activos generados para cada producción, sin reutilización de locaciones, imágenes o poses históricas.

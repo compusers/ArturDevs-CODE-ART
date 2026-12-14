@@ -34,3 +34,9 @@
 - Inspección de tres muestras visuales por cada uno de seis videos externos (18 fotogramas), con duraciones aproximadas de 38, 80, 67, 73, 29 y 66 s. Se observaron escenas narrativas, objetos y escenarios estilizados, comparaciones, cortes explicativos y personajes de estilos variados. Se contrastó con las primeras imágenes de los GIF de memoria humana y Ahtziri. No se replican sus activos ni se infiere su tecnología interna.
 - Auditoría del árbol activo de 0.4.0: 14 archivos de texto/código, sin imágenes, locaciones o mallas binarias. Se reemplazan las reglas artísticas activas, se añade una ficha facial textual y se conserva el historial sin reescribirlo. Los archivos antiguos fuera del repositorio no se incorporan.
 - El validador visual y su suite se conservan sin modificación; el identificador técnico de manifiesto generative-cinema se mantiene por compatibilidad. Las pruebas históricas no constituyen una certificación del nuevo comportamiento generativo. No se generaron imágenes o videos nuevos en esta revisión, ni se consumieron créditos. Queda pendiente la prueba de producción completa en un chat independiente y la validación perceptual de identidad facial.
+
+## Direct 0.5.1 — Presencia de personajes
+
+- Contrato editorial: al menos un personaje visible en las imágenes de cada formato de toda producción promocional, informativa o educativa. Ahtziri requiere lectura de su ficha facial JSON antes de generar imágenes.
+- Se conservan la salida dual, el protocolo de audio, la aprobación visual y la prohibición de rigs y activos históricos. El manifiesto de ejemplo documenta personajes visibles; su presencia debe comprobarse por inspección visual.
+- Alcance documental y de configuración. No se modifican el validador estructural, su suite ni la ficha facial. No se ejecuta una nueva producción audiovisual ni se generan imágenes o narraciones en esta revisión.
