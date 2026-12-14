@@ -1,9 +1,8 @@
 {
   "name": "ArturDevs CODE ART Direct",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "channel": "experimental",
-  "engine_version": "1.0.0-rc.25",
-  "workflow": "generative-cinema",
+  "workflow": "editorial-cinema",
   "stable_approved": false,
   "outputs": [
     {
@@ -27,12 +26,18 @@
     "manifest_schema": 1
   },
   "visual": {
-    "default_style": "generative-cinema",
+    "default_style": "editorial-cinema",
     "generated_scene_images_required": true,
     "approval_required_before_render": true,
     "independent_compositions": true,
     "skeletal_animation_default": false,
     "manifest_schema": 1,
-    "validator": "tools/visual_gate.py"
+    "validator": "tools/visual_gate.py",
+    "manifest_style": "generative-cinema",
+    "historical_assets_allowed": false,
+    "scene_generation": "fresh-per-production",
+    "character_identity_reference": "characters/ahtziri.json",
+    "character_identity_scope": "facial-features-only",
+    "fixed_presenter": false
   }
 }

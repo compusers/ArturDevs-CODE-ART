@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "ahtziri",
+  "name": "Ahtziri",
+  "kind": "fictional-brand-character",
+  "identity_scope": "facial-features-only",
+  "language": "es-MX",
+  "face": {
+    "shape": "ovalada, mentón suavemente definido",
+    "eyes": "grandes, almendrados, marrones, mirada expresiva",
+    "eyebrows": "castañas oscuras, definidas y ligeramente arqueadas",
+    "nose": "pequeña a mediana, contorno delicado",
+    "lips": "definidos, sonrisa cálida; tono rojizo cuando encaje en la escena",
+    "complexion": "tono cálido claro a medio"
+  },
+  "hair_reference": {
+    "color": "castaño",
+    "texture": "ondulada",
+    "length": "largo",
+    "note": "Referencia de continuidad complementaria, no impone peinado fijo."
+  },
+  "presentation": "mujer adulta, expresiva y profesional",
+  "voice": {
+    "provider": "ElevenLabs",
+    "preferred": "Ingrid - Natural & Soft",
+    "language": "es-MX",
+    "reuse_user_supplied_audio": true
+  },
+  "variable_per_production": [
+    "vestuario",
+    "accesorios",
+    "peinado",
+    "expresión",
+    "pose completa",
+    "encuadre",
+    "iluminación",
+    "escenario",
+    "estilo de ilustración adecuado al contenido"
+  ],
+  "generation": {
+    "use_as_text_reference": true,
+    "require_previous_image": false,
+    "reuse_historical_assets": false,
+    "skeletal_animation": false,
+    "generate_fresh_scenes": true,
+    "keep_facial_identity_consistent": true,
+    "review_required": true
+  },
+  "notes": "Ficha textual descriptiva de la caricatura de referencia. No contiene fotografía, imagen de pose, locación ni malla. No garantiza coincidencia facial exacta; validar continuidad con las imágenes generadas en cada producción."
+}

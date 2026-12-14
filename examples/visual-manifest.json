@@ -6,7 +6,8 @@
     {
       "id": "scene-01",
       "duration": 3,
-      "description": "Presentación del personaje en el entorno narrativo",
+      "description": "Ilustración informativa original que representa el primer concepto narrado",
+      "visual_intent": "Explicar la idea mediante una escena, acción o diagrama significativo; el personaje aparece solo si aporta al contenido.",
       "assets": {
         "horizontal": {
           "path": "scene-01-horizontal.png",

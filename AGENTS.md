@@ -1,6 +1,8 @@
-# CODE ART Direct 0.4.0
-Leer SKILL.md y references/GENERATIVE-CINEMA.md antes de elegir una técnica de producción. El estilo predeterminado es Generative Cinema: imágenes neuronales por plano en ambos formatos, con poses completas, identidad aprobada y locaciones narrativas. No sustituirlas por iconos, fondos abstractos o animaciones esqueléticas salvo petición explícita. No depender del motor rc.25 para el arte.
+# CODE ART Direct 0.5.0
+Leer SKILL.md y references/GENERATIVE-CINEMA.md antes de elegir recursos. El guion determina el estilo y las imágenes originales por plano. No reutilizar imágenes, locaciones, diseños, poses, mallas ni fichas gráficas de producciones anteriores. No usar rigs esqueléticos o deformaciones corporales. Los personajes no son presentadores obligatorios.
 
-Presentar guion, imágenes reales y enlaces de narración en una etapa agrupada. No renderizar máster final sin aprobación visual y audio requerido; un audio ya adjunto no equivale a aprobación. Aplicar references/AUDIO-HANDOFF.md, conservar la voz y evitar duplicar créditos. Verificar con tools/visual_gate.py y revisión visual; no fabricar declaraciones de aprobación u origen.
+Si se solicita Ahtziri, usar characters/ahtziri.json únicamente como referencia facial textual; generar nuevas ilustraciones adaptadas al contenido. No buscar antiguos activos del personaje. Una nueva referencia facial expresamente proporcionada puede usarse en la producción en curso. No imponer vestuario, ambiente ni estilo de otra producción.
 
-Exportar horizontal y vertical con reloj y mezcla compartidos, composiciones independientes, decodificación completa y fuentes cuando sea posible. Priorizar activos aprobados y resultado artístico; documentar bloqueos. Conservar motores históricos como opcionales. No publicar recursos privados, claves ni URLs firmadas; no incorporar GitHub Actions sin autorización.
+Presentar guion, imágenes reales de ambos formatos y enlaces de audio en una aprobación agrupada. No renderizar el máster final sin aprobación visual y audio requerido. Aplicar references/AUDIO-HANDOFF.md; reutilizar pistas y no duplicar créditos. Usar tools/visual_gate.py como verificación estructural y efectuar revisión artística.
+
+Exportar dos MP4 con composición independiente y reloj/audio comunes, verificar los archivos y entregar fuentes cuando existan. No publicar activos privados, claves ni URLs firmadas. No incorporar GitHub Actions sin autorización.

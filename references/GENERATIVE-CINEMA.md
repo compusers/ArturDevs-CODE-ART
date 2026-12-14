@@ -1,23 +1,28 @@
-# Dirección artística — Generative Cinema
+# Dirección artística — Editorial Cinema
 
-## Estética de referencia
-Dos familias visuales sirven como guía, no como plantillas rígidas:
-- Educación: personaje ilustrado expresivo en entorno narrativo con iluminación azul/violeta, diagramas luminosos, objetos reconocibles, jerarquía tipográfica y énfasis por color. Ejemplo: memoria humana, atención, codificación, hipocampo, memoria de trabajo, consolidación y recuperación. Verificar la exactitud conceptual.
-- Publicidad con Ahtziri: caricatura semirrealista limpia, cabello castaño ondulado, blusa institucional blanca, pantalón negro, accesorios dorados; campus luminoso y aula detallada, sombras de contacto y perspectiva natural. Respetar el arte de identidad autorizado en lugar de reemplazarlo por una descripción cuando esté disponible. Si el personaje debe hablar, representar poses y expresiones coherentes; no simular sincronización labial sin evidencia.
-En ambos casos, la ilustración es el contenido principal, no una decoración de un fondo de iconos.
+## Principio
+La imagen cuenta una parte concreta de la historia. Crear una familia visual original para cada encargo. No anclar la producción a escenarios o diseños históricos, no introducir presentadores en todos los planos ni repetir una misma imagen con movimientos artificiales. Las ilustraciones explicativas pueden contener elementos informativos integrados, con una jerarquía clara y suficiente contraste. El estilo se adapta al tema y no al personaje.
 
-## Receta de generación
-1. Desglosar el guion en planos con propósito. Como punto de partida, 6–10 planos para 30–45 s, adaptados al audio. Seleccionar pose, cámara, acción, ambiente, expresión y foco.
-2. Construir una ficha de continuidad de personajes, vestuario, paleta, locación y perspectiva. Adjuntar referencias aprobadas al generador si la herramienta lo permite; no inventar un archivo o referencia inaccesible.
-3. Para cada plano generar una ilustración horizontal y una vertical, con dirección de cámara y distribución propias. Para una acción continua generar poses completas adicionales con referencias compartidas, no cortar o deformar miembros. Mantener encuadres legibles y zonas seguras para subtítulos/CTA; evitar marcas, texto inventado o elementos no solicitados.
-4. Generar imágenes completas y limpias, preferentemente sin subtítulos incorporados. Si el arte requiere un rótulo, verificar ortografía e identidad. Usar un contacto solo para revisión, conservar cada imagen separada a resolución suficiente. No estirar imágenes ni recortar un formato para fabricar el otro.
-5. Mostrar las imágenes de ambos formatos y el guion al usuario junto con el audio o su enlace real. Solicitar aprobación agrupada. El audio adjunto no permite omitir esta aprobación. Guardar nombres, secuencia, hashes y estado. Si falta el generador, informar el bloqueo y conservar el guion; no sustituir silenciosamente por motion graphics.
-6. Tras la aprobación, componer los recursos mediante movimientos de cámara y efectos suaves, parallax solo con capas coherentes, transiciones y elementos animados útiles. Mantener fidelidad a las poses aprobadas. Animar diagramas u objetos con código si complementan la narración. No utilizar rig esquelético de personaje salvo instrucción explícita. No llamar animación de personaje a un fundido entre poses. Revisar fotogramas intermedios y eliminar interpolaciones que deformen caras o manos.
+## Recursos de lenguaje audiovisual
+- Escena narrativa: representar una situación y su entorno, con objetos significativos y profundidad.
+- Explicación visual: corte de una estructura, comparación antes/después, escala o representación de un mecanismo, con elementos y rótulos precisos.
+- Ilustración de concepto: metáfora visual, detalles y símbolos integrados en una composición expresiva.
+- Personaje: expresiones y poses completas generadas en contexto; alternar primeros planos, planos medios y escenas sin personaje.
+- Texto: títulos breves y énfasis sincronizado; rótulos, subtítulos y CTA legibles. No hacer del texto flotante o de los iconos genéricos toda la escena.
+
+La referencia educativa sobre memoria humana aporta un principio útil: convertir ideas abstractas en objetos y diagramas comprensibles, integrados con un personaje expresivo y una composición de alto impacto. No prescribe su paleta, fondo, protagonista ni diseño para otros temas. Las muestras externas ofrecen variedad de técnicas —ilustración narrativa, cómic, composición tridimensional estilizada, cortes explicativos y comparaciones—, no una plantilla a copiar.
+
+## Receta
+1. Desglosar la narración en unidades de significado. Proponer planos nuevos que representen la acción o el concepto; evitar que todas las frases se ilustren con la misma pose del presentador. Adaptar cantidad y duración de planos al contenido y al audio, no imponer un número fijo.
+2. Establecer continuidad específica de la producción: estilo, paleta, personajes, diseño de objetos y ambientes cuando proceda. Si se pide Ahtziri, consultar characters/ahtziri.json para facciones; generar sus imágenes nuevamente. No reutilizar escenarios, renders, fichas gráficas o poses históricas. Una nueva referencia facial del usuario es válida para el encargo si se solicita expresamente.
+3. Generar las ilustraciones individuales mediante el proveedor neuronal realmente disponible, en 16:9 y 9:16 independientes. Preferir resolución suficiente para el encuadre final. Componer de forma intencional zonas seguras y textos informativos. Revisar exactitud del contenido, ortografía, identidad y anatomía.
+4. Presentar las imágenes reales de ambos formatos para aprobación agrupada con guion y narración. Conservar cada original; un contacto es una herramienta de revisión, no un máster. No avanzar al render sin aprobación visual.
+5. Componer con cámara, objetos, diagramas, luz, partículas, texto, transiciones y, si hay capas coherentes, parallax. Usar poses completas nuevas cuando cambie la acción; no usar articulaciones, recortes del personaje o deformaciones de su cuerpo. No confundir fundidos o interpolaciones con animación corporal continua. Dar prioridad al significado de cada plano y a la cadencia del audio.
 
 ## Contrato de activos
-Crear un manifiesto JSON con schema=1, style=generative-cinema, approval=pending o approved, scenes (id, duration en segundos, assets.horizontal y assets.vertical). Cada recurso tiene path relativo a la carpeta de activos, sha256 calculado del archivo, origin=generated-image y approved booleano. Conservar también prompt, proveedor/identificador no secreto, identidad y notas de composición si están disponibles. Cambiar approval solo tras una aprobación real del usuario; actualizar hashes y pedir nueva aprobación si se altera una imagen.
+Crear un manifiesto JSON con schema=1, style=generative-cinema (identificador técnico conservado por compatibilidad), approval=pending o approved, y scenes (id, duration en segundos, assets.horizontal y assets.vertical). Cada recurso declara path relativo, sha256, origin=generated-image y approved booleano. Registrar también la intención informativa del plano, el prompt y el identificador no secreto de la generación cuando se disponga. Conservar los activos de esta producción por separado de la metodología pública. Cambiar approval solo con evidencia de aprobación del usuario.
 
-Ejecutar `python tools/visual_gate.py manifest.json --assets assets` con Python 3.10+ y Pillow. El validador comprueba archivos, tamaño, aspecto, aprobación declarada e integridad. No puede verificar si una imagen fue generada por IA, si la persona aprobó realmente el arte, ni si la imagen es atractiva. Esas comprobaciones son responsabilidad del director y del usuario. Las declaraciones falsas no son válidas.
+Ejecutar `python tools/visual_gate.py manifest.json --assets assets` con Python 3.10+ y Pillow. El validador comprueba estructura, archivos, aspecto, hashes y aprobación declarada; no reconoce caras, calidad artística, procedencia neuronal, ni verifica por sí mismo la decisión humana. Si no está disponible, aplicar comprobaciones equivalentes. No declarar aprobado ni generado un activo sin evidencia.
 
 ## Salida
-Dos composiciones independientes, una pista de audio maestra, MP4 H.264/AAC. Mantener sincronía con la narración original. El renderizador puede ser local o adaptado a las herramientas del anfitrión. Las imágenes no son el entregable final: la aprobación precede al render. Los activos de referencia privados no forman parte de la publicación pública.
+Dos composiciones independientes, una narración maestra, MP4 H.264/AAC. Mantener duración y reloj comunes. La producción de imágenes y la ejecución del render dependen de las herramientas disponibles.

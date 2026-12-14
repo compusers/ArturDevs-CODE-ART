@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — Editorial Cinema (experimental)
+
+- Dirección artística informativa y publicitaria determinada por el guion; nuevos activos generados para cada producción, sin reutilización de locaciones, imágenes o poses históricas.
+- Ficha de facciones de Ahtziri en JSON sin fotografía ni plantilla gráfica; vestuario, pose, ambiente y estilo adaptables.
+- Retirada de las referencias a escenarios fijos y del uso de rigs de personaje en las instrucciones activas.
+- Mantiene aprobación visual, narración ElevenLabs, contrato estructural y salida dual de la versión anterior.
+
 ## 0.4.0 — Generative Cinema (experimental)
 
 - Imágenes neuronales completas obligatorias por defecto, encuadres independientes y poses coherentes; rigs históricos optativos.

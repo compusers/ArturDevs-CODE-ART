@@ -1,26 +1,28 @@
 # ArturDevs CODE ART Direct
 
-**Una instrucción, imágenes aprobadas, dos videos.**
+**Una instrucción, ilustraciones informativas originales, dos videos.**
 
-Direct 0.4.0 — Generative Cinema. Metodología audiovisual experimental con generación neuronal de escenas como punto de partida y composición programática como etapa posterior.
+Direct 0.5.0 — Editorial Cinema. Metodología audiovisual experimental que desarrolla el lenguaje visual a partir del guion, no de una biblioteca de escenas preestablecidas.
 
 ## Uso
 
-1. Leer [SKILL.md](SKILL.md) y [guía visual](references/GENERATIVE-CINEMA.md).
-2. Solicitar un videoclip mediante una instrucción breve.
-3. La IA desarrolla guion, poses completas, ilustraciones por plano en horizontal y vertical y narración de ElevenLabs. Presenta imágenes reales y enlaces de audio.
-4. Aprobar imágenes y adjuntar la pista si la transferencia automática no está disponible ([protocolo](references/AUDIO-HANDOFF.md)).
-5. Validar activos, sincronizar escenas y exportar dos MP4 independientes (1920×1080 y 1080×1920, 30 FPS por defecto). No usar iconos o rigs de personaje como sustitutos de la ilustración solicitada.
+1. Leer [SKILL.md](SKILL.md) y [guía artística](references/GENERATIVE-CINEMA.md).
+2. Solicitar un videoclip informativo o publicitario mediante una instrucción breve.
+3. Generar imágenes originales por plano en ambos formatos, guion y narración. En caso de Ahtziri, usar [su ficha facial JSON](characters/ahtziri.json) como única referencia persistente. No usar antiguas locaciones ni articulaciones.
+4. Revisar y aprobar las ilustraciones; adjuntar la narración si hace falta, conforme al [protocolo](references/AUDIO-HANDOFF.md).
+5. Componer y sincronizar las escenas con el audio. Entregar MP4 horizontal 1920×1080 y vertical 1080×1920, 30 FPS por defecto, con control de calidad.
 
 ## Validación visual
+
 Python 3.10+ y Pillow:
 ```sh
 python tools/visual_gate.py manifest.json --assets assets
 python -m unittest discover -s tests -v
 ```
-Consultar [ejemplo de manifiesto](examples/visual-manifest.json). La aprobación humana y revisión artística siguen siendo necesarias.
+Consultar el [manifiesto de ejemplo](examples/visual-manifest.json). La validación estructural no sustituye la revisión humana.
 
 ## Distribución
-Este repositorio contiene la metodología ligera, su guía de arte y el validador visual. El motor completo rc.25 y biblioteca privada de activos no se encuentran publicados. El render puede usar un compositor compatible que consuma los activos aprobados; el generador neuronal depende del anfitrión. No es un modelo entrenado ni instala herramientas. La distribución completa de Direct 0.3.0 es un paquete separado. No se declara una versión estable. El informe [QA](QA.md) distingue pruebas históricas y actuales.
 
-[Historial](CHANGELOG.md) · [Seguridad](SECURITY.md)
+La publicación activa contiene instrucciones, una ficha textual de identidad, contrato visual y pruebas; no distribuye imágenes históricas, locaciones, rigs ni el motor rc.25. Los paquetes experimentales anteriores son históricos y no son fuentes de activos para el flujo vigente. No constituye un modelo entrenado ni instala herramientas. La producción requiere un anfitrión con generador de imágenes y renderizador compatible. No se declara versión estable.
+
+[Historial](CHANGELOG.md) · [QA](QA.md) · [Seguridad](SECURITY.md)
