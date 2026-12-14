@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "style": "generative-cinema",
+  "approval": "pending",
+  "scenes": [
+    {
+      "id": "scene-01",
+      "duration": 3,
+      "description": "Presentación del personaje en el entorno narrativo",
+      "assets": {
+        "horizontal": {
+          "path": "scene-01-horizontal.png",
+          "sha256": "",
+          "origin": "generated-image",
+          "approved": false
+        },
+        "vertical": {
+          "path": "scene-01-vertical.png",
+          "sha256": "",
+          "origin": "generated-image",
+          "approved": false
+        }
+      }
+    }
+  ]
+}

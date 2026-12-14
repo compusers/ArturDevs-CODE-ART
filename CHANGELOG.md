@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — Generative Cinema (experimental)
+
+- Imágenes neuronales completas obligatorias por defecto, encuadres independientes y poses coherentes; rigs históricos optativos.
+- Aprobación visual agrupada antes del render, incluso con audio adjunto.
+- Guía artística, manifiesto y validador de integridad visual; sin sustitución silenciosa por iconos.
+- Se conserva la transferencia ElevenLabs y la salida doble. La biblioteca histórica permanece fuera de la publicación ligera.
+
 ## 0.3.0 — Experimental
 
 - Protocolo ElevenLabs: generación única y transferencia manual de audio cuando no se verifica la importación directa.

@@ -1,9 +1,9 @@
 {
   "name": "ArturDevs CODE ART Direct",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "channel": "experimental",
   "engine_version": "1.0.0-rc.25",
-  "workflow": "natural-language-first",
+  "workflow": "generative-cinema",
   "stable_approved": false,
   "outputs": [
     {
@@ -25,5 +25,14 @@
     "required_before_narrated_final": true,
     "shared_between_formats": true,
     "manifest_schema": 1
+  },
+  "visual": {
+    "default_style": "generative-cinema",
+    "generated_scene_images_required": true,
+    "approval_required_before_render": true,
+    "independent_compositions": true,
+    "skeletal_animation_default": false,
+    "manifest_schema": 1,
+    "validator": "tools/visual_gate.py"
   }
 }

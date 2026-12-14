@@ -20,3 +20,11 @@
 - Verificación de dos MP3 reales previamente adjuntados: Ale 12.08 s e Ingrid 12.64 s de audio decodificado, coincidentes con el manifiesto; SHA-256 calculados. El informe valida archivos, no identidad ni calidad auditiva. Los MP3 no se incluyen en el ZIP.
 - Los 393 archivos del motor permanecen idénticos a 0.2.0 (SHA-256). No se generaron nuevos videos ni narraciones, ni se realizaron llamadas a ElevenLabs, ni se publicaron cambios. No se reejecutó la suite histórica del motor.
 - Pendiente: validación de la interacción completa en otro chat y una nueva producción dual narrada en Full HD. La importación automática sigue sin verificarse.
+
+## Direct 0.4.0 — Generative Cinema
+
+- Inspección de dos MP4 de referencia: H.264/AAC, 1280×720 y 720×1280, 30 FPS, 380 fotogramas y 12.666667 s cada uno. Las muestras a 0.5, 4, 8 y 11.8 s muestran gráficos tipográficos e iconos sin el personaje ni locaciones ilustradas de referencia.
+- GIF de Ahtziri: 328×587, 8 cuadros, 220 ms/cuadro. GIF educativo: 553×309, 9 cuadros, 700 ms/cuadro. Son referencias de dirección artística y pose, no másteres de video.
+- Diez pruebas locales de visual_gate satisfactorias con imágenes sintéticas: contrato válido, aprobación pendiente, formato faltante, origen incorrecto, imagen no aprobada, hash incorrecto, aspecto incorrecto, recorrido de ruta, enlace simbólico y duración inválida.
+- No se generaron nuevas imágenes ni audios, ni se ejecutó un render comercial de 0.4.0. La eficacia del flujo en un chat independiente requiere una prueba real. El validador verifica estructura, no origen neuronal ni calidad artística.
+- El repositorio ligero sigue sin incluir la biblioteca y el motor completo rc.25. No se modificó la visibilidad ni se introdujeron automatizaciones GitHub Actions.

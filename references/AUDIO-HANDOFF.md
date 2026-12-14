@@ -17,3 +17,6 @@ python tools/audio_handoff.py manifest.json --audio-dir audios --report audio-qa
 ```
 
 El comando no descarga ni genera audio, no modifica los originales, no llama a servicios externos y no renderiza. Devuelve `0` si todas las pistas pasan, `2` si faltan o son inválidas. Los informes registran duración del contenedor, duración decodificada y SHA-256. Se acepta MP3/WAV y una tolerancia de duración predeterminada de 0.25 s por padding y variaciones de contenedor; discrepancias mayores requieren revisión explícita. No se debe superar una discrepancia ajustando el manifiesto sin comprobar el contenido. El validador utiliza FFmpeg y FFprobe locales y limita tamaño y duración de archivos. No certifica la identidad de la voz, el texto pronunciado ni la calidad artística.
+
+## Complemento Direct 0.4.0
+La entrega de audio se coordina con la aprobación visual de references/GENERATIVE-CINEMA.md. Recibir audio no reemplaza la aprobación de imágenes de ambos encuadres. Conservar la narración ya generada y reanudar el render solamente cuando el arte y las pistas estén listos. No exigir una nueva generación por una corrección exclusivamente visual.
