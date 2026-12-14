@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 — Editorial Cinema (experimental)
+
+- Actualización descriptiva de las facciones de Ahtziri y nueva ficha de Arturo a partir de referencias visuales, sin distribuir fotografías.
+- Selección de reparto por nombre, preferencia masculino/femenino y grupos con personas distintas; inclusión de los perfiles registrados cuando sean compatibles.
+- Registro de fichas consultadas y personajes visibles en el manifiesto. Se mantiene revisión perceptual, aprobación previa, ausencia de rigs y salida dual.
+
 ## 0.5.1 — Editorial Cinema (experimental)
 
 - Presencia obligatoria de al menos un personaje generado para cada videoclip promocional, informativo o educativo, visible en cada formato solicitado.

@@ -6,8 +6,8 @@
     {
       "id": "scene-01",
       "duration": 3,
-      "description": "Ilustración informativa original que representa el primer concepto narrado con un personaje generado para el tema.",
-      "visual_intent": "Explicar la idea mediante una escena o diagrama significativo con el personaje integrado.",
+      "description": "Ejemplo de una escena informativa con un reparto de tres personas diferentes, integrado al concepto narrado.",
+      "visual_intent": "Explicar la idea mediante una escena o diagrama significativo con un reparto variado.",
       "assets": {
         "horizontal": {
           "path": "scene-01-horizontal.png",
@@ -15,7 +15,9 @@
           "origin": "generated-image",
           "approved": false,
           "visible_characters": [
-            "presenter-01"
+            "ahtziri",
+            "arturo",
+            "person-03"
           ]
         },
         "vertical": {
@@ -24,7 +26,9 @@
           "origin": "generated-image",
           "approved": false,
           "visible_characters": [
-            "presenter-01"
+            "ahtziri",
+            "arturo",
+            "person-03"
           ]
         }
       }
@@ -32,8 +36,20 @@
   ],
   "characters": [
     {
-      "id": "presenter-01",
-      "name": "Personaje original de la producción",
+      "id": "ahtziri",
+      "name": "Ahtziri",
+      "identity_source": "text-profile",
+      "profile_path": "characters/ahtziri.json"
+    },
+    {
+      "id": "arturo",
+      "name": "Arturo",
+      "identity_source": "text-profile",
+      "profile_path": "characters/arturo.json"
+    },
+    {
+      "id": "person-03",
+      "name": "Personaje secundario original",
       "identity_source": "new-generated-character"
     }
   ]

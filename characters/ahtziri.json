@@ -6,20 +6,20 @@
   "identity_scope": "facial-features-only",
   "language": "es-MX",
   "face": {
-    "shape": "ovalada, mentón suavemente definido",
-    "eyes": "grandes, almendrados, marrones, mirada expresiva",
-    "eyebrows": "castañas oscuras, definidas y ligeramente arqueadas",
-    "nose": "pequeña a mediana, contorno delicado",
-    "lips": "definidos, sonrisa cálida; tono rojizo cuando encaje en la escena",
-    "complexion": "tono cálido claro a medio"
+    "shape": "ovalado ligeramente alargado, mejillas suaves, mentón redondeado y definido",
+    "eyes": "almendrados, de tamaño medio a grande, mirada directa; iris aparentemente marrones en las referencias",
+    "eyebrows": "oscuras, pobladas y definidas, arco marcado hacia el extremo exterior",
+    "nose": "puente recto de proporción media, punta suavemente redondeada",
+    "lips": "contorno definido, labio inferior ligeramente más lleno; sonrisa suave y expresiva",
+    "complexion": "tono claro a medio cálido, sujeto a iluminación"
   },
   "hair_reference": {
-    "color": "castaño",
-    "texture": "ondulada",
-    "length": "largo",
-    "note": "Referencia de continuidad complementaria, no impone peinado fijo."
+    "color": "castaño oscuro con reflejos castaños más claros",
+    "texture": "liso a ligeramente ondulado, mechones que enmarcan el rostro",
+    "length": "largo, raya central o ligeramente desplazada",
+    "note": "Referencia visual flexible; adaptar peinado, no fijar vestuario ni accesorios."
   },
-  "presentation": "mujer adulta, expresiva y profesional",
+  "presentation": "Personaje femenino adulto, de aspecto expresivo y adaptable a la dirección artística.",
   "voice": {
     "provider": "ElevenLabs",
     "preferred": "Ingrid - Natural & Soft",
@@ -46,5 +46,10 @@
     "keep_facial_identity_consistent": true,
     "review_required": true
   },
-  "notes": "Ficha textual descriptiva de la caricatura de referencia. No contiene fotografía, imagen de pose, locación ni malla. No garantiza coincidencia facial exacta; validar continuidad con las imágenes generadas en cada producción."
+  "notes": "Personaje ilustrado inspirado en referencias fotográficas aportadas para su diseño. Rasgos aproximados por observación; el maquillaje, iluminación y expresión pueden variar. Ficha textual, no fotografía ni plantilla corporal. No garantiza semejanza exacta; revisar identidad entre escenas.",
+  "selection": {
+    "named": "Ahtziri",
+    "default_for": "female-character",
+    "include_in_groups_when_appropriate": true
+  }
 }

@@ -1,6 +1,6 @@
 {
   "name": "ArturDevs CODE ART Direct",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "channel": "experimental",
   "workflow": "editorial-cinema",
   "stable_approved": false,
@@ -36,7 +36,6 @@
     "manifest_style": "generative-cinema",
     "historical_assets_allowed": false,
     "scene_generation": "fresh-per-production",
-    "character_identity_reference": "characters/ahtziri.json",
     "character_identity_scope": "facial-features-only",
     "fixed_presenter": false,
     "character_policy": {
@@ -50,8 +49,29 @@
       "visible_in_each_requested_format": true,
       "required_in_every_scene": false,
       "generate_new_character_if_unspecified": true,
-      "ahtziri_profile_required_when_requested": true,
-      "verification": "visual-review"
+      "verification": "visual-review",
+      "casting_rules": "references/CASTING.md",
+      "selection_priority": [
+        "explicit-identity",
+        "compatible-gender-default",
+        "compatible-group-inclusion",
+        "original-contextual-character"
+      ],
+      "gender_defaults": {
+        "male": "arturo",
+        "female": "ahtziri"
+      },
+      "group_preferred": [
+        "ahtziri",
+        "arturo"
+      ],
+      "group_distinct_people": true,
+      "group_inclusion_conditional": true,
+      "profile_required_when_selected": true
+    },
+    "character_identity_references": {
+      "ahtziri": "characters/ahtziri.json",
+      "arturo": "characters/arturo.json"
     }
   }
 }

@@ -40,3 +40,9 @@
 - Contrato editorial: al menos un personaje visible en las imágenes de cada formato de toda producción promocional, informativa o educativa. Ahtziri requiere lectura de su ficha facial JSON antes de generar imágenes.
 - Se conservan la salida dual, el protocolo de audio, la aprobación visual y la prohibición de rigs y activos históricos. El manifiesto de ejemplo documenta personajes visibles; su presencia debe comprobarse por inspección visual.
 - Alcance documental y de configuración. No se modifican el validador estructural, su suite ni la ficha facial. No se ejecuta una nueva producción audiovisual ni se generan imágenes o narraciones en esta revisión.
+
+## Direct 0.6.0 — Selección de reparto
+
+- Actualización de facciones de Ahtziri y creación de Arturo mediante descripción textual de referencias visuales. No se distribuyen fotografías. Las descripciones son aproximadas; no constituyen una verificación biométrica.
+- Reglas de reparto por identidad solicitada, personaje masculino/femenino y grupo diverso, con prioridades explícitas y excepción por incompatibilidad narrativa. Se conserva el mínimo de un personaje por formato y la aprobación visual.
+- Verificación de consistencia de JSON, referencias de perfiles, prioridades, manifiesto de ejemplo y configuración de salida. No se modifica el validador estructural ni su suite. No se generan imágenes, audios ni videos en esta revisión; pendiente comprobar semejanza y selección de reparto en una producción nueva.

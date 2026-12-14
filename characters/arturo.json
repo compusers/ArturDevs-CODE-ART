@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "arturo",
+  "name": "Arturo",
+  "kind": "fictional-brand-character",
+  "identity_scope": "facial-features-only",
+  "language": "es-MX",
+  "presentation": "Personaje masculino adulto, adaptable a la dirección artística.",
+  "face": {
+    "shape": "rostro ovalado a rectangular, mandíbula ancha y definida, mentón redondeado",
+    "eyes": "de tamaño medio, mirada directa, iris aparentemente oscuros",
+    "eyebrows": "oscuras, pobladas, de arco suave",
+    "nose": "proporción media, puente relativamente recto y punta redondeada",
+    "lips": "contorno natural, expresión serena o sonrisa moderada",
+    "complexion": "tono medio cálido, sujeto a iluminación"
+  },
+  "hair_reference": {
+    "color": "castaño muy oscuro",
+    "texture": "corto, peinado hacia arriba y hacia un lado, laterales rebajados",
+    "length": "corto",
+    "note": "Mantener la silueta característica cuando sea compatible con el encargo."
+  },
+  "facial_hair": {
+    "style": "barba corta completa y bigote conectado, contorno definido",
+    "color": "oscuro con canas visibles especialmente alrededor del mentón y la mandíbula",
+    "note": "Rasgo distintivo de referencia; conservarlo salvo instrucción explícita."
+  },
+  "voice": {
+    "provider": "ElevenLabs",
+    "preferred": null,
+    "language": "es-MX",
+    "reuse_user_supplied_audio": true,
+    "note": "No hay voz masculina asignada a esta ficha; seleccionar según guion y autorizaciones, sin atribuir una voz real."
+  },
+  "selection": {
+    "named": "Arturo",
+    "default_for": "male-character",
+    "include_in_groups_when_appropriate": true
+  },
+  "variable_per_production": [
+    "vestuario",
+    "accesorios",
+    "peinado",
+    "expresión",
+    "pose completa",
+    "encuadre",
+    "iluminación",
+    "escenario",
+    "estilo de ilustración adecuado al contenido"
+  ],
+  "generation": {
+    "use_as_text_reference": true,
+    "require_previous_image": false,
+    "reuse_historical_assets": false,
+    "skeletal_animation": false,
+    "generate_fresh_scenes": true,
+    "keep_facial_identity_consistent": true,
+    "review_required": true
+  },
+  "notes": "Personaje ilustrado inspirado en referencias fotográficas aportadas para su diseño. Rasgos aproximados por observación. No contiene fotografía, plantilla corporal, malla ni locación. Validar coherencia facial en las imágenes generadas."
+}
