@@ -61,5 +61,6 @@
     ],
     "brief": "Ilustración colorida y expresiva, contornos limpios, luz motivada y encuadres narrativos. Mantener facciones de referencia y jerarquía informativa en ambos formatos.",
     "visual_review": "pending"
-  }
+  },
+  "render_mode": "review-first"
 }

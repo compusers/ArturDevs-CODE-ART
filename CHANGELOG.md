@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1 — Producción directa con audio inicial
+
+- Narración completa y válida adjunta a la solicitud inicial: generación de arte, revisión interna y render directo sin aprobación humana previa, salvo solicitud expresa.
+- Se conserva la aprobación agrupada cuando no hay audio inicial o se entrega posteriormente.
+- Nuevo estado de aprobación no requerida, manifiesto de ejemplo y controles estructurales del modo directo; no simula aprobación humana ni valida por sí mismo el audio.
+
 ## 0.7.0 — Editorial Cinema (experimental)
 
 - Refinamiento descriptivo de la ficha de Ahtziri: contorno, mejillas, mentón, cejas, cabello y restricciones de continuidad facial.

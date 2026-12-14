@@ -65,5 +65,48 @@ class VisualGateTests(unittest.TestCase):
         with self.assertRaises(ValueError): validate(self.m, self.root)
 
 
+    def direct_manifest(self):
+        self.m.update(render_mode="direct-initial-audio", approval="not-required", initial_audio_attached=True, initial_audio_validated=True, visual_review="passed")
+        for spec in self.m["scenes"][0]["assets"].values():
+            spec.update(approved=False, visual_review="passed")
+
+    def test_direct_valid(self):
+        self.direct_manifest()
+        self.assertEqual(validate(self.m, self.root)["render_mode"], "direct-initial-audio")
+
+    def test_direct_late_audio(self):
+        self.direct_manifest()
+        self.m["initial_audio_attached"] = False
+        with self.assertRaises(ValueError): validate(self.m, self.root)
+
+    def test_direct_unvalidated_audio(self):
+        self.direct_manifest()
+        self.m["initial_audio_validated"] = False
+        with self.assertRaises(ValueError): validate(self.m, self.root)
+
+    def test_direct_review_override(self):
+        self.direct_manifest()
+        self.m["explicit_review_requested"] = True
+        with self.assertRaises(ValueError): validate(self.m, self.root)
+
+    def test_direct_pending_asset_review(self):
+        self.direct_manifest()
+        self.m["scenes"][0]["assets"]["horizontal"]["visual_review"] = "pending"
+        with self.assertRaises(ValueError): validate(self.m, self.root)
+
+    def test_direct_pending_global_review(self):
+        self.direct_manifest()
+        self.m["visual_review"] = "pending"
+        with self.assertRaises(ValueError): validate(self.m, self.root)
+
+    def test_direct_hash_integrity(self):
+        self.direct_manifest()
+        self.m["scenes"][0]["assets"]["horizontal"]["sha256"] = "0" * 64
+        with self.assertRaises(ValueError): validate(self.m, self.root)
+
+    def test_waiver_without_direct_mode(self):
+        self.m["approval"] = "not-required"
+        with self.assertRaises(ValueError): validate(self.m, self.root)
+
 if __name__ == "__main__":
     unittest.main()

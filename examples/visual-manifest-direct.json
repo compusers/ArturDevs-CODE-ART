@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "style": "generative-cinema",
+  "approval": "not-required",
+  "scenes": [
+    {
+      "id": "scene-01",
+      "duration": 3,
+      "description": "Ejemplo de una escena informativa con un reparto de tres personas diferentes, integrado al concepto narrado.",
+      "visual_intent": "Explicar la idea mediante una escena o diagrama significativo con un reparto variado.",
+      "assets": {
+        "horizontal": {
+          "path": "scene-01-horizontal.png",
+          "sha256": "",
+          "origin": "generated-image",
+          "approved": false,
+          "visible_characters": [
+            "ahtziri",
+            "arturo",
+            "person-03"
+          ],
+          "visual_review": "pending"
+        },
+        "vertical": {
+          "path": "scene-01-vertical.png",
+          "sha256": "",
+          "origin": "generated-image",
+          "approved": false,
+          "visible_characters": [
+            "ahtziri",
+            "arturo",
+            "person-03"
+          ],
+          "visual_review": "pending"
+        }
+      }
+    }
+  ],
+  "characters": [
+    {
+      "id": "ahtziri",
+      "name": "Ahtziri",
+      "identity_source": "text-profile",
+      "profile_path": "characters/ahtziri.json"
+    },
+    {
+      "id": "arturo",
+      "name": "Arturo",
+      "identity_source": "text-profile",
+      "profile_path": "characters/arturo.json"
+    },
+    {
+      "id": "person-03",
+      "name": "Personaje secundario original",
+      "identity_source": "new-generated-character"
+    }
+  ],
+  "art_direction": {
+    "requested_style": "caricatura cinematográfica",
+    "base_preset": "cartoon",
+    "treatments": [
+      "cinematic"
+    ],
+    "brief": "Ilustración colorida y expresiva, contornos limpios, luz motivada y encuadres narrativos. Mantener facciones de referencia y jerarquía informativa en ambos formatos.",
+    "visual_review": "pending"
+  },
+  "render_mode": "direct-initial-audio",
+  "initial_audio_attached": true,
+  "initial_audio_validated": false,
+  "visual_review": "pending"
+}

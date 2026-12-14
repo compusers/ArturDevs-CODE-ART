@@ -1,6 +1,6 @@
 {
   "name": "ArturDevs CODE ART Direct",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "channel": "experimental",
   "workflow": "editorial-cinema",
   "stable_approved": false,
@@ -23,7 +23,8 @@
     "reuse_existing_audio": true,
     "required_before_narrated_final": true,
     "shared_between_formats": true,
-    "manifest_schema": 1
+    "manifest_schema": 1,
+    "direct_render_with_initial_audio": true
   },
   "visual": {
     "default_style": "editorial-cinema",
@@ -82,6 +83,14 @@
       "same_across_formats": true,
       "identity_independent": true,
       "verification": "visual-review"
+    },
+    "approval_policy": {
+      "default": "explicit-user-approval",
+      "exception": "valid-complete-narration-attached-to-initial-request",
+      "explicit_review_request_overrides": true,
+      "internal_visual_review_required": true,
+      "late_audio_waives_approval": false,
+      "direct_manifest_approval": "not-required"
     }
   }
 }

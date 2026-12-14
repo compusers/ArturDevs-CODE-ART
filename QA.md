@@ -52,3 +52,10 @@
 - Inspección de seis fotogramas por cada uno de dos videos de revisión: 1920×1080 y 1080×1920, 30 FPS, 379 fotogramas, 12.633 s. Se observó dirección fotográfica y secuencias de presentación, acompañamiento y graduación.
 - Comparación descriptiva de dos recortes de referencia facial con fotogramas de ambos formatos: se refuerzan mejillas, contorno ovalado, mentón redondeado y rasgos naturales; se reduce la tendencia a estilización facial y reflejos capilares excesivos. No es una identificación biométrica ni una medición de similitud.
 - Verificación de consistencia de catálogo, alias, referencias, configuración, fichas y manifiesto de ejemplo. Se mantiene el validador estructural anterior; no evalúa estilo ni identidad. No se publican fotografías, videos o recortes comparativos. No se generan imágenes nuevas en esta revisión; pendiente validar semejanza y estilos con una producción real.
+
+## Direct 0.7.1 — Audio inicial
+
+- Se incorpora una excepción documentada de aprobación previa con narración inicial completa y verificada, manteniendo la revisión visual interna, las reglas de reparto y estilo, y el audio común.
+- Se añaden ocho casos de prueba al validador para cubrir el modo directo y sus bloqueos. La verificación de declaraciones no certifica por sí sola el audio ni la revisión perceptual. No se realiza una nueva producción audiovisual.
+
+- Ejecución local de `python -m unittest discover -s tests -v`: 18/18 pruebas satisfactorias, incluidas ocho nuevas. Los hashes Git de ambos archivos Python coinciden con los del árbol publicado. No equivale a una prueba de producción audiovisual completa.

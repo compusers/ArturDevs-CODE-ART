@@ -1,4 +1,4 @@
-"""Validate approved generative scene assets before CODE ART rendering.
+"""Validate reviewed generative scene assets before CODE ART rendering.
 Requires Python 3.10+ and Pillow. No network or provider calls.
 """
 import argparse
@@ -43,7 +43,15 @@ def validate(manifest, root):
     root = Path(root).resolve()
     if manifest.get("schema") != 1 or manifest.get("style") != "generative-cinema":
         raise ValueError("unsupported schema or style")
-    if manifest.get("approval") != "approved":
+    direct = manifest.get("render_mode") == "direct-initial-audio"
+    if direct:
+        if (manifest.get("approval") != "not-required"
+                or manifest.get("initial_audio_attached") is not True
+                or manifest.get("initial_audio_validated") is not True
+                or manifest.get("visual_review") != "passed"
+                or manifest.get("explicit_review_requested", False) is not False):
+            raise ValueError("direct mode requires validated initial audio and internal visual review")
+    elif manifest.get("approval") != "approved":
         raise ValueError("visual approval required")
     scenes = manifest.get("scenes")
     if not isinstance(scenes, list) or not 1 <= len(scenes) <= 120:
@@ -64,14 +72,15 @@ def validate(manifest, root):
         pair = set()
         for fmt, ratio in FORMATS.items():
             spec = assets[fmt]
-            if spec.get("origin") != "generated-image" or spec.get("approved") is not True:
-                raise ValueError("generated and approved image required")
+            reviewed = (spec.get("approved") is False and spec.get("visual_review") == "passed") if direct else spec.get("approved") is True
+            if spec.get("origin") != "generated-image" or not reviewed:
+                raise ValueError("generated and reviewed image required")
             digest = inspect_asset(root, spec, ratio)
             if digest in pair:
                 raise ValueError("duplicate aspect asset")
             pair.add(digest)
             hashes.add(digest)
-    return {"status": "ready", "scenes": len(ids), "unique_images": len(hashes), "duration": round(elapsed, 6), "note": "Structural checks only; origin, approval, visual fidelity and continuity require human evidence."}
+    return {"status": "ready", "scenes": len(ids), "unique_images": len(hashes), "duration": round(elapsed, 6), "render_mode": "direct-initial-audio" if direct else "review-first", "note": "Structural checks only; audio timing of attachment, audio validity, origin, approval and visual review declarations require independent evidence."}
 
 
 def main():
