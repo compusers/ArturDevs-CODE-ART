@@ -1,28 +1,25 @@
-# ArturDevs CODE ART
+# ArturDevs CODE ART Direct
 
-Metodología experimental de producción audiovisual mediante código: siete fases de investigación, guion, dirección artística, audio, animación programática, renderizado y control de calidad.
+**Una carpeta, una instrucción, dos videos.**
 
-## 1.0.0-rc.1 — Launch Film
+Metodología audiovisual experimental **0.3.0**. Motor de referencia: 1.0.0-rc.25. La IA interpreta instrucciones naturales, selecciona herramientas y desarrolla guion, dirección artística, animación, narración, subtítulos, sonido, renderizado y control de calidad.
 
-Candidata de integración de los hitos 0.4.1–0.8.0 y validación interna de 0.9.0. La aprobación estable requiere tres producciones independientes y revisión perceptual, de seguridad y portabilidad.
+## Uso
 
-- SVG ampliado, vectorización asistida, partículas y revelación orbital.
-- Materiales simulados, morph, iris y wipe, cámara y parallax.
-- Proyección perspectiva de mallas simples, edificios e interiores esquemáticos.
-- Personajes 2D articulados, voz eSpeak, marcas de fonemas, visemas aproximados y subtítulos.
-- Composición híbrida 2D/3D, reloj maestro JSON y captura PNG determinista.
-
-## Evidencia de render
-
-CA-EXP-LAUNCH-001: 36 segundos, 720 × 1280, 30 FPS, 1080 fotogramas, H.264/AAC estéreo 48 kHz, BT.709. Tiempo de render 93.001 s; 23 muestras deterministas; 22 métodos de prueba satisfactorios; decodificación completa sin errores. Audio −16.2 LUFS y −1.2 dBTP.
-
-Archivo: `ArturDevs-CODE-ART-1.0.0-rc.1-Promo.mp4` (5 121 321 bytes).
-SHA-256: `fa53b11f727de8735f1a9878c35d303e568828a72324d2a99e429a2667d34a20`.
+1. Leer [SKILL.md](SKILL.md) o adjuntarlo a una conversación compatible con ejecución multimedia.
+2. Solicitar una producción mediante una instrucción sencilla.
+3. Generar una narración neuronal con ElevenLabs cuando exista acceso y autorización. Si la importación directa no está verificada, descargar las pistas y adjuntarlas a la misma conversación conforme al [protocolo](references/AUDIO-HANDOFF.md).
+4. Validar los audios y producir dos composiciones independientes: horizontal 1920 × 1080 y vertical 1080 × 1920, 30 FPS por defecto, H.264/AAC. Compartir guion, reloj maestro y narración. Respetar solicitudes de un solo formato.
 
 ## Estado de distribución
 
-Esta publicación inicial documenta la candidata y su evidencia técnica. El paquete de código fuente y el archivo MP4 se encuentran pendientes de incorporación al repositorio. No se ha publicado una etiqueta estable ni una release binaria.
+Esta publicación contiene la metodología ligera Direct 0.3.0 y su protocolo de audio. La distribución completa de 412 archivos, incluidos el motor rc.25, los módulos de ejecución, las pruebas y la biblioteca de activos, debe incorporarse por separado. Los comandos que dependen de esos archivos no están disponibles en esta publicación parcial. No constituye una release estable ni un ejecutable autónomo.
 
-## Próximas validaciones
+El [informe QA](QA.md) documenta las pruebas de la distribución local completa, no de este árbol parcial. La transferencia automática de audio y la producción narrada dual en Full HD requieren validación integral.
 
-Geo Inmuebles (arquitectura), PequeLab (educación), Quest Universe (narrativa). No se incluye plataforma SaaS, créditos ni facturación.
+No almacenar credenciales, URL firmadas, grabaciones privadas ni activos sin derechos de distribución. No se requiere GitHub Actions.
+
+## Historial
+
+- [Evidencia inicial rc.1](docs/history/rc.1-README.md)
+- [CHANGELOG.md](CHANGELOG.md)

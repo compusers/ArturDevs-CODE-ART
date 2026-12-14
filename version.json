@@ -1,0 +1,29 @@
+{
+  "name": "ArturDevs CODE ART Direct",
+  "version": "0.3.0",
+  "channel": "experimental",
+  "engine_version": "1.0.0-rc.25",
+  "workflow": "natural-language-first",
+  "stable_approved": false,
+  "outputs": [
+    {
+      "id": "horizontal",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "vertical",
+      "width": 1080,
+      "height": 1920
+    }
+  ],
+  "default_fps": 30,
+  "audio_handoff": {
+    "default_provider": "ElevenLabs",
+    "mode": "manual-unless-direct-import-verified",
+    "reuse_existing_audio": true,
+    "required_before_narrated_final": true,
+    "shared_between_formats": true,
+    "manifest_schema": 1
+  }
+}

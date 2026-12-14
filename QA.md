@@ -1,0 +1,22 @@
+# QA — CODE ART Direct 0.1.0
+
+- Se verificaron 393 archivos conservados del motor rc.25 mediante SHA-256 contra su ZIP original. No se modificaron. Se omitieron `output/`, `qa/` y cachés generadas para reducir peso.
+- Se ejecutó la detección local de capacidades: Python 3.13.5, FFmpeg, FFprobe, Chromium, Node 22, Pillow, NumPy, SciPy y OpenCV presentes; Blender, Piper, Whisper y SCULTA/Forma no detectados. No se instaló software.
+- El contrato del nuevo ejemplo CA-DIRECT-SMOKE pasó la validación. Render real: 72 fotogramas, 360×640, 24 FPS, 3.0 s, dos segmentos. Decodificación íntegra correcta. SHA-256 del MP4: 235041e6fb7f3086514a34e9262dafd15023ac15243a42dac118caf55e51355f. El ejemplo solo contiene un tono, no voz.
+- El identificador del submódulo Studio permanece rc.3; el paquete del motor es rc.25 y la metodología Direct es 0.1.0.
+- No se ejecutó la totalidad de la suite histórica, ni una producción comercial nueva, ni una prueba independiente de la metodología en otro chat. La activación de herramientas, permisos y proveedores depende del entorno anfitrión.
+- No se publicaron cambios en GitHub ni se consumieron créditos de voz. El ZIP contiene recursos gráficos aprobados que deben tratarse como material privado.
+
+## Direct 0.2.0 — doble formato
+- Motor heredado intacto. Nuevos contratos, ejemplo con encuadres independientes y coordinador opcional.
+- Siete pruebas de contrato satisfactorias (formato, reloj, escenas, audio, subtítulos, semilla y caso válido).
+- Render real de revisión: 640×360 y 360×640, 72 fotogramas cada uno, 24 FPS, 3 s; H.264/AAC, decodificación íntegra. Audio PCM decodificado idéntico. El audio es un tono de control, no voz. Resultados en `examples/dual-format/render-qa.json`.
+- No se ensayó Full HD ni la suite histórica completa en esta revisión; no se publicó código ni se consumieron créditos. La autonomía del flujo en un chat nuevo depende del entorno.
+
+## Direct 0.3.0 — protocolo de transferencia de narración
+
+- Protocolo predeterminado en SKILL, AGENTS, LEEME y version.json. Manifiesto portátil y validador local opcional. Sin nuevas dependencias de Python.
+- 15/15 pruebas satisfactorias: ocho de transferencia (archivo válido, falta, entrega parcial, corrupción, duración, duplicados, rutas y enlaces simbólicos), siete de contrato dual heredado.
+- Verificación de dos MP3 reales previamente adjuntados: Ale 12.08 s e Ingrid 12.64 s de audio decodificado, coincidentes con el manifiesto; SHA-256 calculados. El informe valida archivos, no identidad ni calidad auditiva. Los MP3 no se incluyen en el ZIP.
+- Los 393 archivos del motor permanecen idénticos a 0.2.0 (SHA-256). No se generaron nuevos videos ni narraciones, ni se realizaron llamadas a ElevenLabs, ni se publicaron cambios. No se reejecutó la suite histórica del motor.
+- Pendiente: validación de la interacción completa en otro chat y una nueva producción dual narrada en Full HD. La importación automática sigue sin verificarse.
