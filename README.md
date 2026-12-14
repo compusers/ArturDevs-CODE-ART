@@ -2,13 +2,13 @@
 
 **Una instrucción, ilustraciones informativas originales, dos videos.**
 
-Direct 0.6.0 — Editorial Cinema. Metodología audiovisual experimental que desarrolla el lenguaje visual a partir del guion, no de una biblioteca de escenas preestablecidas.
+Direct 0.7.0 — Editorial Cinema. Metodología audiovisual experimental que desarrolla el lenguaje visual a partir del guion, no de una biblioteca de escenas preestablecidas.
 
 ## Uso
 
-1. Leer [SKILL.md](SKILL.md) y [guía artística](references/GENERATIVE-CINEMA.md) y [reglas de reparto](references/CASTING.md).
+1. Leer [SKILL.md](SKILL.md) y [guía artística](references/GENERATIVE-CINEMA.md), [reglas de reparto](references/CASTING.md) y [dirección de estilo](references/STYLE-DIRECTION.md).
 2. Solicitar un videoclip informativo o publicitario mediante una instrucción breve.
-3. Generar imágenes originales por plano en ambos formatos, guion y narración. Incluir al menos un personaje generado para el contenido, visible en ambos formatos, sin exigir su presencia en cada escena. Consultar las fichas faciales de [Ahtziri](characters/ahtziri.json) y [Arturo](characters/arturo.json) cuando se soliciten por nombre o se elijan como personajes femenino y masculino. En grupos de personas, incluir ambos cuando sea viable y generar personajes secundarios distintos. No usar antiguas locaciones ni articulaciones.
+3. Aplicar el estilo solicitado (caricatura, realista, cinematográfico, vintage u otro), consultando el [catálogo](styles/catalog.json). Generar imágenes originales por plano en ambos formatos, guion y narración. Incluir al menos un personaje generado para el contenido, visible en ambos formatos, sin exigir su presencia en cada escena. Consultar las fichas faciales de [Ahtziri](characters/ahtziri.json) y [Arturo](characters/arturo.json) cuando se soliciten por nombre o se elijan como personajes femenino y masculino. En grupos de personas, incluir ambos cuando sea viable y generar personajes secundarios distintos. No usar antiguas locaciones ni articulaciones.
 4. Revisar y aprobar las ilustraciones; adjuntar la narración si hace falta, conforme al [protocolo](references/AUDIO-HANDOFF.md).
 5. Componer y sincronizar las escenas con el audio. Entregar MP4 horizontal 1920×1080 y vertical 1080×1920, 30 FPS por defecto, con control de calidad.
 

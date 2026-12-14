@@ -46,3 +46,9 @@
 - Actualización de facciones de Ahtziri y creación de Arturo mediante descripción textual de referencias visuales. No se distribuyen fotografías. Las descripciones son aproximadas; no constituyen una verificación biométrica.
 - Reglas de reparto por identidad solicitada, personaje masculino/femenino y grupo diverso, con prioridades explícitas y excepción por incompatibilidad narrativa. Se conserva el mínimo de un personaje por formato y la aprobación visual.
 - Verificación de consistencia de JSON, referencias de perfiles, prioridades, manifiesto de ejemplo y configuración de salida. No se modifica el validador estructural ni su suite. No se generan imágenes, audios ni videos en esta revisión; pendiente comprobar semejanza y selección de reparto en una producción nueva.
+
+## Direct 0.7.0 — Estilo e identidad
+
+- Inspección de seis fotogramas por cada uno de dos videos de revisión: 1920×1080 y 1080×1920, 30 FPS, 379 fotogramas, 12.633 s. Se observó dirección fotográfica y secuencias de presentación, acompañamiento y graduación.
+- Comparación descriptiva de dos recortes de referencia facial con fotogramas de ambos formatos: se refuerzan mejillas, contorno ovalado, mentón redondeado y rasgos naturales; se reduce la tendencia a estilización facial y reflejos capilares excesivos. No es una identificación biométrica ni una medición de similitud.
+- Verificación de consistencia de catálogo, alias, referencias, configuración, fichas y manifiesto de ejemplo. Se mantiene el validador estructural anterior; no evalúa estilo ni identidad. No se publican fotografías, videos o recortes comparativos. No se generan imágenes nuevas en esta revisión; pendiente validar semejanza y estilos con una producción real.

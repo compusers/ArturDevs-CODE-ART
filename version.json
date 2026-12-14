@@ -1,6 +1,6 @@
 {
   "name": "ArturDevs CODE ART Direct",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "channel": "experimental",
   "workflow": "editorial-cinema",
   "stable_approved": false,
@@ -72,6 +72,16 @@
     "character_identity_references": {
       "ahtziri": "characters/ahtziri.json",
       "arturo": "characters/arturo.json"
+    },
+    "style_direction": {
+      "guide": "references/STYLE-DIRECTION.md",
+      "catalog": "styles/catalog.json",
+      "explicit_request_priority": true,
+      "default_selection": "contextual",
+      "manifest_field": "art_direction",
+      "same_across_formats": true,
+      "identity_independent": true,
+      "verification": "visual-review"
     }
   }
 }

@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "selection": {
+    "explicit_style_priority": true,
+    "default_when_unspecified": "contextual",
+    "preferred_for_illustrated_explainer": "editorial",
+    "same_art_direction_across_formats": true,
+    "allow_intentional_hybrid": true,
+    "identity_independent_of_style": true,
+    "unknown_styles": "interpret the requested style without silently replacing it; record a custom brief"
+  },
+  "presets": [
+    {
+      "id": "cartoon",
+      "aliases": [
+        "caricatura",
+        "caricaturesco",
+        "cartoon",
+        "dibujo animado"
+      ],
+      "description": "Ilustración de caricatura colorida y reconocible.",
+      "design": {
+        "palette": "colores vivos, saturación controlada, contrastes alegres",
+        "characters": "formas expresivas, rasgos reconocibles simplificados, poses completas, contornos limpios",
+        "lighting": "sombras ilustradas, luces coherentes, volumen estilizado",
+        "composition": "escenarios ilustrados dinámicos, elementos informativos integrados, tipografía clara"
+      },
+      "avoid": [
+        "fotografía realista",
+        "rostros fotográficos pegados",
+        "deformación extrema no solicitada",
+        "iconos genéricos como escena principal"
+      ]
+    },
+    {
+      "id": "realistic",
+      "aliases": [
+        "real",
+        "realista",
+        "fotorrealista",
+        "fotográfico"
+      ],
+      "description": "Imagen fotográfica natural y verosímil.",
+      "design": {
+        "palette": "color natural, contraste y exposición equilibrados",
+        "characters": "anatomía y rasgos naturales, textura cutánea plausible, expresiones espontáneas",
+        "lighting": "luz físicamente plausible, reflejos y sombras naturales",
+        "composition": "perspectiva realista, escenarios creíbles, profundidad óptica moderada"
+      },
+      "avoid": [
+        "estética de dibujo animado",
+        "piel plástica",
+        "retoque facial excesivo",
+        "proporciones irreales"
+      ]
+    },
+    {
+      "id": "cinematic",
+      "aliases": [
+        "cinematográfico",
+        "cine",
+        "cinematic"
+      ],
+      "description": "Dirección visual de cine, que puede aplicarse a imagen realista o ilustrada.",
+      "design": {
+        "palette": "gradación intencional al género y tema, contraste con detalle",
+        "characters": "actuación visual natural y coherente con el medio base",
+        "lighting": "iluminación motivada, profundidad y separación del sujeto",
+        "composition": "encuadres narrativos, variedad de escala, cámara motivada, continuidad espacial"
+      },
+      "avoid": [
+        "confundir cine con oscuridad permanente",
+        "barras negras incorporadas",
+        "desenfoque que oculte información",
+        "imponer fotorrealismo si se pidió caricatura"
+      ]
+    },
+    {
+      "id": "vintage",
+      "aliases": [
+        "vintage",
+        "retro",
+        "nostálgico"
+      ],
+      "description": "Estética de época interpretada con recursos gráficos coherentes.",
+      "design": {
+        "palette": "tonos cálidos o apagados, colores de época elegida, contraste legible",
+        "characters": "vestuario y diseño adecuados al tema y época, conservar identidad",
+        "lighting": "suave o de época, textura analógica discreta",
+        "composition": "grano fino o impresión envejecida moderada, rótulos y utilería coherentes"
+      },
+      "avoid": [
+        "suciedad visual excesiva",
+        "filtros que oculten rasgos y texto",
+        "anacronismos no intencionales",
+        "imponer sepia en todos los casos"
+      ]
+    },
+    {
+      "id": "editorial",
+      "aliases": [
+        "editorial",
+        "infografía narrativa",
+        "informativo ilustrado"
+      ],
+      "description": "Ilustración explicativa que convierte ideas en escenas legibles.",
+      "design": {
+        "palette": "paleta coherente con tema y marca, acentos informativos",
+        "characters": "expresivos y contextualizados, integrados a la explicación",
+        "lighting": "volumen y jerarquía focal",
+        "composition": "diagramas, objetos, cortes explicativos, metáforas y comparaciones integrados"
+      },
+      "avoid": [
+        "tarjetas de texto como única escena",
+        "presentador repetitivo",
+        "diagramas decorativos o imprecisos"
+      ]
+    },
+    {
+      "id": "comic",
+      "aliases": [
+        "cómic",
+        "comic",
+        "historieta"
+      ],
+      "description": "Narración ilustrada con lenguaje gráfico de historieta.",
+      "design": {
+        "palette": "colores intencionales, contrastes gráficos",
+        "characters": "contornos expresivos, poses claras y rasgos reconocibles",
+        "lighting": "sombreado gráfico y tramas cuando convenga",
+        "composition": "acción, encuadre y ritmo de viñeta sin saturar la pantalla"
+      },
+      "avoid": [
+        "rostros fotográficos mezclados sin intención",
+        "globos que interfieran con subtítulos"
+      ]
+    },
+    {
+      "id": "stylized-3d",
+      "aliases": [
+        "3D estilizado",
+        "animación 3D",
+        "caricatura 3D"
+      ],
+      "description": "Representación ilustrada de volumen tridimensional y materiales estilizados.",
+      "design": {
+        "palette": "color expresivo y materiales coherentes",
+        "characters": "volumen redondeado o estilizado, facciones distintivas",
+        "lighting": "iluminación de escena y sombras de contacto",
+        "composition": "profundidad y perspectiva coherentes, objetos legibles"
+      },
+      "avoid": [
+        "afirmar que existen mallas 3D reales cuando solo hay imágenes",
+        "piel plástica no intencional",
+        "mezclar modelos articulados históricos"
+      ]
+    },
+    {
+      "id": "watercolor",
+      "aliases": [
+        "acuarela",
+        "watercolor"
+      ],
+      "description": "Ilustración pictórica de pigmento y papel.",
+      "design": {
+        "palette": "lavados de color, acentos selectivos",
+        "characters": "rasgos simplificados pero distinguibles",
+        "lighting": "tonos suaves y contraste focal",
+        "composition": "textura y bordes orgánicos, espacio negativo para información"
+      },
+      "avoid": [
+        "textura sobre subtítulos",
+        "pérdida de identidad por manchas excesivas"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 — Editorial Cinema (experimental)
+
+- Refinamiento descriptivo de la ficha de Ahtziri: contorno, mejillas, mentón, cejas, cabello y restricciones de continuidad facial.
+- Catálogo de ocho estilos visuales y guía de selección por instrucción explícita, con combinaciones intencionales y estilos personalizados.
+- Brief visual común y registro art_direction en el manifiesto, sin alterar el esquema técnico existente.
+- Revisión perceptual de estilo e identidad antes de aprobar y renderizar. Se conservan reparto, narración y salida dual.
+
 ## 0.6.0 — Editorial Cinema (experimental)
 
 - Actualización descriptiva de las facciones de Ahtziri y nueva ficha de Arturo a partir de referencias visuales, sin distribuir fotografías.

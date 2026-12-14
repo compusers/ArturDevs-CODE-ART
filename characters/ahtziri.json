@@ -6,18 +6,18 @@
   "identity_scope": "facial-features-only",
   "language": "es-MX",
   "face": {
-    "shape": "ovalado ligeramente alargado, mejillas suaves, mentón redondeado y definido",
-    "eyes": "almendrados, de tamaño medio a grande, mirada directa; iris aparentemente marrones en las referencias",
-    "eyebrows": "oscuras, pobladas y definidas, arco marcado hacia el extremo exterior",
-    "nose": "puente recto de proporción media, punta suavemente redondeada",
-    "lips": "contorno definido, labio inferior ligeramente más lleno; sonrisa suave y expresiva",
-    "complexion": "tono claro a medio cálido, sujeto a iluminación"
+    "shape": "Óvalo de anchura moderada, ligeramente alargado en vertical pero no estrecho. Frente despejada de amplitud moderada; mejillas suaves y llenas; mandíbula de transición redondeada y mentón redondeado, sin terminar en punta.",
+    "eyes": "Almendrados de tamaño medio, proporcionados al rostro, mirada directa; iris aparentemente marrones. Mantener una abertura natural, sin agrandarlos excesivamente fuera de una estilización solicitada.",
+    "eyebrows": "Castaño oscuro, definidas, grosor medio a poblado, arco suave y visible hacia el extremo exterior; no exagerar la inclinación ni el grosor.",
+    "nose": "Proporción media, puente relativamente recto y punta suave y redondeada. No afinar ni levantar exageradamente.",
+    "lips": "Contorno marcado, labio inferior ligeramente más lleno y arco superior visible. Sonrisa suave de labios cerrados como expresión de referencia, no una pose obligatoria; permitir sonrisas abiertas según el diálogo. En la referencia se observa labial rojo, opcional según la dirección artística.",
+    "complexion": "Tono claro a medio de matiz cálido en las referencias; respetar apariencia general bajo distintas iluminaciones."
   },
   "hair_reference": {
-    "color": "castaño oscuro con reflejos castaños más claros",
-    "texture": "liso a ligeramente ondulado, mechones que enmarcan el rostro",
-    "length": "largo, raya central o ligeramente desplazada",
-    "note": "Referencia visual flexible; adaptar peinado, no fijar vestuario ni accesorios."
+    "color": "Castaño oscuro dominante con reflejos castaños cálidos discretos; evitar mechas rubias muy contrastadas como valor predeterminado.",
+    "texture": "Liso a suavemente ondulado, mechones largos junto a las mejillas.",
+    "length": "Largo, raya central o cercana al centro.",
+    "note": "Conservar color y silueta como referencia de continuidad; el peinado puede adaptarse al encargo."
   },
   "presentation": "Personaje femenino adulto, de aspecto expresivo y adaptable a la dirección artística.",
   "voice": {
@@ -46,10 +46,31 @@
     "keep_facial_identity_consistent": true,
     "review_required": true
   },
-  "notes": "Personaje ilustrado inspirado en referencias fotográficas aportadas para su diseño. Rasgos aproximados por observación; el maquillaje, iluminación y expresión pueden variar. Ficha textual, no fotografía ni plantilla corporal. No garantiza semejanza exacta; revisar identidad entre escenas.",
+  "notes": "Ficha de diseño de personaje ilustrado, revisada por observación de las referencias y las diferencias de representación en dos videoclips. Los rasgos son aproximados; maquillaje, expresión e iluminación pueden variar. Sin fotografías, mediciones biométricas ni plantilla corporal. No garantiza semejanza exacta.",
   "selection": {
     "named": "Ahtziri",
     "default_for": "female-character",
     "include_in_groups_when_appropriate": true
+  },
+  "identity_constraints": {
+    "priority": [
+      "contorno ovalado de anchura moderada y mejillas suaves",
+      "frente y mentón redondeado",
+      "forma de ojos y arco de cejas",
+      "proporciones de nariz y labios",
+      "color base del cabello"
+    ],
+    "avoid": [
+      "rostro en V o estrechado de manera marcada",
+      "mentón puntiagudo",
+      "pómulos artificialmente angulosos o mejillas hundidas",
+      "cejas demasiado gruesas o inclinadas",
+      "sustituir los rasgos por un rostro publicitario genérico",
+      "aclarar excesivamente el cabello",
+      "cambiar la identidad al pasar de estilo o relación de aspecto"
+    ],
+    "style_independent": true,
+    "stylization": "En caricatura, conservar la estructura relativa y rasgos distintivos con simplificación expresiva proporcionada; en estilo realista, preservar volumen facial y textura natural sin retoque excesivo.",
+    "review": "Antes de aprobar escenas, comparar visualmente los rasgos descriptivos y la continuidad de la nueva producción en ambos formatos. No declarar coincidencia facial exacta por el JSON."
   }
 }
