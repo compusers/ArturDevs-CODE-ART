@@ -26,3 +26,6 @@ Ejecutar `python tools/visual_gate.py manifest.json --assets assets` con Python 
 
 ## Salida
 Dos composiciones independientes, una narración maestra, MP4 H.264/AAC. Mantener duración y reloj comunes. La producción de imágenes y la ejecución del render dependen de las herramientas disponibles.
+
+## Marca y portada teaser
+Aplicar references/BRANDING-TEASER.md: generar una portada teaser independiente por formato solicitado, abrir cada MP4 con esa portada o su variante animada desde el primer fotograma visible y superponer el isotipo oficial blanco/plata por defecto. Si el usuario indica «sin marca de agua» o equivalente, omitir la marca de CODE ART en todos los fotogramas y portadas de esa producción. No alterar las marcas del cliente ni otros créditos requeridos. Posición, escala y opacidad se adaptan estratégicamente al contenido y al encuadre; mantener legibilidad, proporción, continuidad y áreas seguras. El isotipo oficial es un recurso persistente autorizado, no una escena histórica. Registrar branding y covers en el manifiesto y verificar los MP4 finales; el validador de escenas no certifica estas capas.

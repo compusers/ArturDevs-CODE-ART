@@ -28,3 +28,6 @@ Definir un brief único para la producción: estilo solicitado, preset base, tra
 - El validador estructural no reconoce estilos ni facciones: verificar visualmente y no afirmar una aprobación inexistente.
 
 No se modifican las reglas de generación de escenas originales, reparto, prohibición de rigs, narración compartida, revisión visual ni exportación dual. El catálogo no instala generadores ni certifica resultados.
+
+## Identidad gráfica y apertura
+Aplicar references/BRANDING-TEASER.md al brief visual de cada formato, reservar espacio para la marca de agua adaptativa y diseñar portadas teaser legibles. Si se solicita sin marca, mantener portadas y apertura sin el isotipo CODE ART.

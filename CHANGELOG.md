@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 — Identidad visual y teaser (experimental)
+
+- Isotipo oficial blanco/plata SVG y JSON, marca de agua predeterminada y opción explícita sin marca.
+- Composición adaptativa de posición, tamaño y opacidad según plano y formato; sin deformar el activo.
+- Portadas teaser independientes y apertura visible desde t=0, sin alterar el reloj maestro.
+- Entrega de portadas junto a MP4 y revisión de marca y primer fotograma. Se conserva el flujo directo con audio inicial.
+
 ## 0.7.1 — Producción directa con audio inicial
 
 - Narración completa y válida adjunta a la solicitud inicial: generación de arte, revisión interna y render directo sin aprobación humana previa, salvo solicitud expresa.

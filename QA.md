@@ -59,3 +59,9 @@
 - Se añaden ocho casos de prueba al validador para cubrir el modo directo y sus bloqueos. La verificación de declaraciones no certifica por sí sola el audio ni la revisión perceptual. No se realiza una nueva producción audiovisual.
 
 - Ejecución local de `python -m unittest discover -s tests -v`: 18/18 pruebas satisfactorias, incluidas ocho nuevas. Los hashes Git de ambos archivos Python coinciden con los del árbol publicado. No equivale a una prueba de producción audiovisual completa.
+
+## Direct 0.8.0 — Identidad visual y teaser
+
+- Referencia rectora: compusers/ArturDevs-CHATGPT ad130151ec4add73a7d6f0ff8ec10ddd81941229; CODE ART base 601e9a4badbdf3de09ee20d43d75572df17b4398.
+- Inspección local de los activos SVG/JSON oficiales: 19 figuras y 16 degradados coinciden en sus atributos y valores; SVG 750×750 con rasterización CairoSVG RGBA y fondo transparente; no se encontraron referencias externas de recursos. Se conservan los bytes originales mediante verificación de hashes Git.
+- Política de marca habilitada por defecto y desactivación explícita, portadas independientes, apertura sin negro y reloj maestro conservado. Ejemplos de manifiesto con revisión pendiente. No se modifica el validador de escenas ni su suite. No se ha renderizado un videoclip nuevo ni probado el comportamiento de galerías; la aplicación de marca y teaser depende del compositor y debe verificarse en cada producción.

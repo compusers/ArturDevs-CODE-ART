@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 750 750" width="750" height="750" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">ArturDevs CodeArt — isotipo blanco y plata</title>
+  <desc id="desc">Monograma AD, corchetes, pincel, píxeles y destellos. Reconstrucción vectorial manual de la referencia PNG, no calco pixel a pixel.</desc>
+  <defs>
+    <linearGradient id="silver-d" gradientUnits="userSpaceOnUse" x1="335" y1="260" x2="530" y2="580">
+      <stop offset="0" stop-color="#666b73" />
+      <stop offset="0.22" stop-color="#dadce0" />
+      <stop offset="0.4" stop-color="#ffffff" />
+      <stop offset="0.52" stop-color="#e5e6e8" />
+      <stop offset="0.7" stop-color="#777b82" />
+      <stop offset="0.82" stop-color="#b8bbc0" />
+      <stop offset="0.94" stop-color="#f7f8f9" />
+      <stop offset="1" stop-color="#b1b4b9" />
+    </linearGradient>
+    <linearGradient id="silver-d-reflection" gradientUnits="userSpaceOnUse" x1="390" y1="590" x2="550" y2="475">
+      <stop offset="0" stop-color="#adb0b5" />
+      <stop offset="0.48" stop-color="#f7f8fa" />
+      <stop offset="1" stop-color="#b4b7bc" />
+    </linearGradient>
+    <linearGradient id="silver-a" gradientUnits="userSpaceOnUse" x1="208" y1="320" x2="382" y2="477">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.3" stop-color="#f8f9fa" />
+      <stop offset="0.55" stop-color="#e6e8ea" />
+      <stop offset="0.78" stop-color="#b6b9be" />
+      <stop offset="1" stop-color="#777d84" />
+    </linearGradient>
+    <linearGradient id="graphite-a" gradientUnits="userSpaceOnUse" x1="250" y1="380" x2="170" y2="574">
+      <stop offset="0" stop-color="#3a3e42" />
+      <stop offset="0.48" stop-color="#666b71" />
+      <stop offset="0.74" stop-color="#4b5055" />
+      <stop offset="1" stop-color="#858a90" />
+    </linearGradient>
+    <linearGradient id="bracket-left" gradientUnits="userSpaceOnUse" x1="148" y1="301" x2="50" y2="480">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.35" stop-color="#f3f4f5" />
+      <stop offset="0.63" stop-color="#d7d9dc" />
+      <stop offset="0.82" stop-color="#f4f5f6" />
+      <stop offset="1" stop-color="#9fa3a9" />
+    </linearGradient>
+    <linearGradient id="bracket-right" gradientUnits="userSpaceOnUse" x1="600" y1="300" x2="697" y2="490">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.4" stop-color="#e4e6e8" />
+      <stop offset="0.65" stop-color="#c8cacf" />
+      <stop offset="0.82" stop-color="#f5f6f7" />
+      <stop offset="1" stop-color="#9a9fa5" />
+    </linearGradient>
+    <linearGradient id="ribbon-silver" gradientUnits="userSpaceOnUse" x1="150" y1="510" x2="430" y2="453">
+      <stop offset="0" stop-color="#a8acb1" />
+      <stop offset="0.18" stop-color="#ffffff" />
+      <stop offset="0.36" stop-color="#d5d8dc" />
+      <stop offset="0.55" stop-color="#ffffff" />
+      <stop offset="0.72" stop-color="#c3c6ca" />
+      <stop offset="0.9" stop-color="#8e939a" />
+      <stop offset="1" stop-color="#666b73" />
+    </linearGradient>
+    <linearGradient id="ferrule-silver" gradientUnits="userSpaceOnUse" x1="432" y1="435" x2="453" y2="463">
+      <stop offset="0" stop-color="#fdfefe" />
+      <stop offset="0.3" stop-color="#dedfe2" />
+      <stop offset="0.58" stop-color="#a8acb2" />
+      <stop offset="1" stop-color="#5b6168" />
+    </linearGradient>
+    <linearGradient id="brush-silver" gradientUnits="userSpaceOnUse" x1="500" y1="365" x2="511" y2="460">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.37" stop-color="#fbfcfd" />
+      <stop offset="0.66" stop-color="#e4e6e9" />
+      <stop offset="1" stop-color="#959ba2" />
+    </linearGradient>
+    <linearGradient id="brush-shadow" gradientUnits="userSpaceOnUse" x1="475" y1="401" x2="500" y2="445">
+      <stop offset="0" stop-color="#e9ebed" />
+      <stop offset="0.4" stop-color="#a6aab0" />
+      <stop offset="1" stop-color="#636970" />
+    </linearGradient>
+    <linearGradient id="brush-highlight" gradientUnits="userSpaceOnUse" x1="550" y1="361" x2="470" y2="455">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.48" stop-color="#f5f6f7" />
+      <stop offset="1" stop-color="#b6bac0" />
+    </linearGradient>
+    <linearGradient id="spark-main" gradientUnits="userSpaceOnUse" x1="351" y1="120" x2="410" y2="228">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.38" stop-color="#fafbfc" />
+      <stop offset="0.65" stop-color="#e0e2e5" />
+      <stop offset="1" stop-color="#8c9198" />
+    </linearGradient>
+    <linearGradient id="spark-left" gradientUnits="userSpaceOnUse" x1="312" y1="193" x2="324" y2="231">
+      <stop offset="0" stop-color="#f6f7f8" />
+      <stop offset="0.45" stop-color="#c8cbd0" />
+      <stop offset="1" stop-color="#676d75" />
+    </linearGradient>
+    <linearGradient id="spark-right" gradientUnits="userSpaceOnUse" x1="431" y1="193" x2="443" y2="231">
+      <stop offset="0" stop-color="#f6f7f8" />
+      <stop offset="0.45" stop-color="#c8cbd0" />
+      <stop offset="1" stop-color="#676d75" />
+    </linearGradient>
+    <linearGradient id="pixel-silver" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.45" stop-color="#e8eaed" />
+      <stop offset="1" stop-color="#9ca1a8" />
+    </linearGradient>
+    <linearGradient id="pixel-gray" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a9097" />
+      <stop offset="1" stop-color="#53595f" />
+    </linearGradient>
+  </defs>
+  <g id="code-brackets" aria-label="Corchetes de código">
+    <path id="left-bracket" d="M 150 310 L 54 405 L 124 480" fill="none" stroke="url(#bracket-left)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" />
+    <path id="right-bracket" d="M 599 310 L 696 405 L 620 480" fill="none" stroke="url(#bracket-right)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g id="monogram-d" aria-label="Monograma D y unión inferior">
+    <path id="d-body" d="M 308 258 H 423 C 516 258 590 329 590 424 C 590 519 517 595 420 595 H 358 L 291 482 L 350 454 L 395 530 H 422 C 480 530 522 482 522 423 C 522 367 478 322 423 322 H 347 Z" fill="url(#silver-d)" stroke="#858a91" stroke-width="1.2" stroke-linejoin="round" />
+    <path id="d-lower-reflection" d="M 394 530 H 422 C 476 530 514 489 521 443 C 526 479 507 520 479 545 C 453 568 421 575 386 570 C 378 564 377 551 379 540 Z" fill="url(#silver-d-reflection)" opacity="0.55" />
+  </g>
+  <g id="monogram-a" aria-label="Monograma A">
+    <path id="a-depth" d="M 104 579 L 298 361 L 360 478 L 311 476 L 286 421 L 211 579 Z" fill="url(#graphite-a)" stroke="#62676d" stroke-width="0.8" stroke-linejoin="round" />
+    <path id="a-face" d="M 104 579 L 301 241 L 414 447 L 357 477 L 298 361 L 228 481 C 177 496 133 529 104 579 Z" fill="url(#silver-a)" stroke="#c1c4c8" stroke-width="0.8" stroke-linejoin="round" />
+  </g>
+  <g id="brush" aria-label="Pincel y trazo creativo">
+    <path id="brush-back" d="M 449 446 C 450 416 471 390 501 382 C 528 375 544 365 554 354 C 554 391 546 419 521 441 C 503 457 480 459 459 455 Z" fill="url(#brush-silver)" stroke="#c2c5ca" stroke-width="0.7" />
+    <path id="brush-shadow-strand" d="M 452 449 C 459 418 477 405 500 399 C 486 411 470 431 465 455 L 459 455 Z" fill="url(#brush-shadow)" />
+    <path id="brush-light-strand" d="M 465 455 C 476 426 492 419 517 407 C 535 398 548 379 554 354 C 553 396 541 422 517 439 C 500 452 480 458 465 455 Z" fill="url(#brush-highlight)" />
+    <path id="ribbon" d="M 104 579 C 136 522 169 495 226 480 C 294 463 367 469 424 437 L 443 466 C 389 498 320 505 248 505 C 184 506 133 530 104 579 Z" fill="url(#ribbon-silver)" stroke="#b9bdc2" stroke-width="0.7" stroke-linejoin="round" />
+    <path id="ferrule" d="M 421 438 L 439 430 C 450 432 458 446 460 456 L 443 466 C 438 454 430 444 421 438 Z" fill="url(#ferrule-silver)" stroke="#858b92" stroke-width="0.8" />
+  </g>
+  <g id="pixels" aria-label="Píxeles digitales">
+    <rect id="pixel-1" x="183" y="534" width="28" height="28" rx="2.4" fill="url(#pixel-silver)" stroke="#858a91" stroke-width="0.7" />
+    <rect id="pixel-2" x="147" y="558" width="33" height="35" rx="2.4" fill="url(#pixel-silver)" stroke="#858a91" stroke-width="0.7" />
+    <rect id="pixel-3" x="116" y="592" width="26" height="26" rx="2.4" fill="url(#pixel-silver)" stroke="#858a91" stroke-width="0.7" />
+    <rect id="pixel-4" x="158" y="602" width="18" height="18" rx="2.4" fill="url(#pixel-gray)" stroke="#858a91" stroke-width="0.7" />
+    <rect id="pixel-5" x="95" y="619" width="17" height="17" rx="2.4" fill="url(#pixel-silver)" stroke="#858a91" stroke-width="0.7" />
+  </g>
+  <g id="sparkles" aria-label="Destellos creativos">
+    <path id="spark-main-shape" d="M 374 105 C 381.44 156.1 391.36 165.2 436 175 C 391.36 184.8 381.44 193.9 374 245 C 366.56 193.9 356.64 184.8 312 175 C 356.64 165.2 366.56 156.1 374 105 Z" fill="url(#spark-main)" stroke="#a4a9b0" stroke-width="0.6" />
+    <path id="spark-left-shape" d="M 315 190 C 317.28 205.33 320.32 208.06 334 211 C 320.32 213.94 317.28 216.67 315 232 C 312.72 216.67 309.68 213.94 296 211 C 309.68 208.06 312.72 205.33 315 190 Z" fill="url(#spark-left)" />
+    <path id="spark-right-shape" d="M 434 190 C 436.28 205.33 439.32 208.06 453 211 C 439.32 213.94 436.28 216.67 434 232 C 431.72 216.67 428.68 213.94 415 211 C 428.68 208.06 431.72 205.33 434 190 Z" fill="url(#spark-right)" />
+  </g>
+</svg>

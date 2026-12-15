@@ -62,5 +62,25 @@
     "brief": "Ilustración colorida y expresiva, contornos limpios, luz motivada y encuadres narrativos. Mantener facciones de referencia y jerarquía informativa en ambos formatos.",
     "visual_review": "pending"
   },
-  "render_mode": "review-first"
+  "render_mode": "review-first",
+  "branding": {
+    "watermark_enabled": true,
+    "asset_id": "arturdevs-codeart-isotipo-white-silver",
+    "placement_strategy": "adaptive-per-shot-and-format",
+    "review": "pending"
+  },
+  "covers": {
+    "horizontal": {
+      "path": "cover-horizontal.png",
+      "sha256": "",
+      "hook": "Gancho de ejemplo",
+      "review": "pending"
+    },
+    "vertical": {
+      "path": "cover-vertical.png",
+      "sha256": "",
+      "hook": "Gancho de ejemplo",
+      "review": "pending"
+    }
+  }
 }

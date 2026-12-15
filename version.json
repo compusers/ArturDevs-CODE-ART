@@ -1,6 +1,6 @@
 {
   "name": "ArturDevs CODE ART Direct",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "channel": "experimental",
   "workflow": "editorial-cinema",
   "stable_approved": false,
@@ -91,6 +91,40 @@
       "internal_visual_review_required": true,
       "late_audio_waives_approval": false,
       "direct_manifest_approval": "not-required"
+    },
+    "branding": {
+      "guide": "references/BRANDING-TEASER.md",
+      "watermark_default": true,
+      "explicit_opt_out": true,
+      "asset_id": "arturdevs-codeart-isotipo-white-silver",
+      "svg": "assets/branding/ArturDevs-CodeArt-Blanco-Plata.svg",
+      "json": "assets/branding/ArturDevs-CodeArt-Blanco-Plata.json",
+      "asset_sha256": {
+        "svg": "cbf334fafa457a963abad047757464e09bf7bb9cce15ee62f8b35dcb7b67aab1",
+        "json": "77f912a8c6dc823a4732281fa69bc59720f75e77f0018f03e518ef71ad1afcd5"
+      },
+      "composition": "postproduction-overlay",
+      "adaptive_position": true,
+      "adaptive_scale": true,
+      "adaptive_opacity": true,
+      "preserve_aspect_ratio": true,
+      "applies_to_covers": true
+    },
+    "teaser": {
+      "cover_per_requested_format": true,
+      "independent_compositions": true,
+      "formats": [
+        "png",
+        "jpg"
+      ],
+      "opening_from_first_frame": true,
+      "opening_seconds_suggested": [
+        0.8,
+        2
+      ],
+      "preserve_master_clock": true,
+      "verify_decoded_first_frame": true,
+      "gallery_thumbnail_guaranteed": false
     }
   }
 }
