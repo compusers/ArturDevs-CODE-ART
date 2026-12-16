@@ -29,3 +29,6 @@ Dos composiciones independientes, una narración maestra, MP4 H.264/AAC. Mantene
 
 ## Marca y portada teaser
 Aplicar references/BRANDING-TEASER.md: generar una portada teaser independiente por formato solicitado, abrir cada MP4 con esa portada o su variante animada desde el primer fotograma visible y superponer el isotipo oficial blanco/plata por defecto. Si el usuario indica «sin marca de agua» o equivalente, omitir la marca de CODE ART en todos los fotogramas y portadas de esa producción. No alterar las marcas del cliente ni otros créditos requeridos. Posición, escala y opacidad se adaptan estratégicamente al contenido y al encuadre; mantener legibilidad, proporción, continuidad y áreas seguras. El isotipo oficial es un recurso persistente autorizado, no una escena histórica. Registrar branding y covers en el manifiesto y verificar los MP4 finales; el validador de escenas no certifica estas capas.
+
+## Composición Motion Cinema
+Aplicar references/MOTION-CINEMA.md al plan de cada plano, con objetos y efectos independientes y un propósito semántico. Un objeto antropomorfizado generado puede cumplir el rol de personaje en un video informativo cuando resulte apropiado. No sustituir personajes humanos expresamente solicitados. Mantener aprobación, identidad, estilo, audio y marca de agua.

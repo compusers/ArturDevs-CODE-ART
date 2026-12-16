@@ -65,3 +65,9 @@
 - Referencia rectora: compusers/ArturDevs-CHATGPT ad130151ec4add73a7d6f0ff8ec10ddd81941229; CODE ART base 601e9a4badbdf3de09ee20d43d75572df17b4398.
 - Inspección local de los activos SVG/JSON oficiales: 19 figuras y 16 degradados coinciden en sus atributos y valores; SVG 750×750 con rasterización CairoSVG RGBA y fondo transparente; no se encontraron referencias externas de recursos. Se conservan los bytes originales mediante verificación de hashes Git.
 - Política de marca habilitada por defecto y desactivación explícita, portadas independientes, apertura sin negro y reloj maestro conservado. Ejemplos de manifiesto con revisión pendiente. No se modifica el validador de escenas ni su suite. No se ha renderizado un videoclip nuevo ni probado el comportamiento de galerías; la aplicación de marca y teaser depende del compositor y debe verificarse en cada producción.
+
+## Direct 0.9.0 — Motion Cinema
+
+- Base: 3d202c85bb6b5165c8fc7890c8009cafbdd50985; referencia rectora ad130151ec4add73a7d6f0ff8ec10ddd81941229, consultada en el análisis anterior.
+- Nueve pruebas locales de motion: movimiento, determinismo, interpolación, partículas, hash, ruta, orden de keyframes, valores no finitos, opacidad y límites de fotograma (9/9 casos). Python y Pillow 12.3.0; FFmpeg local.
+- Dos renders sintéticos de cuatro segundos, 640×360 y 360×640, H.264, 30 FPS, 120 fotogramas cada uno según ffprobe; decodificación completa. Se utilizó el isotipo oficial rasterizado en una capa con posición independiente por formato; primer fotograma guardado como PNG. Los renders son silenciosos y gráficos programáticos de laboratorio, no arte neuronal ni producción final. No se valida todavía exportación Full HD narrada ni movimiento adaptativo automático de marca. El módulo no agrega audio, portada artística o marca automáticamente. La suite anterior y las fichas de identidad permanecen sin modificar.

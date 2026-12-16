@@ -1,8 +1,8 @@
 {
   "name": "ArturDevs CODE ART Direct",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "channel": "experimental",
-  "workflow": "editorial-cinema",
+  "workflow": "motion-cinema",
   "stable_approved": false,
   "outputs": [
     {
@@ -68,7 +68,8 @@
       ],
       "group_distinct_people": true,
       "group_inclusion_conditional": true,
-      "profile_required_when_selected": true
+      "profile_required_when_selected": true,
+      "anthropomorphic_object_allowed_for_informational_when_appropriate": true
     },
     "character_identity_references": {
       "ahtziri": "characters/ahtziri.json",
@@ -125,6 +126,30 @@
       "preserve_master_clock": true,
       "verify_decoded_first_frame": true,
       "gallery_thumbnail_guaranteed": false
+    },
+    "motion": {
+      "guide": "references/MOTION-CINEMA.md",
+      "compositor": "tools/motion.py",
+      "renderer": "tools/motion_render.py",
+      "modes": [
+        "generative-cinema",
+        "layered-motion",
+        "data-motion",
+        "concept-motion",
+        "interface-motion"
+      ],
+      "implemented_tracks": [
+        "x",
+        "y",
+        "scale",
+        "rotation",
+        "opacity",
+        "glow"
+      ],
+      "particles": "deterministic-sprites",
+      "low_level_visual_only": true,
+      "audio_mux_external": true,
+      "specialized_modules_pending": true
     }
   }
 }

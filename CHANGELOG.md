@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 — Motion Cinema (experimental)
+
+- Composición RGBA independiente por capas, seis propiedades animadas con interpolación suave, partículas deterministas y resplandor.
+- Render local H.264 de segmentos visuales con PNG inicial y decodificación completa. Audio y controles editoriales se integran en el flujo de producción.
+- Cinco modalidades creativas, manteniendo identidad, arte neuronal, ausencia de rigs, estilo, marca, teaser y entrega dual. Objetos antropomorfizados admisibles como personaje informativo cuando aporten valor.
+
 ## 0.8.0 — Identidad visual y teaser (experimental)
 
 - Isotipo oficial blanco/plata SVG y JSON, marca de agua predeterminada y opción explícita sin marca.

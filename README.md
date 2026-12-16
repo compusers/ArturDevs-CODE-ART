@@ -2,7 +2,7 @@
 
 **Una instrucción, ilustraciones informativas originales, dos videos.**
 
-Direct 0.8.0 — Editorial Cinema. Metodología audiovisual experimental que desarrolla el lenguaje visual a partir del guion, no de una biblioteca de escenas preestablecidas.
+Direct 0.9.0 — Motion Cinema. Metodología audiovisual experimental que desarrolla el lenguaje visual a partir del guion, no de una biblioteca de escenas preestablecidas.
 
 ## Uso
 
@@ -26,3 +26,6 @@ Consultar el [manifiesto de ejemplo](examples/visual-manifest.json). La validaci
 La publicación activa contiene instrucciones, dos fichas textuales de identidad, activos oficiales de marca SVG/JSON, contrato visual y pruebas; no distribuye imágenes históricas, locaciones, rigs ni el motor rc.25. Los paquetes experimentales anteriores son históricos y no son fuentes de activos para el flujo vigente. No constituye un modelo entrenado ni instala herramientas. La producción requiere un anfitrión con generador de imágenes y renderizador compatible. No se declara versión estable.
 
 [Historial](CHANGELOG.md) · [QA](QA.md) · [Seguridad](SECURITY.md)
+
+## Motion Cinema
+Consultar [composición multicapa](references/MOTION-CINEMA.md). El compositor local permite pistas independientes de posición, escala, rotación de objetos, opacidad y resplandor, con partículas deterministas. Genera segmentos visuales sin audio y su primer fotograma. El flujo profesional debe integrar arte, marca, teaser, subtítulos y mezcla final según SKILL.md. No es un motor esquelético ni un generador de video neuronal.

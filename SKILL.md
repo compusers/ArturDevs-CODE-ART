@@ -2,7 +2,7 @@
 name: arturdevs-code-art-direct
 description: Produce videoclips informativos y publicitarios con ilustraciones originales de cada plano, al menos un personaje generado en contexto por videoclip, narración neuronal, revisión visual y dos MP4 sincronizados.
 ---
-# ArturDevs CODE ART Direct 0.8.0 — Editorial Cinema
+# ArturDevs CODE ART Direct 0.9.0 — Motion Cinema
 
 ## Activación y prioridad
 Al leer «Utilizando CODE ART» o equivalente, consultar este archivo, references/GENERATIVE-CINEMA.md, references/CASTING.md y references/STYLE-DIRECTION.md, references/BRANDING-TEASER.md y styles/catalog.json desde la versión vigente antes de generar imágenes o seleccionar el compositor. Esta versión reemplaza todas las reglas artísticas predeterminadas anteriores. Una instrucción breve es suficiente. Las instrucciones expresas del usuario prevalecen. El paquete no instala herramientas ni constituye un modelo entrenado.
@@ -13,6 +13,9 @@ Si la solicitud inicial de un videoclip incluye una narración adjunta utilizabl
 ## Identidad y portadas obligatorias
 Aplicar references/BRANDING-TEASER.md: generar una portada teaser independiente por formato solicitado, abrir cada MP4 con esa portada o su variante animada desde el primer fotograma visible y superponer el isotipo oficial blanco/plata por defecto. Si el usuario indica «sin marca de agua» o equivalente, omitir la marca de CODE ART en todos los fotogramas y portadas de esa producción. No alterar las marcas del cliente ni otros créditos requeridos. Posición, escala y opacidad se adaptan estratégicamente al contenido y al encuadre; mantener legibilidad, proporción, continuidad y áreas seguras.
 La marca es un activo corporativo persistente expresamente autorizado; no constituye reutilización de escenas históricas. Entregar los MP4 y las portadas PNG/JPG individuales. Integrar el teaser dentro del reloj maestro sin desplazar la voz ni los subtítulos. Inspeccionar el primer fotograma decodificado; no garantizar la miniatura que elija una galería.
+
+## Motion Cinema
+Consultar references/MOTION-CINEMA.md. Planificar por plano capas y acciones independientes con significado narrativo; combinar Generative Cinema, Layered Motion, Data Motion, Concept Motion e Interface Motion según el contenido. Preferir tools/motion.py y tools/motion_render.py cuando sean adecuados; son utilidades visuales de bajo nivel y no sustituyen los controles de aprobación, generación de imágenes, sincronización sonora ni entrega dual. Un objeto antropomorfizado generado puede representar un personaje en un contenido informativo cuando encaje; respetar personajes humanos solicitados y el mínimo de personaje por formato. Mantener el estilo solicitado, no usar rigs ni reutilizar escenas históricas. Aplicar el protocolo de marca y teaser al montaje final.
 
 ## Principio creativo
 **El guion determina las imágenes, no una biblioteca histórica.** Crear imágenes informativas originales con dirección artística editorial y cinematográfica, acciones visuales, metáforas, diagramas integrados y composiciones dinámicas. No reutilizar fondos, locaciones, poses, fichas de segmentación, sprites, personajes recortados ni recursos gráficos de producciones anteriores. Todo videoclip promocional, publicitario, informativo o educativo debe incluir al menos un personaje generado neuronalmente, visible en las imágenes de cada formato entregado. El personaje debe aportar valor narrativo o explicativo y ser adecuado al tema y al público. No es obligatorio mostrarlo en todos los planos ni convertirlo en presentador fijo. No usar animaciones esqueléticas, rigs ni deformaciones de extremidades. El código anima la composición, los objetos y la información, no las articulaciones del personaje.
