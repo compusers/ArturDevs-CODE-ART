@@ -2,7 +2,7 @@
 
 **Una instrucción, ilustraciones informativas originales, dos videos.**
 
-Direct 0.9.2 — Motion Cinema. Metodología audiovisual experimental que desarrolla el lenguaje visual a partir del guion, no de una biblioteca de escenas preestablecidas.
+Direct 0.9.3 — Motion Cinema. Metodología audiovisual experimental que desarrolla el lenguaje visual a partir del guion, no de una biblioteca de escenas preestablecidas.
 
 ## Uso
 

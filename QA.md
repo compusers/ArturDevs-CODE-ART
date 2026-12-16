@@ -77,3 +77,6 @@ Cinco casos de prueba nuevos ejecutados satisfactoriamente en la suite local acu
 
 ## Direct 0.9.2
 Cinco casos nuevos satisfactorios en la suite local acumulada de Motion Cinema; hashes de fuentes y pruebas verificados. No certifica producción narrada.
+
+## Direct 0.9.3
+Cinco casos nuevos satisfactorios en la suite local acumulada: profundidad relativa, capas en pantalla, identidad inicial y límites. Hashes de fuentes y pruebas verificados. Compatibilidad con los nueve tests de composición 0.9.0 en la ejecución acumulada.

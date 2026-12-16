@@ -4,6 +4,7 @@ import math
 import random
 from pathlib import Path
 from PIL import Image, ImageFilter
+from parallax import Camera
 
 FIELDS = {"x": (0, 1, .5), "y": (0, 1, .5), "scale": (.05, 4, 1),
           "rotation": (-360, 360, 0), "opacity": (0, 1, 1), "glow": (0, 1, 0)}
@@ -67,6 +68,7 @@ class Composition:
         if not (min(self.w, self.h) >= 64 and max(self.w, self.h) <= 1920 and self.w%2 == self.h%2 == 0 and self.w*self.h <= 2_073_600 and self.fps in (24, 25, 30) and 1 <= self.frames <= self.fps*120):
             raise ValueError("unsupported output")
         self.duration = self.frames/self.fps
+        self.camera = Camera(spec.get("camera", {}), self.duration)
         root = Path(root).resolve()
         assets = spec["assets"]
         layers = spec["layers"]
@@ -103,17 +105,21 @@ class Composition:
                     if time <= previous:
                         raise ValueError("unordered keyframes")
                     previous = time
-            self.layers.append((layer["asset"], start, end, width, tracks))
+            depth = layer.get("depth")
+            if depth is not None:
+                number(depth, 0, 1)
+            self.layers.append((layer["asset"], start, end, width, tracks, depth))
 
     def frame(self, index):
         if type(index) is not int or not 0 <= index < self.frames:
             raise ValueError("frame outside timeline")
         t = index/self.fps
         canvas = Image.new("RGBA", (self.w, self.h), (0, 0, 0, 255))
-        for asset, start, end, width, tracks in self.layers:
+        for asset, start, end, width, tracks, depth in self.layers:
             if not start <= t < end:
                 continue
             p = {k: track(tracks[k], t) if k in tracks else v[2] for k, v in FIELDS.items()}
+            p = self.camera.project(p, depth, t, track)
             if not p["opacity"]:
                 continue
             src = self.images[asset]

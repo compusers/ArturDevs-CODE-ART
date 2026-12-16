@@ -2,7 +2,7 @@
 name: arturdevs-code-art-direct
 description: Produce videoclips informativos y publicitarios con ilustraciones originales de cada plano, al menos un personaje generado en contexto por videoclip, narración neuronal, revisión visual y dos MP4 sincronizados.
 ---
-# ArturDevs CODE ART Direct 0.9.2 — Motion Cinema
+# ArturDevs CODE ART Direct 0.9.3 — Motion Cinema
 
 ## Activación y prioridad
 Al leer «Utilizando CODE ART» o equivalente, consultar este archivo, references/GENERATIVE-CINEMA.md, references/CASTING.md y references/STYLE-DIRECTION.md, references/BRANDING-TEASER.md y styles/catalog.json desde la versión vigente antes de generar imágenes o seleccionar el compositor. Esta versión reemplaza todas las reglas artísticas predeterminadas anteriores. Una instrucción breve es suficiente. Las instrucciones expresas del usuario prevalecen. El paquete no instala herramientas ni constituye un modelo entrenado.

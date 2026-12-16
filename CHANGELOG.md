@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.3 — Depth & Camera (experimental)
+
+- Cámara 2.5D con profundidad por capa, paneo y zoom, y overlays independientes en pantalla.
+
 ## 0.9.2 — Data Motion (experimental)
 
 - Contadores, barras comparativas y progreso con valores declarados, unidades y escalas verificables.

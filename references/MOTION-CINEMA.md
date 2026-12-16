@@ -29,3 +29,6 @@ Revisar fotogramas intermedios, continuidad de posiciones, legibilidad y ausenci
 
 ## 0.9.2 — Data Motion
 `data_motion.panel(frame, box, font, t, series, maximum, kind, unit, color)` dibuja bars (1–8 series), progress o counter (una serie). Cada serie incluye label y keys [[segundo,valor],...]. Escala explícita, sin truncar barras fuera de rango; números mostrados redondeados a enteros. Registrar fuentes y unidades; diferenciar valores reales de simulaciones e interpolación visual. No inventar estadísticas.
+
+## 0.9.3 — Depth & Camera
+El manifiesto admite camera con tracks x, y y zoom y depth opcional por capa (0 a 1). La profundidad modula paneo y zoom en tiempo real. Las capas sin depth permanecen en espacio de pantalla, incluidos subtítulos y marca. Mantener márgenes del fondo y comprobar que el movimiento no revele bordes vacíos. Es una proyección de planos 2.5D, no reconstrucción 3D, oclusión automática ni perspectiva física completa.
