@@ -1,7 +1,7 @@
 # Motion Cinema — composición multicapa
 
 ## Dirección semántica
-Seleccionar por plano la técnica que explique mejor la narración: Generative Cinema (ilustración neuronal), Layered Motion (capas con acciones independientes), Data Motion (cifras y comparaciones), Concept Motion (metáforas de procesos), Interface Motion (demostraciones de software). Combinar modalidades sin cambiar accidentalmente la estética pedida. No reproducir activos, guiones, marcas o diseños de terceros. Las últimas tres modalidades son estrategias creativas; sus módulos especializados pertenecen al roadmap.
+Seleccionar por plano la técnica que explique mejor la narración: Generative Cinema (ilustración neuronal), Layered Motion (capas con acciones independientes), Data Motion (cifras y comparaciones), Concept Motion (metáforas de procesos), Interface Motion (demostraciones de software). Combinar modalidades sin cambiar accidentalmente la estética pedida. No reproducir activos, guiones, marcas o diseños de terceros. Desde 0.9.4 existen primitivas reutilizables iniciales para las modalidades; no constituyen motores especializados completos.
 
 El movimiento debe expresar una causa, transformación, relación, cantidad o recorrido. Diseñar una composición original por formato. Separar fondo, objetos, información, efectos, personaje completo cuando corresponda, subtítulos y marca. Generar arte neuronal y capas transparentes originales cuando corresponda; no reducir una producción ilustrada a iconos genéricos. No deformar el cuerpo, usar rigs ni animar articulaciones. Para un tema informativo, un objeto antropomorfizado generado puede cumplir la función de personaje si aporta valor narrativo; si el usuario pide personas o un personaje humano, respetar el reparto y fichas correspondientes. Mantener al menos un personaje generado en cada formato para promocionales, informativos y educativos. Un objeto inanimado sin caracterización no cuenta por sí solo como personaje.
 
@@ -22,7 +22,7 @@ El comando renderiza un **segmento visual sin audio**, exporta un PNG del fotogr
 Revisar fotogramas intermedios, continuidad de posiciones, legibilidad y ausencia de superposiciones. Una escena completa que solo hace zoom no demuestra movimiento multicapa. No declarar lip-sync, animación corporal continua o 3D real por transformar sprites. Evitar cortes negros, incluir teaser y validar el MP4 final según BRANDING-TEASER.md. Los fixtures técnicos pueden ser gráficos sintéticos, no son ejemplos comerciales ni evidencia de generación neuronal.
 
 ## Roadmap
-0.9.1 subtítulos temporizados por palabra cuando existan marcas verificadas; 0.9.2 contadores, gráficos e indicadores; 0.9.3 perspectiva 2.5D y cámara; 0.9.4 interfaces y metáforas reutilizables; 0.9.5 comparativas audiovisuales completas; 1.0.0 condicionada a aceptación. No atribuir estas capacidades especializadas al compositor 0.9.0.
+0.9.1–0.9.4: módulos iniciales implementados; 0.9.5: validación comparativa audiovisual completa; 1.0.0: condicionada a aceptación.
 
 ## 0.9.1
 `Captions(cues, duration, mode)` consume grupos `words` con text/start/end y emphasis opcional. Intervalos ordenados sin solapamientos; tiempos en segundos del reloj maestro. `draw(frame,t,font,y,accent)` devuelve RGB con hasta tres líneas y resaltado de palabra activa en karaoke o términos elegidos en emphasis. Sin alineación fiable, emplear subtítulos por frase con tiempos verificados, sin presentar tiempos estimados como fonéticos. El módulo no transcribe ni solicita audio externo.
@@ -32,3 +32,6 @@ Revisar fotogramas intermedios, continuidad de posiciones, legibilidad y ausenci
 
 ## 0.9.3 — Depth & Camera
 El manifiesto admite camera con tracks x, y y zoom y depth opcional por capa (0 a 1). La profundidad modula paneo y zoom en tiempo real. Las capas sin depth permanecen en espacio de pantalla, incluidos subtítulos y marca. Mantener márgenes del fondo y comprobar que el movimiento no revele bordes vacíos. Es una proyección de planos 2.5D, no reconstrucción 3D, oclusión automática ni perspectiva física completa.
+
+## 0.9.4 — Interface & Concept Motion
+`concept_motion.overlay(frame, box, font, t, kind, spec)` admite toggle (label y keys de 0 a 1) y flow (nodes de 2 a 5, rate, count). Representa estados y desplazamiento de paquetes, no interfaces reales. El renderizador `motion_render.render(spec, root, output, decorate=None)` admite un callback Python de confianza `decorate(im,t)` que combina subtítulos, paneles e interfaces y debe devolver RGB de igual dimensión; no ejecutar código de manifiestos externos. El PNG se obtiene del fotograma inicial decorado. El compositor no añade automáticamente audio, logotipo, arte neuronal o guion. Validar y multiplexar la narración de forma externa según metodología.

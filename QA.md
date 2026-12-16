@@ -80,3 +80,6 @@ Cinco casos nuevos satisfactorios en la suite local acumulada de Motion Cinema; 
 
 ## Direct 0.9.3
 Cinco casos nuevos satisfactorios en la suite local acumulada: profundidad relativa, capas en pantalla, identidad inicial y límites. Hashes de fuentes y pruebas verificados. Compatibilidad con los nueve tests de composición 0.9.0 en la ejecución acumulada.
+
+## Direct 0.9.4
+Suite local acumulada: 29/29 pruebas (9 de 0.9.0 y 20 nuevas). Se ejecutaron dos MP4 sintéticos de 4 s, 640×360 y 360×640, 120 fotogramas cada uno a 30 FPS, H.264 y decodificación completa, con isotipo rasterizado, subtítulos de tiempos sintéticos, cámara 2.5D, barra de progreso, flujo e interruptor. Se guardaron PNG iniciales decorados. Las pruebas de visual_gate históricas no se reejecutaron en esta sesión y su fuente no se modifica. No se utilizó narración, arte neuronal, servicios externos ni se certificó calidad comercial. Los hashes de fuentes y pruebas se contrastan antes de publicar.

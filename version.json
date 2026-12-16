@@ -1,6 +1,6 @@
 {
   "name": "ArturDevs CODE ART Direct",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "channel": "experimental",
   "workflow": "motion-cinema",
   "stable_approved": false,
@@ -149,12 +149,15 @@
       "particles": "deterministic-sprites",
       "low_level_visual_only": true,
       "audio_mux_external": true,
-      "specialized_modules_pending": true,
+      "specialized_modules_pending": false,
       "modules": {
         "captions": "tools/captions.py",
         "data": "tools/data_motion.py",
-        "camera": "tools/parallax.py"
-      }
+        "camera": "tools/parallax.py",
+        "concept": "tools/concept_motion.py"
+      },
+      "implementation_scope": "initial reusable primitives; not full production validation",
+      "overlay_callback": true
     }
   }
 }

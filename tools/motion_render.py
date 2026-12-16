@@ -6,8 +6,15 @@ from pathlib import Path
 from motion import Composition
 
 
-def render(spec, root, output):
+def render(spec, root, output, decorate=None):
     comp = Composition(spec, root)
+    def frame(index):
+        im = comp.frame(index)
+        if decorate is not None:
+            im = decorate(im, index/comp.fps)
+        if im.size != (comp.w, comp.h) or im.mode != "RGB":
+            raise ValueError("overlay must preserve RGB frame dimensions")
+        return im
     output = Path(output)
     if output.suffix != ".mp4" or output.exists() or output.with_suffix(".png").exists():
         raise ValueError("new MP4 output required")
@@ -20,7 +27,7 @@ def render(spec, root, output):
         with subprocess.Popen(cmd, stdin=subprocess.PIPE) as proc:
             try:
                 for i in range(comp.frames):
-                    proc.stdin.write(comp.frame(i).tobytes())
+                    proc.stdin.write(frame(i).tobytes())
             except BaseException:
                 proc.kill()
                 raise
@@ -29,7 +36,7 @@ def render(spec, root, output):
             if proc.wait():
                 raise RuntimeError("ffmpeg failed")
         subprocess.run(["ffmpeg", "-v", "error", "-xerror", "-i", str(output), "-f", "null", "-"], check=True)
-        comp.frame(0).save(output.with_suffix(".png"))
+        frame(0).save(output.with_suffix(".png"))
     except BaseException:
         output.unlink(missing_ok=True)
         output.with_suffix(".png").unlink(missing_ok=True)

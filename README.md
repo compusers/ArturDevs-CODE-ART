@@ -2,7 +2,7 @@
 
 **Una instrucción, ilustraciones informativas originales, dos videos.**
 
-Direct 0.9.3 — Motion Cinema. Metodología audiovisual experimental que desarrolla el lenguaje visual a partir del guion, no de una biblioteca de escenas preestablecidas.
+Direct 0.9.4 — Motion Cinema. Metodología audiovisual experimental que desarrolla el lenguaje visual a partir del guion, no de una biblioteca de escenas preestablecidas.
 
 ## Uso
 
@@ -29,3 +29,6 @@ La publicación activa contiene instrucciones, dos fichas textuales de identidad
 
 ## Motion Cinema
 Consultar [composición multicapa](references/MOTION-CINEMA.md). El compositor local permite pistas independientes de posición, escala, rotación de objetos, opacidad y resplandor, con partículas deterministas. Genera segmentos visuales sin audio y su primer fotograma. El flujo profesional debe integrar arte, marca, teaser, subtítulos y mezcla final según SKILL.md. No es un motor esquelético ni un generador de video neuronal.
+
+## Módulos 0.9.1–0.9.4
+Subtítulos dinámicos (`tools/captions.py`), datos animados (`tools/data_motion.py`), cámara 2.5D (`tools/parallax.py`) e interfaces y flujos (`tools/concept_motion.py`). `motion_render.render` admite composición adicional RGB por callback desde Python. Consultar contratos y límites en [MOTION-CINEMA.md](references/MOTION-CINEMA.md). Las exportaciones de prueba visuales no sustituyen la validación de una producción narrada.

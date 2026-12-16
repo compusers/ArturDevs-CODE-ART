@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.4 — Interface & Concept Motion (experimental)
+
+- Primitivas de interruptores y flujos de nodos animados; callback de composición para integrar datos y subtítulos con cámara y capas.
+- Prueba integrada dual visual con isotipo oficial. No certifica producción narrada Full HD ni alineación de voz.
+
 ## 0.9.3 — Depth & Camera (experimental)
 
 - Cámara 2.5D con profundidad por capa, paneo y zoom, y overlays independientes en pantalla.

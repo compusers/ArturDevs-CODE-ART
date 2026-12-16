@@ -2,7 +2,7 @@
 name: arturdevs-code-art-direct
 description: Produce videoclips informativos y publicitarios con ilustraciones originales de cada plano, al menos un personaje generado en contexto por videoclip, narración neuronal, revisión visual y dos MP4 sincronizados.
 ---
-# ArturDevs CODE ART Direct 0.9.3 — Motion Cinema
+# ArturDevs CODE ART Direct 0.9.4 — Motion Cinema
 
 ## Activación y prioridad
 Al leer «Utilizando CODE ART» o equivalente, consultar este archivo, references/GENERATIVE-CINEMA.md, references/CASTING.md y references/STYLE-DIRECTION.md, references/BRANDING-TEASER.md y styles/catalog.json desde la versión vigente antes de generar imágenes o seleccionar el compositor. Esta versión reemplaza todas las reglas artísticas predeterminadas anteriores. Una instrucción breve es suficiente. Las instrucciones expresas del usuario prevalecen. El paquete no instala herramientas ni constituye un modelo entrenado.
@@ -38,3 +38,6 @@ Consultar references/MOTION-CINEMA.md. Planificar por plano capas y acciones ind
 Generador neuronal de imágenes para los planos; ElevenLabs para voz; Python/Pillow/OpenCV/NumPy, HTML/CSS/JS/SVG/Canvas, FFmpeg u otras herramientas disponibles para composición. No depender del motor histórico ni incorporar la antigua biblioteca de locaciones y personajes. La metodología funciona también desde el repositorio ligero si el anfitrión ofrece las herramientas requeridas. No instalar, publicar material privado ni gastar créditos sin autorización aplicable.
 
 En 0.9.1, aplicar el módulo correspondiente de references/MOTION-CINEMA.md cuando proceda. Subtítulos por frase, karaoke y énfasis con marcas temporales aportadas; composición adaptable y controles de intervalos. Mantener los controles editoriales y de audio.
+
+## Motion Cinema 0.9.4
+Aplicar las utilidades de subtítulos, datos, cámara e interfaces según references/MOTION-CINEMA.md; componer elementos informativos con acciones significativas y utilizar imágenes neuronales originales para las escenas y personajes requeridos. Las primitivas de interfaz son representaciones audiovisuales, no software interactivo. No confundir simulaciones con datos medidos ni marcas temporales sintéticas con alineación de voz. Mantener el flujo de producción directa con audio inicial, aprobación cuando proceda, marca, portadas y doble formato. El renderizador visual admite un callback de composición; la mezcla de audio sigue siendo externa.
