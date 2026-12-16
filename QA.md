@@ -74,3 +74,6 @@
 
 ## Direct 0.9.1
 Cinco casos de prueba nuevos ejecutados satisfactoriamente en la suite local acumulada de Motion Cinema. Fuente y pruebas comparadas mediante hashes Git antes de publicar. No certifica producción narrada ni resultados artísticos.
+
+## Direct 0.9.2
+Cinco casos nuevos satisfactorios en la suite local acumulada de Motion Cinema; hashes de fuentes y pruebas verificados. No certifica producción narrada.

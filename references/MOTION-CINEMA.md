@@ -26,3 +26,6 @@ Revisar fotogramas intermedios, continuidad de posiciones, legibilidad y ausenci
 
 ## 0.9.1
 `Captions(cues, duration, mode)` consume grupos `words` con text/start/end y emphasis opcional. Intervalos ordenados sin solapamientos; tiempos en segundos del reloj maestro. `draw(frame,t,font,y,accent)` devuelve RGB con hasta tres líneas y resaltado de palabra activa en karaoke o términos elegidos en emphasis. Sin alineación fiable, emplear subtítulos por frase con tiempos verificados, sin presentar tiempos estimados como fonéticos. El módulo no transcribe ni solicita audio externo.
+
+## 0.9.2 — Data Motion
+`data_motion.panel(frame, box, font, t, series, maximum, kind, unit, color)` dibuja bars (1–8 series), progress o counter (una serie). Cada serie incluye label y keys [[segundo,valor],...]. Escala explícita, sin truncar barras fuera de rango; números mostrados redondeados a enteros. Registrar fuentes y unidades; diferenciar valores reales de simulaciones e interpolación visual. No inventar estadísticas.

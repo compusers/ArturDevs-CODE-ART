@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.2 — Data Motion (experimental)
+
+- Contadores, barras comparativas y progreso con valores declarados, unidades y escalas verificables.
+
 ## 0.9.1 — Motion Cinema (experimental)
 
 - Subtítulos por frase, karaoke y énfasis con marcas temporales aportadas; composición adaptable y controles de intervalos.
