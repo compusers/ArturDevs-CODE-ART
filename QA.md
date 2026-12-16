@@ -71,3 +71,6 @@
 - Base: 3d202c85bb6b5165c8fc7890c8009cafbdd50985; referencia rectora ad130151ec4add73a7d6f0ff8ec10ddd81941229, consultada en el análisis anterior.
 - Nueve pruebas locales de motion: movimiento, determinismo, interpolación, partículas, hash, ruta, orden de keyframes, valores no finitos, opacidad y límites de fotograma (9/9 casos). Python y Pillow 12.3.0; FFmpeg local.
 - Dos renders sintéticos de cuatro segundos, 640×360 y 360×640, H.264, 30 FPS, 120 fotogramas cada uno según ffprobe; decodificación completa. Se utilizó el isotipo oficial rasterizado en una capa con posición independiente por formato; primer fotograma guardado como PNG. Los renders son silenciosos y gráficos programáticos de laboratorio, no arte neuronal ni producción final. No se valida todavía exportación Full HD narrada ni movimiento adaptativo automático de marca. El módulo no agrega audio, portada artística o marca automáticamente. La suite anterior y las fichas de identidad permanecen sin modificar.
+
+## Direct 0.9.1
+Cinco casos de prueba nuevos ejecutados satisfactoriamente en la suite local acumulada de Motion Cinema. Fuente y pruebas comparadas mediante hashes Git antes de publicar. No certifica producción narrada ni resultados artísticos.

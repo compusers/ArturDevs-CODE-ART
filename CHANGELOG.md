@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1 — Motion Cinema (experimental)
+
+- Subtítulos por frase, karaoke y énfasis con marcas temporales aportadas; composición adaptable y controles de intervalos.
+
 ## 0.9.0 — Motion Cinema (experimental)
 
 - Composición RGBA independiente por capas, seis propiedades animadas con interpolación suave, partículas deterministas y resplandor.

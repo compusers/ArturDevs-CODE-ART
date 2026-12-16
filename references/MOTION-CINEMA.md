@@ -23,3 +23,6 @@ Revisar fotogramas intermedios, continuidad de posiciones, legibilidad y ausenci
 
 ## Roadmap
 0.9.1 subtítulos temporizados por palabra cuando existan marcas verificadas; 0.9.2 contadores, gráficos e indicadores; 0.9.3 perspectiva 2.5D y cámara; 0.9.4 interfaces y metáforas reutilizables; 0.9.5 comparativas audiovisuales completas; 1.0.0 condicionada a aceptación. No atribuir estas capacidades especializadas al compositor 0.9.0.
+
+## 0.9.1
+`Captions(cues, duration, mode)` consume grupos `words` con text/start/end y emphasis opcional. Intervalos ordenados sin solapamientos; tiempos en segundos del reloj maestro. `draw(frame,t,font,y,accent)` devuelve RGB con hasta tres líneas y resaltado de palabra activa en karaoke o términos elegidos en emphasis. Sin alineación fiable, emplear subtítulos por frase con tiempos verificados, sin presentar tiempos estimados como fonéticos. El módulo no transcribe ni solicita audio externo.

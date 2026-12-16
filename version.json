@@ -1,6 +1,6 @@
 {
   "name": "ArturDevs CODE ART Direct",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "channel": "experimental",
   "workflow": "motion-cinema",
   "stable_approved": false,
@@ -149,7 +149,10 @@
       "particles": "deterministic-sprites",
       "low_level_visual_only": true,
       "audio_mux_external": true,
-      "specialized_modules_pending": true
+      "specialized_modules_pending": true,
+      "modules": {
+        "captions": "tools/captions.py"
+      }
     }
   }
 }
