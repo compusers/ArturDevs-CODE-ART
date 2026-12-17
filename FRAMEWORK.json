@@ -10,10 +10,14 @@
     "gestion-proyectos": "0.6.0",
     "devlab": "0.1.0"
   },
-  "code_art_base": "71a07242817b1dd91345a2df3b7777431230e532",
-  "decision": "Prefer authored match-cut over automatic crossfade to preserve narrative and master clock; engine opt-in, editorial social default when suitable.",
-  "rollback": "Omit loop or set mode off; revert release commit without rewriting shared history.",
-  "evidence": "tests/reports/0.9.5.json",
-  "pending": ["original narrated production", "three-cycle perceptual review", "independent activation and recovery"],
+  "code_art_base": "6b243b4ddc9e1d3695012f18a2f9cefd8847e062",
+  "decision": "Resolve explicit parameters over presets/defaults, request only unresolved choices once, record project-scoped voice reservations and review hashes.",
+  "rollback": "Revert candidate commit without rewriting history; legacy visual manifests supported.",
+  "evidence": "tests/reports/1.0.0-rc.2.json",
+  "pending": [
+    "three-cycle perceptual review",
+    "independent activation, menu/approval recovery and artifact retrieval",
+    "maintainer stable acceptance"
+  ],
   "stable_approved": false
 }

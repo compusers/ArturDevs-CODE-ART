@@ -1,16 +1,22 @@
 # ArturDevs CODE ART Direct
 
-**Una instrucción, ilustraciones informativas originales, dos videos.**
+**Una instrucción, configuración adaptativa, ilustraciones originales y video.**
 
-Direct 1.0.0-rc.1 — Motion Cinema. Candidato de metodología audiovisual que desarrolla el lenguaje visual a partir del guion, no de una biblioteca de escenas preestablecidas.
+Direct 1.0.0-rc.2 — Motion Cinema. Candidato de metodología audiovisual que desarrolla el lenguaje visual a partir del guion, no de una biblioteca de escenas preestablecidas.
 
 ## Uso
 
-1. Leer [SKILL.md](SKILL.md) y [guía artística](references/GENERATIVE-CINEMA.md), [reglas de reparto](references/CASTING.md) [dirección de estilo](references/STYLE-DIRECTION.md) y [marca y teaser](references/BRANDING-TEASER.md).
-2. Solicitar un videoclip informativo o publicitario mediante una instrucción breve.
-3. Aplicar el estilo solicitado (caricatura, realista, cinematográfico, vintage u otro), consultando el [catálogo](styles/catalog.json). Generar imágenes originales por plano en ambos formatos, guion y narración. Incluir al menos un personaje generado para el contenido, visible en ambos formatos, sin exigir su presencia en cada escena. Consultar las fichas faciales de [Ahtziri](characters/ahtziri.json) y [Arturo](characters/arturo.json) cuando se soliciten por nombre o se elijan como personajes femenino y masculino. En grupos de personas, incluir ambos cuando sea viable y generar personajes secundarios distintos. No usar antiguas locaciones ni articulaciones.
-4. Con narración válida adjunta desde la solicitud inicial, revisar internamente las ilustraciones y renderizar directamente sin aprobación previa. Sin audio inicial, revisar y aprobar el arte y adjuntar la narración si hace falta, conforme al [protocolo](references/AUDIO-HANDOFF.md). Respetar una petición expresa de revisión previa.
-5. Componer y sincronizar escenas, incluir isotipo oficial adaptativo por defecto (omitir si se pide «sin marca de agua») y comenzar con portada teaser visible desde el primer fotograma. Entregar MP4 horizontal 1920×1080 y vertical 1080×1920, 30 FPS por defecto, y una portada PNG/JPG por formato. Verificar la apertura y marca; la miniatura de galería depende del reproductor.
+Activar mediante «Utilizando CODE ART…». Consultar [SKILL.md](SKILL.md) y [configuración de producción](references/PRODUCTION-CONFIG.md). Un prompt completo activa directo con revisión interna; un prompt incompleto presenta un menú agrupado de pendientes; «revisión previa» mantiene aprobación humana. Seleccionar preset o controles de voz, personajes/presentadores (incluido cero), marca, subtítulos, música, SFX, loop, portadas, fuentes, motion y formato. No pedir de nuevo decisiones ya confirmadas. No gastar créditos sin autorización aplicable.
+
+```sh
+python tools/configurator.py resolve examples/config-complete.json
+python tools/configurator.py init examples/config-incomplete.json --state project-state/demo.json > menu.json
+python tools/menu_html.py menu.json menu.html
+```
+
+Abrir menu.html localmente y descargar las respuestas JSON; reanudar mediante el CLI descrito en la referencia. El formulario no genera medios ni inicia pagos. El anfitrión conversacional interpreta lenguaje natural, presenta el menú cuando procede y ejecuta herramientas reales; no se instala una interfaz nativa ni se altera la aplicación ChatGPT automáticamente.
+
+Mantener arte neuronal original en los encuadres independientes solicitados (1920×1080 y/o 1080×1920), reloj y audio comunes, 30 FPS por defecto. Consultar [CASTING](references/CASTING.md), [estilo](references/STYLE-DIRECTION.md), [marca/portadas](references/BRANDING-TEASER.md) y [audio](references/AUDIO-HANDOFF.md). La entrega comprende los MP4 y, cuando se habiliten, las portadas y fuentes; validar archivos reales.
 
 ## Validación visual
 
@@ -19,7 +25,7 @@ Python 3.10+ y Pillow:
 python tools/visual_gate.py manifest.json --assets assets
 python -m unittest discover -s tests -v
 ```
-Consultar el [manifiesto de ejemplo](examples/visual-manifest.json). La validación estructural no sustituye la revisión humana.
+Consultar el [manifiesto legacy](examples/visual-manifest.json) y el contrato de schema 2 en [PRODUCTION-CONFIG](references/PRODUCTION-CONFIG.md). La validación estructural no sustituye la revisión humana.
 
 ## Distribución
 
@@ -37,6 +43,6 @@ Subtítulos dinámicos (`tools/captions.py`), datos animados (`tools/data_motion
 
 Aplicar [references/SEAMLESS-LOOP.md](references/SEAMLESS-LOOP.md) desde el guion en piezas diseñadas para repetición social; preferir match-cut narrativo y visual, permitir desactivarlo cuando el cierre requiera autonomía. No forzar loops ni alterar el reloj, las palabras, los subtítulos, las reglas de marca, las portadas o la revisión. Verificar la unión final de cada formato en tres ciclos, incluidos audio y texto. Las métricas técnicas no sustituyen revisión audiovisual. Consultar [ROADMAP.md](ROADMAP.md) para las puertas de estabilidad.
 
-## Candidato 1.0.0-rc.1
+## Candidato 1.0.0-rc.2
 
 La matriz [release/acceptance.json](release/acceptance.json) y el comando `python tools/release_gate.py` mantienen bloqueada la promoción estable mientras existan criterios pendientes. El código comprueba estado y presencia de evidencia, no certifica autenticidad ni reemplaza revisión humana. La evidencia sintética Full HD de 0.9.5 no sustituye una producción narrada integral.

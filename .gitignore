@@ -9,3 +9,5 @@ node_modules/
 /qa/
 /engine/output/
 /engine/qa/
+
+/project-state/

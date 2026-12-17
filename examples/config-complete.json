@@ -1,0 +1,22 @@
+{
+  "preset": "commercial",
+  "topic": "Promocionar un estudio creativo con una metáfora visual de luz.",
+  "formats": ["vertical", "horizontal"],
+  "max_duration_seconds": 60,
+  "style": "cinematic",
+  "narration": "male",
+  "language": "es-MX",
+  "voice": "Esteban",
+  "character_count": 2,
+  "characters": ["Arturo", "Ahtziri"],
+  "presenters": ["Arturo"],
+  "watermark": false,
+  "captions": "karaoke",
+  "music": true,
+  "sound_effects": true,
+  "loop": "match-cut",
+  "covers": true,
+  "sources": true,
+  "motion": "integral",
+  "mode": "direct"
+}

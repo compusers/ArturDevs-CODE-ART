@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "project_id": "example-only",
+  "tracks": [
+    {
+      "id": "narrator",
+      "filename": "narrator.mp3",
+      "speaker": "Narrador",
+      "voice": "Voz autorizada",
+      "text": "Texto ficticio de ejemplo; no es audio generado.",
+      "generation_id": null,
+      "expected_duration_seconds": null
+    }
+  ]
+}

@@ -1,22 +1,22 @@
 {
   "target": "1.0.0",
-  "release_candidate": "1.0.0-rc.1",
+  "release_candidate": "1.0.0-rc.2",
   "criteria": {
     "regression": {
       "status": "passed",
-      "evidence": "tests/reports/0.9.5.json and QA.md: complete local suite"
+      "evidence": "tests/reports/1.0.0-rc.2.json: 121/121 tests; generated menu JS/CLI and legacy regression."
     },
     "dual_full_hd_lab": {
       "status": "passed",
       "evidence": "tests/reports/0.9.5.json: both 90-frame H.264/AAC synthetic exports"
     },
     "original_neural_art": {
-      "status": "pending",
-      "evidence": null
+      "status": "passed",
+      "evidence": "tests/reports/1.0.0-rc.2.json: original rc.1 promotional production, 10 neural images, eight scenes, reviewed original assets in both formats."
     },
     "narration_and_sync": {
-      "status": "pending",
-      "evidence": null
+      "status": "passed",
+      "evidence": "tests/reports/1.0.0-rc.2.json: one verified provider generation, 93 provider-aligned words, validated narration bytes and common decoded audio in both final MP4s."
     },
     "three_cycle_perceptual_review": {
       "status": "pending",

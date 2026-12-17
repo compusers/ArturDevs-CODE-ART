@@ -9,6 +9,7 @@ from fractions import Fraction
 from pathlib import Path
 from PIL import Image
 from loop_motion import distance
+from production_config import validate_snapshot, render_plan
 
 
 def run(*args, timeout=120):
@@ -92,6 +93,23 @@ def inspect_dual(horizontal, vertical, fps, frames, require_audio=True):
     reports = {"horizontal": inspect(horizontal, (1920, 1080), fps, frames, require_audio),
                "vertical": inspect(vertical, (1080, 1920), fps, frames, require_audio)}
     if reports["horizontal"]["audio"] != reports["vertical"]["audio"]:
+        raise ValueError("decoded audio differs between formats")
+    return reports
+
+
+def inspect_configured(paths, configuration, configuration_sha256, frames):
+    """Check exact configured format set, duration cap and expected audio, including silent exports."""
+    requirements = render_plan(validate_snapshot(configuration, configuration_sha256))
+    if not isinstance(paths, dict) or set(paths) != set(requirements["outputs"]):
+        raise ValueError("output set does not match configuration")
+    if type(frames) is not int or not 1 <= frames <= requirements["max_frames"]:
+        raise ValueError("output exceeds configured clock")
+    audio_required = requirements["audio_required"]
+    reports = {name: inspect(paths[name], size, requirements["fps"], frames, audio_required)
+               for name, size in requirements["outputs"].items()}
+    if not audio_required and any(r["audio"] is not None for r in reports.values()):
+        raise ValueError("unexpected audio in fully silent production")
+    if len(reports) == 2 and reports["horizontal"]["audio"] != reports["vertical"]["audio"]:
         raise ValueError("decoded audio differs between formats")
     return reports
 

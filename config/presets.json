@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "defaults": {
+    "topic": "", "formats": ["horizontal", "vertical"], "max_duration_seconds": 45,
+    "style": "contextual", "narration": "auto", "voice": "", "language": "es-MX",
+    "character_count": 1, "characters": [], "presenters": [],
+    "watermark": true, "captions": "karaoke", "music": true, "sound_effects": true,
+    "loop": "auto", "covers": true, "sources": true, "motion": "auto", "mode": "auto"
+  },
+  "presets": {
+    "social": {"label": "Redes sociales", "values": {"formats": ["vertical"], "max_duration_seconds": 60, "narration": "auto", "character_count": 1, "loop": "match-cut"}},
+    "commercial": {"label": "Publicidad comercial", "values": {"narration": "auto", "character_count": 1, "presenters": ["auto"], "loop": "auto"}},
+    "education": {"label": "Educativo", "values": {"narration": "auto", "character_count": 1, "motion": "data"}},
+    "cinema": {"label": "Cinematográfico", "values": {"style": "cinematic", "narration": "auto", "character_count": 1, "motion": "cinema"}},
+    "identity": {"label": "Identidad corporativa", "values": {"narration": "none", "character_count": 0, "captions": "off", "motion": "basic", "loop": "match-cut"}},
+    "software": {"label": "Demostración de software", "values": {"narration": "auto", "character_count": 0, "motion": "interface"}},
+    "custom": {"label": "Personalizado", "values": {}}
+  }
+}

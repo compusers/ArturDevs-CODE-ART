@@ -1,8 +1,8 @@
 {
   "name": "ArturDevs CODE ART Direct",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0-rc.2",
   "channel": "release-candidate",
-  "workflow": "motion-cinema",
+  "workflow": "configurable-motion-cinema",
   "stable_approved": false,
   "outputs": [
     {
@@ -19,20 +19,22 @@
   "default_fps": 30,
   "audio_handoff": {
     "default_provider": "ElevenLabs",
-    "mode": "manual-unless-direct-import-verified",
+    "mode": "prefer-direct-import-if-verified",
     "reuse_existing_audio": true,
     "required_before_narrated_final": true,
     "shared_between_formats": true,
     "manifest_schema": 1,
-    "direct_render_with_initial_audio": true
+    "direct_render_with_initial_audio": true,
+    "reservation_per_scope": true,
+    "validator": "tools/audio_handoff.py"
   },
   "visual": {
     "default_style": "editorial-cinema",
     "generated_scene_images_required": true,
-    "approval_required_before_render": true,
+    "approval_required_before_render": "human-if-supervised; internal-if-direct",
     "independent_compositions": true,
     "skeletal_animation_default": false,
-    "manifest_schema": 1,
+    "manifest_schema": 2,
     "validator": "tools/visual_gate.py",
     "manifest_style": "generative-cinema",
     "historical_assets_allowed": false,
@@ -40,8 +42,8 @@
     "character_identity_scope": "facial-features-only",
     "fixed_presenter": false,
     "character_policy": {
-      "required": true,
-      "minimum_per_production": 1,
+      "required": "configured",
+      "minimum_per_production": 0,
       "applies_to": [
         "promotional",
         "informational",
@@ -69,7 +71,8 @@
       "group_distinct_people": true,
       "group_inclusion_conditional": true,
       "profile_required_when_selected": true,
-      "anthropomorphic_object_allowed_for_informational_when_appropriate": true
+      "anthropomorphic_object_allowed_for_informational_when_appropriate": true,
+      "default_count": 1
     },
     "character_identity_references": {
       "ahtziri": "characters/ahtziri.json",
@@ -86,8 +89,8 @@
       "verification": "visual-review"
     },
     "approval_policy": {
-      "default": "explicit-user-approval",
-      "exception": "valid-complete-narration-attached-to-initial-request",
+      "default": "direct-when-configured",
+      "exception": "explicit-review-request or valid-complete-initial-audio",
       "explicit_review_request_overrides": true,
       "internal_visual_review_required": true,
       "late_audio_waives_approval": false,
@@ -112,20 +115,21 @@
       "applies_to_covers": true
     },
     "teaser": {
-      "cover_per_requested_format": true,
+      "cover_per_requested_format": "when-enabled",
       "independent_compositions": true,
       "formats": [
         "png",
         "jpg"
       ],
-      "opening_from_first_frame": true,
+      "opening_from_first_frame": "visible-always; teaser-if-enabled",
       "opening_seconds_suggested": [
         0.8,
         2
       ],
       "preserve_master_clock": true,
       "verify_decoded_first_frame": true,
-      "gallery_thumbnail_guaranteed": false
+      "gallery_thumbnail_guaranteed": false,
+      "covers_default": true
     },
     "motion": {
       "guide": "references/MOTION-CINEMA.md",
@@ -172,16 +176,32 @@
         "audio_modified": false,
         "applied_before_overlay": true
       },
-      "final_qa": "tools/media_qa.py"
-    }
+      "final_qa": "tools/media_qa.py",
+      "configured_final_qa": "tools/media_qa.py:inspect_configured"
+    },
+    "legacy_schema_supported": 1
   },
   "release_gate": {
     "roadmap": "ROADMAP.md",
     "technical_lab": "examples/loop_lab.py",
-    "real_narrated_production": "pending",
+    "real_narrated_production": "evidenced-rc1",
     "independent_activation": "pending",
     "acceptance_manifest": "release/acceptance.json",
     "validator": "tools/release_gate.py",
     "target": "1.0.0"
+  },
+  "configuration": {
+    "guide": "references/PRODUCTION-CONFIG.md",
+    "catalog": "config/presets.json",
+    "resolver": "tools/production_config.py",
+    "state": "tools/production_state.py",
+    "cli": "tools/configurator.py",
+    "html_menu": "tools/menu_html.py",
+    "menu_template": "config/menu.html",
+    "mode": "conditional-single-menu",
+    "explicit_overrides_presets": true,
+    "provider_authorization_separate": true,
+    "native_ui_installed": false,
+    "render_plan": true
   }
 }

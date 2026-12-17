@@ -8,7 +8,7 @@ Para Reels, Shorts, TikTok y clips breves destinados a repetición, **planificar
 
 - Hook inicial y remate final se escriben en pareja. El cierre puede dejar una frase abierta que se complete al reiniciarse («Todo comienza con…» / «Una idea»), siempre que el contenido siga siendo comprensible en una reproducción única. No repetir palabras innecesariamente ni cortar sílabas.
 - Elegir un motivo propio de la producción (objeto, lugar, color, forma, encuadre o acción) para volver a él al final. Diseñar apertura teaser y cierre juntos: un acercamiento que desemboca en el primer plano inicial, y una apertura que continúa o invierte suavemente el movimiento. Igualar composición, posición, tamaño, iluminación, profundidad y dirección/velocidad de cámara en la unión.
-- Mantener subtítulos y marca independientes; la última frase puede diferir de la primera. No congelar ni duplicar segundos del intro, insertar negro, cortar el CTA o retrasar la narración para fabricar el loop. Las portadas separadas siguen siendo obligatorias cuando corresponda.
+- Mantener subtítulos y marca independientes; la última frase puede diferir de la primera. No congelar ni duplicar segundos del intro, insertar negro, cortar el CTA o retrasar la narración para fabricar el loop. Entregar portadas separadas si covers=true; si se desactivan, mantener gancho inicial visible.
 - Diseñar la mezcla para la unión: comprobar el último y primer fragmento consecutivos, mantener nivel/ambiente musical compatibles, cerrar las palabras limpiamente. Un bed musical puede tener microfundido propio si se produce sin alterar el reloj; no cruzar ni duplicar voz automáticamente. No asumir que un fundido garantiza continuidad.
 
 ## Implementación local

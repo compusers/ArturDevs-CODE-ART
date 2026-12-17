@@ -108,5 +108,94 @@ class VisualGateTests(unittest.TestCase):
         self.m["approval"] = "not-required"
         with self.assertRaises(ValueError): validate(self.m, self.root)
 
+
+
+from production_config import resolve
+
+
+class ConfiguredVisualGateTests(unittest.TestCase):
+    def setUp(self):
+        VisualGateTests.setUp(self)
+
+    def tearDown(self):
+        VisualGateTests.tearDown(self)
+
+    def configured(self, **kwargs):
+        request={"topic":"Logo","preset":"identity",**kwargs}
+        r=resolve(request)
+        self.m.update(schema=2,render_mode=r["render_mode"],configuration=r["values"],
+                      configuration_sha256=r["configuration_sha256"],configuration_confirmed=True,
+                      cast=[],approval="not-required",visual_review="passed")
+        assets=self.m["scenes"][0]["assets"]
+        for f in list(assets):
+            if f not in r["values"]["formats"]:
+                del assets[f]
+            else:
+                assets[f].update(approved=False,visual_review="passed",characters=[])
+        return r
+
+    def test_direct_silent_zero_cast_single(self):
+        self.configured(formats=["vertical"])
+        r=validate(self.m,self.root)
+        self.assertEqual(r["formats"],["vertical"])
+        self.assertEqual(r["render_mode"],"direct-configured")
+
+    def test_direct_configured_needs_schema_2(self):
+        self.m.update(render_mode="direct-configured",approval="not-required",visual_review="passed")
+        with self.assertRaises(ValueError): validate(self.m,self.root)
+
+    def test_direct_configured_requires_review(self):
+        self.configured()
+        self.m["visual_review"]="pending"
+        with self.assertRaises(ValueError): validate(self.m,self.root)
+
+    def test_hash_of_config_required(self):
+        self.configured()
+        self.m["configuration"]["watermark"]=False
+        with self.assertRaises(ValueError): validate(self.m,self.root)
+
+    def test_count_zero_rejects_unplanned_character(self):
+        self.configured()
+        self.m["scenes"][0]["assets"]["horizontal"]["characters"]=["someone"]
+        with self.assertRaises(ValueError): validate(self.m,self.root)
+
+    def test_duration_respected(self):
+        self.configured(max_duration_seconds=2)
+        with self.assertRaises(ValueError): validate(self.m,self.root)
+
+    def test_explicit_review_cannot_be_bypassed(self):
+        self.configured(mode="review")
+        self.m["render_mode"]="direct-configured"
+        with self.assertRaises(ValueError): validate(self.m,self.root)
+
+    def test_configured_review_approved(self):
+        self.configured(mode="review")
+        self.m["approval"]="approved"
+        for spec in self.m["scenes"][0]["assets"].values():
+            spec["approved"]=True
+        self.assertEqual(validate(self.m,self.root)["render_mode"],"review-first")
+
+    def test_declared_cast_in_all_formats(self):
+        self.configured(character_count=1,characters=["Arturo"],presenters=["Arturo"])
+        self.m["cast"]=[{"id":"arturo","name":"Arturo","presenter":True,"profile_path":"characters/arturo.json"}]
+        for spec in self.m["scenes"][0]["assets"].values():
+            spec["characters"]=["arturo"]
+        self.assertEqual(validate(self.m,self.root)["unique_images"],2)
+        self.m["scenes"][0]["assets"]["vertical"]["characters"]=[]
+        with self.assertRaises(ValueError): validate(self.m,self.root)
+
+    def test_declared_cast_profile_required(self):
+        self.configured(character_count=1,characters=["Arturo"])
+        self.m["cast"]=[{"id":"arturo","name":"Arturo","presenter":False}]
+        for spec in self.m["scenes"][0]["assets"].values():
+            spec["characters"]=["arturo"]
+        with self.assertRaises(ValueError): validate(self.m,self.root)
+
+    def test_configured_extra_format_rejected(self):
+        self.configured(formats=["vertical"])
+        self.m["scenes"][0]["assets"]["horizontal"]=copy.deepcopy(self.m["scenes"][0]["assets"]["vertical"])
+        with self.assertRaises(ValueError): validate(self.m,self.root)
+
+
 if __name__ == "__main__":
     unittest.main()

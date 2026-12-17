@@ -23,11 +23,11 @@ Definir un brief único para la producción: estilo solicitado, preset base, tra
 - Confirmar que cada imagen materializa el estilo solicitado, no solamente que el prompt lo menciona.
 - Revisar continuidad de paleta, iluminación, diseño, proporciones y personajes entre planos y formatos.
 - Reservar áreas seguras, jerarquía informativa y contraste para subtítulos y CTA. No depender de texto extenso incrustado en el arte.
-- Presentar las imágenes de ambos formatos en la aprobación agrupada del flujo ordinario; con producción directa por audio inicial, revisar internamente y continuar sin pausa. Si existe incoherencia de estilo o facciones, corregir las escenas afectadas antes del render.
+- Presentar las imágenes de los formatos solicitados en la aprobación agrupada del flujo ordinario; con producción directa configurada o por audio inicial, revisar internamente y continuar sin pausa. Si existe incoherencia de estilo o facciones, corregir las escenas afectadas antes del render.
 - Registrar `art_direction` en el manifiesto (estilo solicitado o contextual, preset base, tratamientos, brief y controles visuales). Mantener `style=generative-cinema` como identificador técnico del esquema existente, no como nombre estético.
 - El validador estructural no reconoce estilos ni facciones: verificar visualmente y no afirmar una aprobación inexistente.
 
 No se modifican las reglas de generación de escenas originales, reparto, prohibición de rigs, narración compartida, revisión visual ni exportación dual. El catálogo no instala generadores ni certifica resultados.
 
 ## Identidad gráfica y apertura
-Aplicar references/BRANDING-TEASER.md al brief visual de cada formato, reservar espacio para la marca de agua adaptativa y diseñar portadas teaser legibles. Si se solicita sin marca, mantener portadas y apertura sin el isotipo CODE ART.
+Aplicar references/BRANDING-TEASER.md al brief visual de cada formato, reservar espacio para la marca de agua adaptativa y diseñar portadas teaser legibles si se habilitan. Si se solicita sin marca, mantener portadas y apertura sin el isotipo CODE ART.

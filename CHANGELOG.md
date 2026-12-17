@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-rc.2 — Configuración adaptativa
+
+- Contrato normalizado, siete presets, menú condicionado, configuración directa, supervisada y asistida, CLI y HTML portátil.
+- Estado por producción con ID de menú, confirmación idempotente, autorización y reserva de audio por alcance, recuperación de generación existente y revisión vinculada a hashes.
+- Manifiesto visual schema 2: formatos seleccionados, reparto de 0 a 20, presentadores independientes de voz, validación de duración, visibilidad declarada y modo de revisión; schema 1 compatible.
+- Portadas, watermark, narración, subtítulos, música, SFX, motion, loop y fuentes configurables; controles de calidad y permisos preservados.
+- Evidencia de producción promocional rc.1; validación independiente y aprobación estable siguen pendientes.
+
 ## 1.0.0-rc.1 — Candidato de validación
 
 - Matriz de aceptación y validador de promoción; bloqueos explícitos para arte neuronal, voz y sincronización, tres ciclos audiovisuales, activación independiente y aceptación del mantenedor.

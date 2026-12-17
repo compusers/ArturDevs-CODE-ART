@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArturDevs CODE ART · Configuración</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f8,#101620);--panel:light-dark(#fff,#192331);--text:light-dark(#182433,#edf3fa);--muted:light-dark(#4f6071,#b6c4d2);--line:light-dark(#c3ced9,#3b4c60);--accent:light-dark(#006e70,#74e1d8)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif;padding:20px 14px}main{max-width:760px;margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,4vw,32px)}h1{font-size:clamp(1.4rem,4vw,2rem);line-height:1.15;margin:0 0 8px}h2{font-size:1rem;margin:0 0 12px;color:var(--accent)}p{color:var(--muted);margin:4px 0 18px}fieldset{border:0;border-top:1px solid var(--line);padding:18px 0;margin:0;min-width:0}legend{font-weight:700;padding-right:10px}label{display:block;font-weight:600;margin-bottom:6px}input,textarea,select,button{font:inherit;color:inherit}input:not([type=checkbox]),textarea,select{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}textarea{resize:vertical}input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}.check{display:flex;align-items:center;gap:8px;min-height:44px}.field{min-width:0;margin-bottom:16px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:4px 18px}.wide{grid-column:1/-1}button{min-height:44px;border:1px solid var(--accent);border-radius:9px;padding:10px 14px;background:transparent;font-weight:700;cursor:pointer}button.primary{background:var(--accent);color:light-dark(#fff,#102322)}button:disabled{opacity:.5;cursor:not-allowed}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.actions{display:flex;gap:10px;flex-wrap:wrap}.tag{font-size:.8rem;color:var(--accent);margin-left:6px}.fixed{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.fixed span{border:1px solid var(--line);border-radius:8px;padding:4px 9px;overflow-wrap:anywhere}#status{margin:14px 0;min-height:1.5em;color:var(--accent)}[hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<h1>ArturDevs CODE ART</h1><p>Configuración de producción · Completa los parámetros pendientes. Los establecidos en el prompt se conservan.</p>
+<section id="fixed-section"><h2>Configuración definida</h2><div class="fixed" id="fixed"></div></section>
+<form id="form">
+<div id="groups"></div>
+<div class="actions"><button class="primary" type="submit">Preparar configuración</button><button id="reset" type="button">Restaurar sugerencias</button></div>
+</form>
+<p role="status" id="status" aria-live="polite"></p>
+<section hidden id="result"><h2>Configuración para entregar a CODE ART</h2><label for="output">JSON de respuesta</label><textarea id="output" readonly rows="8"></textarea><div class="actions"><button type="button" id="copy">Copiar configuración</button><button type="button" id="download">Descargar respuestas JSON</button></div><p>Este archivo no genera multimedia ni concede permisos de gasto. La validación final corresponde al motor; conserva el identificador del menú de la producción.</p></section>
+</main>
+<script type="application/json" id="plan">__CODE_ART_PLAN__</script>
+<script>
+"use strict";
+const plan=JSON.parse(document.getElementById("plan").textContent);
+const form=document.getElementById("form"), groups=document.getElementById("groups"), status=document.getElementById("status"), result=document.getElementById("result"), output=document.getElementById("output");
+const fields=new Map(), wrappers=new Map(), values=plan.values;
+const labels={horizontal:"Horizontal 16:9",vertical:"Vertical 9:16",auto:"Automático",male:"Masculina",female:"Femenina",multiple:"Múltiples voces",attached:"Audio adjunto",none:"Sin narración",off:"Desactivado",phrase:"Por frase",karaoke:"Karaoke", "match-cut":"Empalme narrativo y visual","return-blend":"Retorno por mezcla",integral:"Integral",basic:"Básico",data:"Datos animados",cinema:"Cinematográfico",interface:"Interfaces",direct:"Producción directa",review:"Revisión previa",contextual:"Según el contenido",social:"Redes sociales",commercial:"Publicidad comercial",education:"Educativo",cinema:"Cinematográfico",identity:"Identidad corporativa",software:"Demostración de software",custom:"Personalizado"};
+const definitions={"Proyecto":["preset","topic","formats","max_duration_seconds","style"],"Narración":["narration","voice","language"],"Reparto":["character_count","characters","presenters"],"Funciones":["watermark","captions","music","sound_effects","loop","covers","sources","motion"],"Flujo":["mode"]};
+const display=v=>Array.isArray(v)?v.map(display).join(", ")||"Ninguno":typeof v==="boolean"?v?"Sí":"No":labels[v]||String(v);
+const el=(tag,txt)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n};
+const menuIds=new Set(plan.menu.map(f=>f.id));
+for(const [k,v] of Object.entries(values))if(!menuIds.has(k)&&plan.origin[k]==="explicit"){const n=el("span",k+": "+display(v));document.getElementById("fixed").append(n)}
+document.getElementById("fixed-section").hidden=!document.getElementById("fixed").children.length;
+for(const [name,ids] of Object.entries(definitions)){
+ const group=el("fieldset"), legend=el("legend",name), container=el("div");container.className="fields";group.append(legend,container);
+ for(const f of plan.menu.filter(x=>ids.includes(x.id))){
+  const wrap=el("div");wrap.className="field"+(f.id==="topic"?" wide":"");wrappers.set(f.id,wrap);
+  const label=el("label",f.label);label.htmlFor="field-"+f.id;
+  if(plan.missing.includes(f.id)){const mark=el("span","Pendiente");mark.className="tag";label.append(mark)}
+  let control;
+  if(f.type==="multi-select"){control=el("div");control.setAttribute("role","group");control.setAttribute("aria-label",f.label);for(const opt of f.options){const row=el("label",display(opt));row.className="check";const box=el("input");box.type="checkbox";box.value=opt;box.checked=f.value.includes(opt);row.prepend(box);control.append(row)}}
+  else if(f.type==="select"){control=el("select");for(const opt of f.options){const n=el("option",display(opt));n.value=opt;n.selected=opt===f.value;control.append(n)}}
+  else if(f.id==="topic"){control=el("textarea");control.rows=3;control.value=f.value;control.required=true;control.maxLength=12000}
+  else{control=el("input");control.type=f.type==="boolean"?"checkbox":f.type==="integer"?"number":"text";if(f.type==="boolean"){control.checked=f.value;label.className="check";label.prepend(control)}else{control.value=Array.isArray(f.value)?f.value.join(", "):f.value;if(f.type==="integer"){control.min=f.minimum;control.max=f.maximum;control.required=true;}if(f.type==="list")control.placeholder="Separar nombres con coma";}}
+  control.id="field-"+f.id;fields.set(f.id,{f,control});wrap.append(label);if(f.type!=="boolean")wrap.append(control);container.append(wrap);
+ }
+ if(container.children.length)groups.append(group)
+}
+function read(id){const x=fields.get(id);if(!x)return values[id];const {f,control}=x;if(f.type==="boolean")return control.checked;if(f.type==="integer")return Number(control.value);if(f.type==="list")return control.value.split(",").map(s=>s.trim()).filter(Boolean);if(f.type==="multi-select")return [...control.querySelectorAll("input:checked")].map(n=>n.value);return control.value.trim()}
+function visibility(){const zero=read("character_count")===0, noVoice=["none","attached"].includes(read("narration"));for(const id of ["characters","presenters"])if(wrappers.has(id))wrappers.get(id).hidden=zero;if(wrappers.has("voice"))wrappers.get("voice").hidden=noVoice;const cap=fields.get("captions");if(cap){const option=[...cap.control.options].find(n=>n.value==="karaoke");option.disabled=read("narration")==="none";if(option.disabled&&cap.control.value==="karaoke")cap.control.value="phrase"}result.hidden=true}
+form.addEventListener("change",e=>{if(e.target.id==="field-preset"){const chosen=plan.preset_defaults[read("preset")];for(const [id,{f,control}] of fields){if(id==="preset"||id==="topic"||!(id in chosen))continue;const v=chosen[id];if(f.type==="multi-select"){for(const n of control.querySelectorAll("input"))n.checked=v.includes(n.value)}else if(f.type==="boolean")control.checked=v;else control.value=Array.isArray(v)?v.join(", "):v}}visibility()});form.addEventListener("input",()=>{result.hidden=true});visibility();
+form.addEventListener("submit",e=>{e.preventDefault();const answers={};for(const id of fields.keys()){answers[id]=read(id);if(wrappers.get(id).hidden)answers[id]=id==="voice"?"":[]}
+ const effective={...values,...answers},n=effective.character_count;let names=new Set([...effective.characters,...effective.presenters.filter(x=>x!=="auto")].map(s=>s.toLowerCase()));
+ if(!effective.topic.trim()||!effective.formats.length||names.size>n||(n===0&&effective.presenters.length)||(effective.narration==="none"&&effective.captions==="karaoke")||(["none","attached"].includes(effective.narration)&&effective.voice)){status.textContent="Revisa el tema, los formatos y la compatibilidad del reparto, narración y subtítulos.";return}
+ output.value=JSON.stringify({menu_id:plan.menu_id||null,answers},null,2);result.hidden=false;status.textContent="Configuración preparada. No se ha iniciado ninguna generación.";output.focus();
+});
+document.getElementById("reset").addEventListener("click",()=>{for(const {f,control} of fields.values()){if(f.type==="multi-select"){for(const n of control.querySelectorAll("input"))n.checked=f.value.includes(n.value)}else if(f.type==="boolean")control.checked=f.value;else control.value=Array.isArray(f.value)?f.value.join(", "):f.value}visibility();status.textContent="Sugerencias restauradas."});
+document.getElementById("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(output.value);status.textContent="Configuración copiada."}catch{output.select();status.textContent="Seleccionado. Copia manualmente o descarga el JSON."}});
+document.getElementById("download").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([output.value],{type:"application/json"})),a=el("a");a.href=url;a.download="code-art-menu-respuesta.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent="Archivo de respuestas preparado."});
+</script></body></html>

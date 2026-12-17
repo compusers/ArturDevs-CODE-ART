@@ -1,0 +1,96 @@
+{
+  "release": "1.0.0-rc.2",
+  "base_remote_commit": "6b243b4ddc9e1d3695012f18a2f9cefd8847e062",
+  "governing_framework": "ad130151ec4add73a7d6f0ff8ec10ddd81941229",
+  "base_verified_blobs": 47,
+  "regressions": {
+    "command": "python -m unittest discover -s tests -v",
+    "previous_total": 60,
+    "total": 121,
+    "passed": 121,
+    "failed": 0,
+    "skipped": 0,
+    "new_cases": 61
+  },
+  "configuration": {
+    "complete_prompt_without_menu": true,
+    "incomplete_single_grouped_menu": true,
+    "persisted_resume_dispatch_false": true,
+    "duplicate_submission_idempotent": true,
+    "explicit_fields_preserved": true,
+    "preset_selection": true,
+    "zero_characters_single_silent_full_hd_fixture": true,
+    "audio_reservation_recovery": true
+  },
+  "html": {
+    "generated_js_dom_harness": "passed",
+    "cli_roundtrip_and_duplicate_replay": "passed",
+    "browser_layout": "blocked",
+    "browser_blocker": "Chromium launcher exists but required executable is absent; Playwright browser binary also absent. No installation attempted. DOM harness is not browser or device validation."
+  },
+  "promotional_production_rc1": {
+    "date": "2026-12-16",
+    "engine": "6b243b4ddc9e1d3695012f18a2f9cefd8847e062",
+    "original_neural_images": 10,
+    "montage_scenes": 8,
+    "approval": "visual preproduction and final two-video acceptance reported by maintainer",
+    "cast": "one configured presenter",
+    "provider": "ElevenLabs",
+    "voice": "Esteban",
+    "generation_calls": 1,
+    "download_verified": true,
+    "aligned_provider_words": 93,
+    "audio_decoded_duration_seconds": 44.72163265306123,
+    "narration_sha256": "3f5c5639136eb38476b4f7fb12fd5b6f0e9517a4826fba73e95c68ea2cab89b7",
+    "mix_lufs": -16.5,
+    "mix_true_peak_dbfs": -0.9,
+    "outputs": {
+      "horizontal": {
+        "size": [
+          1920,
+          1080
+        ],
+        "fps": 30,
+        "frames": 1342,
+        "duration": 44.733333333333334,
+        "sha256": "2b49413162fb6b831183b03384ece5b2d8f0bb6e480505b0b3c836a2150b63fe",
+        "decoded": true,
+        "encoded_seam_mad": 0.008081488794077302,
+        "base_seam_mad": 0.0,
+        "three_cycles": {
+          "frames": 4026,
+          "duration_s": 134.242708,
+          "decode_error_log_bytes": 0
+        },
+        "audio_pcm_sha256": "4500142899db5b4da13d3e68cd85ba61bf3b4fd16f056a019067f0a0e75f3e1e"
+      },
+      "vertical": {
+        "size": [
+          1080,
+          1920
+        ],
+        "fps": 30,
+        "frames": 1342,
+        "duration": 44.733333333333334,
+        "sha256": "5fd9ba494cce15fda5ed0b04f44be818ab021f18ff9e08360b04d8cddb9caa61",
+        "decoded": true,
+        "encoded_seam_mad": 0.007857799639917696,
+        "base_seam_mad": 0.0,
+        "three_cycles": {
+          "frames": 4026,
+          "duration_s": 134.242708,
+          "decode_error_log_bytes": 0
+        },
+        "audio_pcm_sha256": "4500142899db5b4da13d3e68cd85ba61bf3b4fd16f056a019067f0a0e75f3e1e"
+      }
+    },
+    "three_cycle_perceptual_review": "sampled visual seam review and continuous technical decode passed; uninterrupted audiovisual audition not asserted"
+  },
+  "pending": [
+    "complete uninterrupted three-cycle audiovisual listening/review",
+    "independent chat activation, native menu non-duplication and artifact recovery",
+    "real responsive browser layout",
+    "maintainer stable approval"
+  ],
+  "limits": "No new neural art or paid provider invocation in rc.2. Actual prior promotional exports and voice re-checked, no private media or signed URLs distributed. Synthetic media fixture does not demonstrate artistic quality."
+}
