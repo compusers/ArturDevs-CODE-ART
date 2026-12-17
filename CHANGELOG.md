@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-rc.1 — Candidato de validación
+
+- Matriz de aceptación y validador de promoción; bloqueos explícitos para arte neuronal, voz y sincronización, tres ciclos audiovisuales, activación independiente y aceptación del mantenedor.
+- Conserva los módulos 0.9.0–0.9.5 y los resultados del laboratorio Full HD; no se declara versión estable.
+
 ## 0.9.5 — Seamless Loop y validación audiovisual (experimental)
 
 - Cierre narrativo y visual circular opcional, match-cut diseñado y retorno por mezcla breve, antes de subtítulos y overlays.

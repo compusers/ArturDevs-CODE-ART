@@ -1,0 +1,34 @@
+{
+  "target": "1.0.0",
+  "release_candidate": "1.0.0-rc.1",
+  "criteria": {
+    "regression": {
+      "status": "passed",
+      "evidence": "tests/reports/0.9.5.json and QA.md: complete local suite"
+    },
+    "dual_full_hd_lab": {
+      "status": "passed",
+      "evidence": "tests/reports/0.9.5.json: both 90-frame H.264/AAC synthetic exports"
+    },
+    "original_neural_art": {
+      "status": "pending",
+      "evidence": null
+    },
+    "narration_and_sync": {
+      "status": "pending",
+      "evidence": null
+    },
+    "three_cycle_perceptual_review": {
+      "status": "pending",
+      "evidence": null
+    },
+    "independent_activation_and_recovery": {
+      "status": "pending",
+      "evidence": null
+    },
+    "maintainer_acceptance": {
+      "status": "pending",
+      "evidence": null
+    }
+  }
+}

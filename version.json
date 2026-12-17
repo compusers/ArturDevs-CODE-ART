@@ -1,7 +1,7 @@
 {
   "name": "ArturDevs CODE ART Direct",
-  "version": "0.9.5",
-  "channel": "experimental",
+  "version": "1.0.0-rc.1",
+  "channel": "release-candidate",
   "workflow": "motion-cinema",
   "stable_approved": false,
   "outputs": [
@@ -179,6 +179,9 @@
     "roadmap": "ROADMAP.md",
     "technical_lab": "examples/loop_lab.py",
     "real_narrated_production": "pending",
-    "independent_activation": "pending"
+    "independent_activation": "pending",
+    "acceptance_manifest": "release/acceptance.json",
+    "validator": "tools/release_gate.py",
+    "target": "1.0.0"
   }
 }

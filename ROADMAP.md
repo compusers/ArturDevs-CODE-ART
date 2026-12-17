@@ -8,6 +8,7 @@
 | 0.9.3 | Perspectiva 2.5D | Publicado, pruebas técnicas |
 | 0.9.4 | Interface & Concept Motion | Publicado, pruebas técnicas |
 | 0.9.5 | Seamless Loop, QA de exportación y comparación audiovisual | Implementación y validación técnica; producción narrada integral pendiente |
+| 1.0.0-rc.1 | Candidato, matriz y validador de promoción | Validación técnica aprobada; pendiente validación perceptual integral |
 | 1.0.0 | Estable | Bloqueada hasta completar la matriz de aceptación |
 
 ## Puertas para estabilidad
@@ -18,3 +19,5 @@
 - Revisar tres ciclos consecutivos de cada formato final con audio y subtítulos: escena inicial/final, movimiento, estética, legibilidad, continuidad semántica y sonora, marca y CTA.
 - Prueba independiente de activación desde un chat nuevo y recuperación de MP4/portadas. Un fixture sintético nunca sustituye la producción integral.
 - No etiquetar estable hasta obtener evidencia y aceptación; la plataforma social puede probarse con publicación autorizada, sin prometer reproducción sin pausa a terceros.
+
+Ejecutar `python tools/release_gate.py`: código 1 mientras haya bloqueos y código 0 solo cuando todos los criterios requeridos estén documentados como aprobados. La promoción sigue requiriendo revisión de evidencia real y aceptación del mantenedor. No alterar estados sin pruebas.

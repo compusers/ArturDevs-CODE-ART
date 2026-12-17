@@ -91,3 +91,10 @@ Suite local acumulada: 29/29 pruebas (9 de 0.9.0 y 20 nuevas). Se ejecutaron dos
 - Laboratorio sintético Full HD reproducible: `python examples/loop_lab.py --output /ruta/nueva --font /ruta/DejaVuSans.ttf`. FFmpeg/FFprobe, Pillow, Inkscape y fuente local; no se instalaron dependencias ni se usaron proveedores pagados. Dos MP4 1920×1080 y 1080×1920, 90 fotogramas cada uno, 30 FPS, 3 s, H.264/yuv420p y AAC 48 kHz mono con PCM SHA-256 idéntico. Decodificación completa y PTS uniformes verificados. Se reutilizó el logo oficial y se inspeccionaron muestras de inicio, intermedio y cierre; arte geométrico sintético, subtítulos de tiempos de prueba y tono de control sin voz.
 - Comparación en base no codificada: sin retorno MAD 0.06442 horizontal y 0.06591 vertical; con match-cut diseñado 0.0 en ambos. La unión codificada con subtítulos intencionalmente distintos presenta MAD aproximada 0.00342 / 0.00349. No es puntuación perceptual ni garantía de retención. La mezcla común tiene un salto de muestra de frontera 0.000061 sobre escala normalizada.
 - Evidencia reproducible: `tests/reports/0.9.5.json`; el control técnico no certifica sincronía semántica, calidad de personaje, arte original neuronal, voz ni reproducción de terceros. No se realizó una nueva producción comercial, ni una prueba independiente en otro chat. No promover estable hasta cumplir ROADMAP.md.
+
+## Direct 1.0.0-rc.1 — Control de promoción
+
+- Base 0.9.5 publicada y verificada: 53b5af2767f23a0fe5649e76046dc9667f1f89c3; los 44 blobs remotos coinciden con la revisión local.
+- Suite acumulada: 60/60 pruebas satisfactorias, incluyendo cinco casos nuevos del gate (todos presentes, estado pendiente/fallido, criterio faltante, evidencia ausente y estado inválido).
+- `python tools/release_gate.py` devuelve código 1 intencionalmente con cinco bloqueos: arte neuronal original, narración y sincronía, revisión perceptual de tres ciclos, activación y recuperación independiente, aceptación del mantenedor.
+- La matriz mantiene el candidato sin aprobación estable. No se reinterpreta la prueba sintética como evidencia de producción narrada.
