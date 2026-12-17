@@ -1,6 +1,6 @@
 {
   "name": "ArturDevs CODE ART Direct",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "channel": "experimental",
   "workflow": "motion-cinema",
   "stable_approved": false,
@@ -154,10 +154,31 @@
         "captions": "tools/captions.py",
         "data": "tools/data_motion.py",
         "camera": "tools/parallax.py",
-        "concept": "tools/concept_motion.py"
+        "concept": "tools/concept_motion.py",
+        "loop": "tools/loop_motion.py"
       },
       "implementation_scope": "initial reusable primitives; not full production validation",
-      "overlay_callback": true
+      "overlay_callback": true,
+      "loop": {
+        "guide": "references/SEAMLESS-LOOP.md",
+        "editorial_social_default": "match-cut-when-appropriate",
+        "engine_default": "off",
+        "modes": [
+          "off",
+          "match-cut",
+          "return-blend"
+        ],
+        "clock_preserved": true,
+        "audio_modified": false,
+        "applied_before_overlay": true
+      },
+      "final_qa": "tools/media_qa.py"
     }
+  },
+  "release_gate": {
+    "roadmap": "ROADMAP.md",
+    "technical_lab": "examples/loop_lab.py",
+    "real_narrated_production": "pending",
+    "independent_activation": "pending"
   }
 }

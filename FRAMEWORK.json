@@ -1,0 +1,19 @@
+{
+  "repository": "compusers/ArturDevs-CHATGPT",
+  "commit": "ad130151ec4add73a7d6f0ff8ec10ddd81941229",
+  "framework_version": "1.0.0-rc.14",
+  "access": "verified",
+  "skills": {
+    "code-art": "0.4.0",
+    "desarrollo": "0.2.4",
+    "control-calidad": "0.6.1",
+    "gestion-proyectos": "0.6.0",
+    "devlab": "0.1.0"
+  },
+  "code_art_base": "71a07242817b1dd91345a2df3b7777431230e532",
+  "decision": "Prefer authored match-cut over automatic crossfade to preserve narrative and master clock; engine opt-in, editorial social default when suitable.",
+  "rollback": "Omit loop or set mode off; revert release commit without rewriting shared history.",
+  "evidence": "tests/reports/0.9.5.json",
+  "pending": ["original narrated production", "three-cycle perceptual review", "independent activation and recovery"],
+  "stable_approved": false
+}

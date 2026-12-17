@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.5 — Seamless Loop y validación audiovisual (experimental)
+
+- Cierre narrativo y visual circular opcional, match-cut diseñado y retorno por mezcla breve, antes de subtítulos y overlays.
+- QA de exportación H.264/AAC, reloj y audio compartido, apertura y discontinuidad visual medible; laboratorio reproducible Full HD.
+- Roadmap y puertas de estabilidad explícitas. La producción integral con voz y arte neuronal aún requiere aceptación.
+
 ## 0.9.4 — Interface & Concept Motion (experimental)
 
 - Primitivas de interruptores y flujos de nodos animados; callback de composición para integrar datos y subtítulos con cámara y capas.

@@ -2,7 +2,7 @@
 
 **Una instrucción, ilustraciones informativas originales, dos videos.**
 
-Direct 0.9.4 — Motion Cinema. Metodología audiovisual experimental que desarrolla el lenguaje visual a partir del guion, no de una biblioteca de escenas preestablecidas.
+Direct 0.9.5 — Motion Cinema. Metodología audiovisual experimental que desarrolla el lenguaje visual a partir del guion, no de una biblioteca de escenas preestablecidas.
 
 ## Uso
 
@@ -32,3 +32,7 @@ Consultar [composición multicapa](references/MOTION-CINEMA.md). El compositor l
 
 ## Módulos 0.9.1–0.9.4
 Subtítulos dinámicos (`tools/captions.py`), datos animados (`tools/data_motion.py`), cámara 2.5D (`tools/parallax.py`) e interfaces y flujos (`tools/concept_motion.py`). `motion_render.render` admite composición adicional RGB por callback desde Python. Consultar contratos y límites en [MOTION-CINEMA.md](references/MOTION-CINEMA.md). Las exportaciones de prueba visuales no sustituyen la validación de una producción narrada.
+
+## Seamless Loop — 0.9.5
+
+Aplicar [references/SEAMLESS-LOOP.md](references/SEAMLESS-LOOP.md) desde el guion en piezas diseñadas para repetición social; preferir match-cut narrativo y visual, permitir desactivarlo cuando el cierre requiera autonomía. No forzar loops ni alterar el reloj, las palabras, los subtítulos, las reglas de marca, las portadas o la revisión. Verificar la unión final de cada formato en tres ciclos, incluidos audio y texto. Las métricas técnicas no sustituyen revisión audiovisual. Consultar [ROADMAP.md](ROADMAP.md) para las puertas de estabilidad.

@@ -22,7 +22,7 @@ El comando renderiza un **segmento visual sin audio**, exporta un PNG del fotogr
 Revisar fotogramas intermedios, continuidad de posiciones, legibilidad y ausencia de superposiciones. Una escena completa que solo hace zoom no demuestra movimiento multicapa. No declarar lip-sync, animación corporal continua o 3D real por transformar sprites. Evitar cortes negros, incluir teaser y validar el MP4 final según BRANDING-TEASER.md. Los fixtures técnicos pueden ser gráficos sintéticos, no son ejemplos comerciales ni evidencia de generación neuronal.
 
 ## Roadmap
-0.9.1–0.9.4: módulos iniciales implementados; 0.9.5: validación comparativa audiovisual completa; 1.0.0: condicionada a aceptación.
+0.9.1–0.9.4: módulos iniciales implementados; 0.9.5: Seamless Loop y validación técnica comparativa; producción integral narrada pendiente. 1.0.0 condicionada a las puertas de ROADMAP.md.
 
 ## 0.9.1
 `Captions(cues, duration, mode)` consume grupos `words` con text/start/end y emphasis opcional. Intervalos ordenados sin solapamientos; tiempos en segundos del reloj maestro. `draw(frame,t,font,y,accent)` devuelve RGB con hasta tres líneas y resaltado de palabra activa en karaoke o términos elegidos en emphasis. Sin alineación fiable, emplear subtítulos por frase con tiempos verificados, sin presentar tiempos estimados como fonéticos. El módulo no transcribe ni solicita audio externo.
@@ -35,3 +35,6 @@ El manifiesto admite camera con tracks x, y y zoom y depth opcional por capa (0 
 
 ## 0.9.4 — Interface & Concept Motion
 `concept_motion.overlay(frame, box, font, t, kind, spec)` admite toggle (label y keys de 0 a 1) y flow (nodes de 2 a 5, rate, count). Representa estados y desplazamiento de paquetes, no interfaces reales. El renderizador `motion_render.render(spec, root, output, decorate=None)` admite un callback Python de confianza `decorate(im,t)` que combina subtítulos, paneles e interfaces y debe devolver RGB de igual dimensión; no ejecutar código de manifiestos externos. El PNG se obtiene del fotograma inicial decorado. El compositor no añade automáticamente audio, logotipo, arte neuronal o guion. Validar y multiplexar la narración de forma externa según metodología.
+
+## 0.9.5 — Seamless Loop
+Consultar [SEAMLESS-LOOP.md](SEAMLESS-LOOP.md). El manifiesto acepta `loop` opcional, aplicado antes de `decorate` y sin modificar el reloj ni audio. El renderizador devuelve un reporte de continuidad de la base visual y conserva el PNG del primer fotograma realmente enviado al codificador. El QA de exportación final `tools/media_qa.py` mide la unión codificada y valida reloj, audio común, apertura y decodificación de ambas salidas Full HD.

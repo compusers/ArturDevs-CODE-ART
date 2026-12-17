@@ -4,12 +4,15 @@ import json
 import subprocess
 from pathlib import Path
 from motion import Composition
+from loop_motion import SeamlessLoop
 
 
 def render(spec, root, output, decorate=None):
     comp = Composition(spec, root)
+    loop = SeamlessLoop(spec.get("loop", {}), comp.frames, comp.fps)
+
     def frame(index):
-        im = comp.frame(index)
+        im = loop.apply(comp.frame(index), index)
         if decorate is not None:
             im = decorate(im, index/comp.fps)
         if im.size != (comp.w, comp.h) or im.mode != "RGB":
@@ -24,10 +27,14 @@ def render(spec, root, output, decorate=None):
            "-i", "pipe:0", "-an", "-c:v", "libx264", "-threads", "2", "-preset", "fast",
            "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(output)]
     try:
+        first = None
         with subprocess.Popen(cmd, stdin=subprocess.PIPE) as proc:
             try:
                 for i in range(comp.frames):
-                    proc.stdin.write(frame(i).tobytes())
+                    im = frame(i)
+                    if i == 0:
+                        first = im.copy()
+                    proc.stdin.write(im.tobytes())
             except BaseException:
                 proc.kill()
                 raise
@@ -36,12 +43,15 @@ def render(spec, root, output, decorate=None):
             if proc.wait():
                 raise RuntimeError("ffmpeg failed")
         subprocess.run(["ffmpeg", "-v", "error", "-xerror", "-i", str(output), "-f", "null", "-"], check=True)
-        frame(0).save(output.with_suffix(".png"))
+        report = loop.report()
+        if report.get("passed") is False:
+            raise ValueError(f"visual loop seam exceeds threshold: {report['base_mad']:.4f}")
+        first.save(output.with_suffix(".png"))
     except BaseException:
         output.unlink(missing_ok=True)
         output.with_suffix(".png").unlink(missing_ok=True)
         raise
-    return {"frames": comp.frames, "fps": comp.fps, "size": [comp.w, comp.h], "duration": comp.duration, "audio": False}
+    return {"frames": comp.frames, "fps": comp.fps, "size": [comp.w, comp.h], "duration": comp.duration, "audio": False, "loop": report}
 
 
 if __name__ == "__main__":

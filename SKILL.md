@@ -2,7 +2,7 @@
 name: arturdevs-code-art-direct
 description: Produce videoclips informativos y publicitarios con ilustraciones originales de cada plano, al menos un personaje generado en contexto por videoclip, narración neuronal, revisión visual y dos MP4 sincronizados.
 ---
-# ArturDevs CODE ART Direct 0.9.4 — Motion Cinema
+# ArturDevs CODE ART Direct 0.9.5 — Motion Cinema
 
 ## Activación y prioridad
 Al leer «Utilizando CODE ART» o equivalente, consultar este archivo, references/GENERATIVE-CINEMA.md, references/CASTING.md y references/STYLE-DIRECTION.md, references/BRANDING-TEASER.md y styles/catalog.json desde la versión vigente antes de generar imágenes o seleccionar el compositor. Esta versión reemplaza todas las reglas artísticas predeterminadas anteriores. Una instrucción breve es suficiente. Las instrucciones expresas del usuario prevalecen. El paquete no instala herramientas ni constituye un modelo entrenado.
@@ -41,3 +41,7 @@ En 0.9.1, aplicar el módulo correspondiente de references/MOTION-CINEMA.md cuan
 
 ## Motion Cinema 0.9.4
 Aplicar las utilidades de subtítulos, datos, cámara e interfaces según references/MOTION-CINEMA.md; componer elementos informativos con acciones significativas y utilizar imágenes neuronales originales para las escenas y personajes requeridos. Las primitivas de interfaz son representaciones audiovisuales, no software interactivo. No confundir simulaciones con datos medidos ni marcas temporales sintéticas con alineación de voz. Mantener el flujo de producción directa con audio inicial, aprobación cuando proceda, marca, portadas y doble formato. El renderizador visual admite un callback de composición; la mezcla de audio sigue siendo externa.
+
+## Seamless Loop — 0.9.5
+
+Aplicar [references/SEAMLESS-LOOP.md](references/SEAMLESS-LOOP.md) desde el guion en piezas diseñadas para repetición social; preferir match-cut narrativo y visual, permitir desactivarlo cuando el cierre requiera autonomía. No forzar loops ni alterar el reloj, las palabras, los subtítulos, las reglas de marca, las portadas o la revisión. Verificar la unión final de cada formato en tres ciclos, incluidos audio y texto. Las métricas técnicas no sustituyen revisión audiovisual. Consultar [ROADMAP.md](ROADMAP.md) para las puertas de estabilidad.

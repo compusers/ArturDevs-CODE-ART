@@ -1,0 +1,136 @@
+{
+  "fixture": "synthetic geometry and control tone, no narration",
+  "renders": {
+    "horizontal": {
+      "frames": 90,
+      "fps": 30,
+      "size": [
+        1920,
+        1080
+      ],
+      "duration": 3.0,
+      "audio": false,
+      "loop": {
+        "mode": "match-cut",
+        "base_mad": 0.0,
+        "max_mad": 0.01,
+        "first_step_mad": 0.000997797395707254,
+        "last_step_mad": 0.000997857283345437,
+        "passed": true,
+        "scope": "unencoded visual base; excludes decorate and audio"
+      }
+    },
+    "vertical": {
+      "frames": 90,
+      "fps": 30,
+      "size": [
+        1080,
+        1920
+      ],
+      "duration": 3.0,
+      "audio": false,
+      "loop": {
+        "mode": "match-cut",
+        "base_mad": 0.0,
+        "max_mad": 0.01,
+        "first_step_mad": 0.0024928418512466712,
+        "last_step_mad": 0.0024928979565077064,
+        "passed": true,
+        "scope": "unencoded visual base; excludes decorate and audio"
+      }
+    }
+  },
+  "comparison": {
+    "horizontal": {
+      "without_return": 0.0644201527576051,
+      "authored_return": 0.0
+    },
+    "vertical": {
+      "without_return": 0.06590712498991366,
+      "authored_return": 0.0
+    }
+  },
+  "final": {
+    "horizontal": {
+      "size": [
+        1920,
+        1080
+      ],
+      "fps": 30,
+      "frames": 90,
+      "duration": 3.0,
+      "decoded": true,
+      "opening_nonblack": true,
+      "encoded_seam_mad": 0.0034216285150891635,
+      "audio": {
+        "codec": "aac",
+        "sample_rate": 48000,
+        "channels": 1,
+        "samples_per_channel": 144384,
+        "pcm_sha256": "600f556e52166d099abc3d107f25298dd72f72906885de55d0af2d9fd5dfca0d",
+        "boundary_jump": 6.103515625e-05
+      }
+    },
+    "vertical": {
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "frames": 90,
+      "duration": 3.0,
+      "decoded": true,
+      "opening_nonblack": true,
+      "encoded_seam_mad": 0.0034892580488985717,
+      "audio": {
+        "codec": "aac",
+        "sample_rate": 48000,
+        "channels": 1,
+        "samples_per_channel": 144384,
+        "pcm_sha256": "600f556e52166d099abc3d107f25298dd72f72906885de55d0af2d9fd5dfca0d",
+        "boundary_jump": 6.103515625e-05
+      }
+    }
+  },
+  "base_revision": "71a07242817b1dd91345a2df3b7777431230e532",
+  "framework_revision": "ad130151ec4add73a7d6f0ff8ec10ddd81941229",
+  "environment": {
+    "python": "3.12.16",
+    "pillow": "13.0.0",
+    "ffmpeg": "7.1.6",
+    "font": "DejaVu Sans",
+    "logo_rasterizer": "Inkscape CLI"
+  },
+  "unit_and_integration": {
+    "baseline": 47,
+    "current": 55,
+    "command": "python -m unittest discover -s tests -v",
+    "failed": 0
+  },
+  "reference_observation": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "video_duration": 79,
+    "first_last_downscaled_rgb_mad": 0.02883609068627451,
+    "upper_crop_rgb_mad": 0.01947890341321714,
+    "pattern": "visual return and semantic handoff; close-up at both boundaries; captions intentionally differ",
+    "source_assets_published": false
+  },
+  "artifact_hashes": {
+    "horizontal.mp4": "7f8915704419202dc59f3bb21c30875554bcfe2bfb8979c2e2994901024da8ae",
+    "vertical.mp4": "45d78863169082d50ef281641b1409816dffa082752b0731efefc8bd39543fcf",
+    "horizontal-visual.png": "ddc1088452de22b0850d626abe4cc6659aaba0609b309a1a06da5aeb66fe1a25",
+    "vertical-visual.png": "25aa63b39516dbad2edf7076afa0eded86ad79ceeac052657160372e80d596e3"
+  },
+  "gates": {
+    "regression": "passed",
+    "synthetic_full_hd_dual": "passed",
+    "sample_inspection": "passed",
+    "narrated_original_production": "pending",
+    "three_cycle_perceptual_review_with_narration": "pending",
+    "independent_activation_and_artifact_recovery": "pending",
+    "platform_behavior": "not_tested",
+    "stable_approved": false
+  }
+}
