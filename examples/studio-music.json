@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "profile": "music",
+  "formats": ["horizontal", "vertical"],
+  "quality": "full-hd",
+  "clips": [
+    {"file": "clip01.mp4", "in": 0, "out": 8, "color": "golden", "intensity": 0.55, "focus": {"vertical": [0.5, 0.5]}},
+    {"file": "clip02.mp4", "in": 1, "out": 6, "color": "teal-orange", "intensity": 0.65, "transition": 0.5}
+  ],
+  "audio": {"mode": "master", "file": "song.wav"},
+  "captions": [{"start": 1.0, "end": 2.5, "text": "Letra de ejemplo", "words": [{"time": 1.0, "text": "Letra"}, {"time": 1.5, "text": "de"}, {"time": 1.8, "text": "ejemplo"}]}],
+  "watermark": true,
+  "covers": true
+}

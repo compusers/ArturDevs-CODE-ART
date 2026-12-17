@@ -1,0 +1,50 @@
+{
+  "version": "0.4.0-alpha.1",
+  "stable_approved": false,
+  "criteria": {
+    "regression": {
+      "status": "passed",
+      "evidence": "142/142 unittest checks, including 121 Direct baseline"
+    },
+    "ingest_edl": {
+      "status": "passed",
+      "evidence": "test_studio.py: source range, path restrictions, immutable original, timeline"
+    },
+    "dual_full_hd": {
+      "status": "passed",
+      "evidence": "tests/reports/studio-0.4.0-alpha.1.json: 105 frames, 1920x1080 and 1080x1920, same audio hash"
+    },
+    "color_lut_overlay": {
+      "status": "passed",
+      "evidence": "test_studio.py: grading, LUT, overlays, blur, source audio"
+    },
+    "karaoke": {
+      "status": "passed",
+      "evidence": "word-time contract and full-HD render, not perceptual validation"
+    },
+    "tempo_candidate": {
+      "status": "passed",
+      "evidence": "synthetic 120 BPM pulse"
+    },
+    "academy_dom": {
+      "status": "passed",
+      "evidence": "node tests/studio_lesson_smoke.mjs: 11 simulated checks"
+    },
+    "academy_browser": {
+      "status": "pending",
+      "evidence": "browser binary missing"
+    },
+    "real_music_pilot": {
+      "status": "pending",
+      "evidence": null
+    },
+    "learner_pilot": {
+      "status": "pending",
+      "evidence": null
+    },
+    "maintainer_stable_acceptance": {
+      "status": "pending",
+      "evidence": null
+    }
+  }
+}

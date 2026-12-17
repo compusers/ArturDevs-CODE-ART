@@ -1,5 +1,9 @@
 # ArturDevs CODE ART Direct
 
+## CODE ART STUDIO — modalidad candidata
+Para solicitudes de edición o posproducción sobre grabaciones aportadas activar [STUDIO](references/STUDIO.md) antes de aplicar el flujo Direct. Usar su EDL y módulos locales; no sustituir grabaciones por ilustraciones ni exigir reparto generado. Studio y Direct conservan contratos separados; las reglas de integridad, costos, revisión y marca siguen aplicando. Versión Studio 0.4.0-alpha.1, no estable.
+
+
 **Una instrucción, configuración adaptativa, ilustraciones originales y video.**
 
 Direct 1.0.0-rc.2 — Motion Cinema. Candidato de metodología audiovisual que desarrolla el lenguaje visual a partir del guion, no de una biblioteca de escenas preestablecidas.

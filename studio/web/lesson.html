@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file:; media-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CODE ART STUDIO · Academy</title><link rel="stylesheet" href="lesson.css">
+<script defer src="lesson-data.js"></script><script defer src="lesson.js"></script></head>
+<body><main><header><p>ARTURDEVS ACADEMY</p><h1 id="title">Lección</h1></header>
+<div class="layout"><section aria-label="Video y evaluación"><video id="video" controls playsinline preload="metadata"></video>
+<section id="quiz" hidden aria-labelledby="prompt"><h2 id="prompt" tabindex="-1"></h2><div id="options"></div><p id="feedback" role="status"></p><button id="continue" hidden>Continuar</button></section>
+<p id="status" role="status">Preparando lección…</p></section>
+<aside><h2>Capítulos</h2><nav id="chapters" aria-label="Capítulos"></nav>
+<h2>Progreso de actividades</h2><progress id="progress" value="0" max="1" aria-label="Actividades completadas"></progress><p id="count"></p><button id="reset">Reiniciar lección</button></aside></div></main></body></html>

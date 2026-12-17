@@ -23,3 +23,19 @@
 - No etiquetar estable hasta obtener evidencia y aceptación; la plataforma social puede probarse con publicación autorizada, sin prometer reproducción sin pausa a terceros.
 
 Ejecutar `python tools/release_gate.py`: código 1 mientras haya bloqueos y código 0 solo cuando todos los criterios requeridos estén documentados como aprobados. La promoción sigue requiriendo revisión de evidencia real y aceptación del mantenedor. No alterar estados sin pruebas.
+
+## Roadmap paralelo — CODE ART STUDIO
+
+| Hito | Alcance | Estado |
+|---|---|---|
+| Studio 0.1 | Ingesta local, EDL, preflight, encuadre y montaje no destructivo | Laboratorio implementado |
+| Studio 0.2 | Presets color, LUT, corrección, transiciones, overlays y desenfoque manual | Laboratorio implementado |
+| Studio 0.3 | Audio maestro, audio fuente, candidatos de onsets/escenas/silencio, subtítulos y karaoke con tiempos aportados | Implementación inicial |
+| Studio 0.4-alpha.1 | Reproductor Academy, capítulos y cuestionarios, salidas y QA | Candidato; navegador pendiente |
+| Studio 0.5 | Beat tracking y alineación real de letra, edición semántica, highlights y multicámara | Pendiente |
+| Studio 0.6 | Seguimiento de objetos, máscaras móviles, estabilización y mezcla avanzada | Pendiente |
+| Studio 0.7 | Piloto con canción y grabaciones autorizadas, ajuste perceptual | Pendiente del material |
+| Studio 0.8 | Piloto Academy y contrato de integración LMS | Pendiente |
+| Studio 1.0 | Estabilidad y aceptación real | Bloqueada por gates |
+
+Los hitos iniciales forman un único candidato versionado; no se publican versiones que no hayan sido verificadas. Mantener Direct main sin modificación hasta promoción autorizada. Consultar references/STUDIO.md y studio/acceptance.json.

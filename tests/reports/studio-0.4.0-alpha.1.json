@@ -1,0 +1,103 @@
+{
+  "version": "0.4.0-alpha.1",
+  "base_direct": "6899fcb1cf511611239e2ff0441d76b0f93007ec",
+  "framework": "ad130151ec4add73a7d6f0ff8ec10ddd81941229",
+  "date": "2026-12-17",
+  "python": "3.12.16",
+  "ffmpeg": "7.1.6",
+  "source_type": "synthetic test patterns, generated tones and PNG only",
+  "baseline_direct_tests": 121,
+  "full_hd": {
+    "horizontal": {
+      "frames": 105,
+      "size": [
+        1920,
+        1080
+      ],
+      "duration": 3.5,
+      "sha256": "603d1dec983e95aaccaacfe922c23046a61a702ab410f3a99a9a7b65c6d6d6c3",
+      "audio_hash": "SHA256=a0ae0f6fa39cc4969486fdb6f7eda7415cf0b7cdd4c0f2875cd8dca31c6c4533",
+      "decoded": true
+    },
+    "vertical": {
+      "frames": 105,
+      "size": [
+        1080,
+        1920
+      ],
+      "duration": 3.5,
+      "sha256": "009ab52927ae3c060e8155ca2e0c4d2d7c89477b1903b92c70fa3152a99736e0",
+      "audio_hash": "SHA256=a0ae0f6fa39cc4969486fdb6f7eda7415cf0b7cdd4c0f2875cd8dca31c6c4533",
+      "decoded": true
+    }
+  },
+  "preview_three_formats": {
+    "horizontal": {
+      "frames": 105,
+      "size": [
+        640,
+        360
+      ],
+      "duration": 3.5,
+      "sha256": "877d590b0a0537c48e5ba76b46ae4c057e849725bd48c566839ea5b513196a29",
+      "audio_hash": "SHA256=a0ae0f6fa39cc4969486fdb6f7eda7415cf0b7cdd4c0f2875cd8dca31c6c4533",
+      "decoded": true
+    },
+    "vertical": {
+      "frames": 105,
+      "size": [
+        360,
+        640
+      ],
+      "duration": 3.5,
+      "sha256": "874d78e27b88c5713e147ef492fb1f121a62afdb240839b4a0fbbc7f3d5cac3e",
+      "audio_hash": "SHA256=a0ae0f6fa39cc4969486fdb6f7eda7415cf0b7cdd4c0f2875cd8dca31c6c4533",
+      "decoded": true
+    },
+    "square": {
+      "frames": 105,
+      "size": [
+        360,
+        360
+      ],
+      "duration": 3.5,
+      "sha256": "ff71c92d6bdbc5668904d4ffea548ee893813195fc672d6d56f3bd40c5101fd4",
+      "audio_hash": "SHA256=a0ae0f6fa39cc4969486fdb6f7eda7415cf0b7cdd4c0f2875cd8dca31c6c4533",
+      "decoded": true
+    }
+  },
+  "academy_effects": {
+    "horizontal": {
+      "frames": 105,
+      "size": [
+        640,
+        360
+      ],
+      "duration": 3.5,
+      "sha256": "5b395d9126da8ec0bb6fadf409c776eb8e8bfec772251c9beb628569058a6442",
+      "audio_hash": "SHA256=24799774bb29669df656ce990fe65c1b6407d68e012479d9584fe46fae51b2f1",
+      "decoded": true
+    }
+  },
+  "tempo_lab": {
+    "expected_bpm": 120,
+    "candidate_bpm": 120,
+    "correlation": 0.933,
+    "onset_candidates": 15
+  },
+  "dom_smoke_checks": 11,
+  "browser": {
+    "status": "pending",
+    "reason": "Playwright bundled browser absent; system Chromium launcher has no binary"
+  },
+  "external_paid_provider_calls": 0,
+  "stable": false,
+  "limits": [
+    "not a finished musical production",
+    "no actual learner pilot or browser layout check",
+    "long timeline and 4K not benchmarked",
+    "manual time cues/regions; no automatic vocal alignment or tracking"
+  ],
+  "regression_tests": 142,
+  "studio_tests": 21
+}

@@ -103,3 +103,10 @@
 ## 0.1.0 — Experimental
 
 - Metodología guiada por lenguaje natural y biblioteca técnica opcional.
+
+## STUDIO 0.4.0-alpha.1 — candidato experimental
+- Lista de decisiones de edición versionada, preflight de medios locales, hash de originales y entrega transaccional.
+- Montaje multiformato, corrección de color, nueve presets, LUT, overlays, desenfoque fijo, velocidad y transiciones.
+- Audio maestro común, procesamiento de audio fuente, SRT y ASS por frase/palabra, diagnóstico heurístico.
+- Exportación de lecciones HTML5 con capítulos y cuestionarios; prueba real de navegador pendiente.
+- Direct 1.0.0-rc.2 preservado; sin promoción estable ni nuevos servicios, cargos o flujos CI.
