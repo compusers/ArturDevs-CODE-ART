@@ -1,3 +1,7 @@
+# Studio 0.6.5-beta.1
+
+- ASR por bloques recuperables, realce acústico opcional y métricas de referencia.
+
 # Studio 0.6.4-beta.1
 
 - ASR local con manifiesto de integridad y recuperación de transcripción completa.

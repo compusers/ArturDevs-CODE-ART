@@ -1,4 +1,4 @@
-# CODE ART STUDIO — 0.6.4-beta.1
+# CODE ART STUDIO — 0.6.5-beta.1
 
 Modalidad candidata de edición y posproducción híbrida. Direct conserva su contrato, versión y gates. STUDIO trabaja sobre material nuevo aportado o autorizado para el proyecto; no obliga a generar ilustraciones ni reemplazar personas grabadas. El motor no adquiere derechos de uso ni verifica identidades.
 
@@ -242,3 +242,7 @@ python -m studio karaoke-local maestro.mp3 letra.txt --asr-model-dir /modelos/as
 Sin guion, transcribe-local genera palabras candidatas y sus límites, asociados al audio exacto. El reconocimiento de canto no está certificado. Con guion, las coincidencias ambiguas por omisiones/repeticiones quedan sin tiempos ASR; CTC puede aportar su propio candidato. Si ambos coinciden dentro de 150 ms en ambos límites, se preservan los límites observados; discrepancias mayores dejan la palabra sin marca. Los eventos de señal a ±80 ms son únicamente orientativos. No se calculan tiempos por interpolación ni se aprueba una frase automáticamente. El resultado sigue siendo borrador hasta revisión. La recuperación ASR reutiliza el archivo completo validado; no conserva segmentos parciales de una inferencia interrumpida. Las rutas históricas de importación mantienen compatibilidad.
 
 Academy: `academy.caption_delivery` admite `burned` (predeterminado) o `player` (sin subtítulos incrustados; conserva SRT, ASS y WebVTT). El paquete HTML5 permite activar la pista desde el control del video y mostrar/ocultar la transcripción, buscar fragmentos y saltar mediante capítulos o frases con la misma barrera de evaluación. Sólo se resalta una palabra si tiene inicio y fin explícitos. El MP4 independiente no ejecuta interactividad. Los controles requieren navegador compatible; las pruebas de lógica no sustituyen la prueba real.
+
+## ASR por bloques — 0.6.5-beta.1
+
+`transcribe-local` y `karaoke-local` usan bloques recuperables de 30 s (opciones `--chunk-seconds` y `--asr-chunk-seconds`, 10–60 s), con contexto de un segundo. `--voice-focus` activa el realce de banda vocal, sin cambiar el maestro. Si faltan pesos o runtime, no se ejecuta ASR. No se genera una separación neuronal falsa. `voice-focus AUDIO --output análisis.wav` genera una copia mono 16 kHz y reporta muestras, duración, huellas y energía. `alignment-metrics AUDIO REFERENCIA.json CANDIDATO.json` calcula WER, cobertura y errores de límites respecto a las marcas aportadas. La referencia debe corresponder al maestro. La revisión karaoke permanece obligatoria.

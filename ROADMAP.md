@@ -41,7 +41,7 @@ Ejecutar `python tools/release_gate.py`: código 1 mientras haya bloqueos y cód
 | Studio 0.6.2-beta.1 | Alineación fonética local, inferencia por bloques y revisión de candidatos | Beta candidata; inferencia con pesos y precisión de canto pendientes |
 | Studio 0.6.3-beta.1 | Preparación local automática, guía acústica, reloj exacto y render simple de una pasada | Beta candidata; marcas de canto reales y navegador pendientes |
 | Studio 0.6.4-beta.1 | ASR local verificable, conciliación CTC/ASR, transcripción interactiva y subtítulos opcionales | Beta candidata; inferencia real pendiente |
-| Studio 0.6.5 | Aislamiento vocal offline opcional, comparación ASR/CTC, evaluación de precisión y recuperación por bloques ASR | Recomendado; recursos y corpus de prueba pendientes |
+| Studio 0.6.5-beta.1 | Aislamiento vocal offline opcional, comparación ASR/CTC, evaluación de precisión y recuperación por bloques ASR | Candidato; ASR por bloques, realce nativo y métricas probados; separación neuronal y corpus pendientes |
 | Studio 0.6.6 | Línea temporal educativa con escenas, animación 2.5D, marcadores y puntos interactivos | Recomendado |
 | Studio 0.7 | Plantillas didácticas, evaluación ramificada, accesibilidad y progreso local; prueba de navegador y piloto educativo/musical | Pendiente |
 | Studio 0.8 | Exportación LMS (SCORM/xAPI), resultados, versionado de lecciones y QA audiovisual; seguimiento de objetos/máscaras según necesidad | Pendiente |

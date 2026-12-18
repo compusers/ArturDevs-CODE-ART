@@ -1,7 +1,7 @@
 # ArturDevs CODE ART Direct
 
 ## CODE ART STUDIO — modalidad candidata
-Para solicitudes de edición o posproducción sobre grabaciones aportadas activar [STUDIO](references/STUDIO.md) antes de aplicar el flujo Direct. Usar su EDL y módulos locales; no sustituir grabaciones por ilustraciones ni exigir reparto generado. Studio y Direct conservan contratos separados; las reglas de integridad, costos, revisión y marca siguen aplicando. Versión Studio 0.6.4-beta.1, no estable.
+Para solicitudes de edición o posproducción sobre grabaciones aportadas activar [STUDIO](references/STUDIO.md) antes de aplicar el flujo Direct. Usar su EDL y módulos locales; no sustituir grabaciones por ilustraciones ni exigir reparto generado. Studio y Direct conservan contratos separados; las reglas de integridad, costos, revisión y marca siguen aplicando. Versión Studio 0.6.5-beta.1, no estable.
 
 
 **Una instrucción, configuración adaptativa, ilustraciones originales y video.**
@@ -74,3 +74,7 @@ Alineación CTC español, modelo Wav2Vec2 SafeTensors fijado por SHA-256, infere
 ## Studio 0.6.4-beta.1 — ASR híbrido y Academy
 
 El reconocimiento local opcional verifica inventario y huellas de pesos, conserva transcripciones recuperables y combina marcas observadas con CTC sin asignar repeticiones ambiguas. El reproductor Academy ofrece transcripción sincronizada, búsqueda, navegación protegida por evaluación y subtítulos opcionales no incrustados. Consultar [STUDIO](references/STUDIO.md). La inferencia neuronal real y la aceptación pedagógica siguen pendientes.
+
+## Studio 0.6.5-beta.1
+
+ASR por bloques recuperables, realce acústico opcional y métricas de referencia. Consultar [STUDIO](references/STUDIO.md).

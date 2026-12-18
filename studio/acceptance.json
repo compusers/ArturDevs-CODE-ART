@@ -1,10 +1,10 @@
 {
-  "version": "0.6.4-beta.1",
+  "version": "0.6.5-beta.1",
   "stable_approved": false,
   "criteria": {
     "regression": {
       "status": "passed",
-      "evidence": "216/216 accumulated Python unittest checks, including 16 hybrid/Academy checks; 98.404 seconds on frozen code. Three simulated DOM suites passed."
+      "evidence": "Regresión acumulada previa; nueva evidencia por hito en informe de versión."
     },
     "ingest_edl": {
       "status": "passed",
@@ -165,6 +165,22 @@
     "academy_caption_delivery": {
       "status": "passed",
       "evidence": "Actual FFmpeg synthetic preview: player-only decoded pixels equal captions-off, different from burned; SRT/ASS/VTT and timed transcript retained."
+    },
+    "asr_block_recovery": {
+      "status": "passed",
+      "evidence": "Synthetic worker plus real WAV decoding: interrupted block 2, reused block 1, merged original observed timestamps."
+    },
+    "voice_band_analysis": {
+      "status": "passed",
+      "evidence": "Actual native FFmpeg copy of authorized 222.216 s master, exact 3,555,456 samples, original unchanged; synthetic frequency fixture. Not neural separation."
+    },
+    "alignment_reference_metrics": {
+      "status": "passed",
+      "evidence": "Synthetic reference: WER .5, matched boundary MAE .1 seconds."
+    },
+    "neural_vocal_separation": {
+      "status": "pending",
+      "evidence": "No verified runtime/weights. Native band focus is not stem separation."
     }
   }
 }

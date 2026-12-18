@@ -10,14 +10,15 @@ from studio.karaoke import make_draft
 from studio.lyrics import read_json
 from studio.phoneme_lexicon import encode_words
 from studio.phonetic_model import readiness
-from studio.asr_backend import readiness as asr_readiness,transcribe
+from studio.asr_backend import readiness as asr_readiness
+from studio.asr_chunks import transcribe_blocks
 from studio.hybrid_alignment import combine
 from studio.lyrics import validate_transcript
 
 
 def prepare(audio, lyrics, cache, *, model_dir=None, pronunciations=None, threads=4,
             budget_seconds=None, command_timeout=1200, transcript=None, asr_model_dir=None,
-            asr_manifest=None, language="es"):
+            asr_manifest=None, language="es", asr_chunk_seconds=30, voice_focus=False):
     """No input prompts, dependency installs, downloads or provider calls.
 
     If the pinned model is ready, run CTC in the bounded child process. If
@@ -42,7 +43,7 @@ def prepare(audio, lyrics, cache, *, model_dir=None, pronunciations=None, thread
     with policy(command_timeout):
         guide, stats = guide_for_audio(audio, draft, Path(cache), budget_seconds)
         if observed is None and asr["ready_to_attempt"]:
-            observed,asr_stats=transcribe(audio,asr_model_dir,asr_manifest,Path(cache),language,budget_seconds)
+            observed,asr_stats=transcribe_blocks(audio,asr_model_dir,asr_manifest,Path(cache),language,budget_seconds,asr_chunk_seconds,voice_focus)
             emit("karaoke_local_backend",backend="local-asr")
         if model["ready_to_attempt"] and lexical["ready"]:
             worker = [sys.executable, "-m", "studio.phonetic_worker", audio, lyrics, model_dir,

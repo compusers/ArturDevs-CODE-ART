@@ -1,0 +1,18 @@
+{
+  "version": "0.6.5-beta.1",
+  "targeted": {
+    "passed": 5,
+    "failed": 0,
+    "seconds": 1.237
+  },
+  "pilot": {
+    "seconds": 222.216,
+    "samples": 3555456,
+    "master_preserved": true,
+    "neural_separation": false
+  },
+  "actual_neural_inference": false,
+  "provider_calls": false,
+  "stable_approved": false,
+  "full_regression": "pending cumulative candidate"
+}

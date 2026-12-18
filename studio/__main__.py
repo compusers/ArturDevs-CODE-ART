@@ -68,6 +68,10 @@ def main():
     trans.add_argument("--asr-model-dir",type=Path,required=True);trans.add_argument("--asr-manifest",type=Path,required=True)
     trans.add_argument("--language",default="es");trans.add_argument("--checkpoint-dir",type=Path)
     trans.add_argument("--budget-seconds",type=int);trans.add_argument("--command-timeout",type=int,default=1200);trans.add_argument("--output",type=Path,required=True)
+    trans.add_argument("--chunk-seconds",type=int,default=30);trans.add_argument("--voice-focus",action="store_true")
+    local.add_argument("--asr-chunk-seconds",type=int,default=30);local.add_argument("--voice-focus",action="store_true")
+    focus=sub.add_parser("voice-focus");focus.add_argument("audio",type=Path);focus.add_argument("--output",type=Path,required=True)
+    metrics=sub.add_parser("alignment-metrics");metrics.add_argument("audio",type=Path);metrics.add_argument("reference",type=Path);metrics.add_argument("candidate",type=Path)
     m=sub.add_parser("menu");m.add_argument("manifest",type=Path);m.add_argument("--output",type=Path,required=True)
     for name in ("project-init","project-revise","project-run","project-status","project-pack","project-restore","project-export"):
         cmd=sub.add_parser(name);cmd.add_argument("--project",type=Path,required=True)
@@ -177,7 +181,7 @@ def main():
             try:
                 draft=prepare(args.audio,args.lyrics,cache,model_dir=args.model_dir,pronunciations=args.pronunciations,
                     threads=args.threads,budget_seconds=args.budget_seconds,command_timeout=args.command_timeout,
-                    transcript=args.transcript,asr_model_dir=args.asr_model_dir,asr_manifest=args.asr_manifest,language=args.language)
+                    transcript=args.transcript,asr_model_dir=args.asr_model_dir,asr_manifest=args.asr_manifest,language=args.language,asr_chunk_seconds=args.asr_chunk_seconds,voice_focus=args.voice_focus)
             except RenderPaused as exc:
                 print(json.dumps({"state":"paused","message":str(exc),"checkpoint_dir":str(cache)}));return 75
             args.output.parent.mkdir(parents=True,exist_ok=True);atomic_json(args.output,draft)
@@ -188,17 +192,24 @@ def main():
                     "acoustic_events":len(draft["acoustic_guide"]["events"]),
                     "local_preparation":draft["local_preparation"],"checkpoint_dir":str(cache)}
         elif args.command=="transcribe-local":
-            from studio.asr_backend import transcribe
+            from studio.asr_chunks import transcribe_blocks
             from studio.checkpoint import atomic_json,cache_root
             from studio.execution import RenderPaused,policy
             if args.output.exists():raise ValueError("transcript output already exists")
             cache=cache_root(args.output,args.checkpoint_dir)
             try:
-                with policy(args.command_timeout):obj,stats=transcribe(args.audio,args.asr_model_dir,args.asr_manifest,cache,args.language,args.budget_seconds)
+                with policy(args.command_timeout):obj,stats=transcribe_blocks(args.audio,args.asr_model_dir,args.asr_manifest,cache,args.language,args.budget_seconds,args.chunk_seconds,args.voice_focus)
             except RenderPaused as exc:
                 print(json.dumps({"state":"paused","message":str(exc),"checkpoint_dir":str(cache)}));return 75
             args.output.parent.mkdir(parents=True,exist_ok=True);atomic_json(args.output,obj)
             result={"output":str(args.output),"words":len(obj["words"]),"checkpoint":stats,"review_required":True}
+        elif args.command=="voice-focus":
+            from studio.audio_focus import prepare
+            result=prepare(args.audio,args.output)
+        elif args.command=="alignment-metrics":
+            from studio.alignment_metrics import evaluate
+            from studio.lyrics import read_json
+            result=evaluate(args.audio,read_json(args.reference),read_json(args.candidate))
         elif args.command.startswith("karaoke-"):
             from studio import karaoke
             from studio.lyrics import read_json
