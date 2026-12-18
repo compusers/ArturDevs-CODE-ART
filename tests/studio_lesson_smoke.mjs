@@ -3,7 +3,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 import assert from "node:assert/strict";
 class El {
-  constructor(){this.events={};this.children=[];this.hidden=false;this.paused=true;this.currentTime=0;this.duration=4;this.textContent="";this.disabled=false;this.attributes={};this.value="";}
+  constructor(){this.events={};this.children=[];this.hidden=false;this.paused=true;this.currentTime=0;this.duration=4;this.textContent="";this.disabled=false;this.attributes={};this.value="";this.style={};this.clientWidth=640;this.clientHeight=360;this.videoWidth=640;this.videoHeight=360;}
   addEventListener(e,fn){this.events[e]=fn;}
   dispatch(e){this.events[e]?.();}
   append(el){this.children.push(el);}
@@ -15,12 +15,13 @@ class El {
   pause(){this.paused=true;}
   play(){this.paused=false;this.dispatch("play");return Promise.resolve();}
 }
-const ids=["video","title","quiz","prompt","feedback","continue","options","progress","count","chapters","status","reset","transcript-toggle","transcript","transcript-search","transcript-count","transcript-cues"];
+const ids=["video","title","quiz","prompt","feedback","continue","options","progress","count","chapters","status","reset","transcript-toggle","transcript","transcript-search","transcript-count","transcript-cues","hotspots","hotspot-buttons","hotspot-detail","hotspot-layer","hotspot-title","hotspot-description","hotspot-jump","hotspot-close","remediation","resume","objectives","objective-list","save-status"];
 const elements=Object.fromEntries(ids.map(id=>[id,new El()]));
 elements.quiz.hidden=true;elements.transcript.hidden=true;
 const data={title:"Lección",video:"horizontal.mp4",captions:true,transcript:[{start:0,end:.9,text:"Introducción al tema",words:[{time:0,end:.3,text:"Introducción"},{time:.3,end:.5,text:"al"},{time:.5,end:.9,text:"tema"}]},{start:2,end:3,text:"Aplicación práctica"}],chapters:[{time:0,title:"Inicio"},{time:2,title:"Aplicación"}],questions:[{time:1,prompt:"Pregunta",options:["A","B"],correct:1,feedback:"Correcto"}]};
 const context={window:{STUDIO_LESSON:data},document:{getElementById:id=>elements[id],createElement:()=>new El()}};
 vm.runInNewContext(fs.readFileSync(new URL("../studio/web/lesson-transcript.js",import.meta.url),"utf8"),context);
+for(const f of ["lesson-state.js","lesson-context.js"])vm.runInNewContext(fs.readFileSync(new URL("../studio/web/"+f,import.meta.url),"utf8"),context);
 vm.runInNewContext(fs.readFileSync(new URL("../studio/web/lesson.js",import.meta.url),"utf8"),context);
 assert.equal(elements.title.textContent,"Lección");
 assert.equal(elements.chapters.children.length,2);

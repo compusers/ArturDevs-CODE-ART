@@ -1,7 +1,7 @@
 # ArturDevs CODE ART Direct
 
 ## CODE ART STUDIO — modalidad candidata
-Para solicitudes de edición o posproducción sobre grabaciones aportadas activar [STUDIO](references/STUDIO.md) antes de aplicar el flujo Direct. Usar su EDL y módulos locales; no sustituir grabaciones por ilustraciones ni exigir reparto generado. Studio y Direct conservan contratos separados; las reglas de integridad, costos, revisión y marca siguen aplicando. Versión Studio 0.6.6-beta.1, no estable.
+Para solicitudes de edición o posproducción sobre grabaciones aportadas activar [STUDIO](references/STUDIO.md) antes de aplicar el flujo Direct. Usar su EDL y módulos locales; no sustituir grabaciones por ilustraciones ni exigir reparto generado. Studio y Direct conservan contratos separados; las reglas de integridad, costos, revisión y marca siguen aplicando. Versión Studio 0.7.0-beta.1, no estable.
 
 
 **Una instrucción, configuración adaptativa, ilustraciones originales y video.**
@@ -82,3 +82,7 @@ ASR por bloques recuperables, realce acústico opcional y métricas de referenci
 ## Studio 0.6.6-beta.1
 
 Escenas semánticas con tipografía animada, contadores de datos y capas PNG con movimiento independiente. Consultar [STUDIO](references/STUDIO.md).
+
+## Studio 0.7.0-beta.1
+
+Academy: puntos de interés, repaso, ramificación protegida, objetivos, plantillas y progreso local versionado. Consultar [STUDIO](references/STUDIO.md).

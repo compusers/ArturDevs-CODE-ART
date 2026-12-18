@@ -1,5 +1,5 @@
 {
-  "version": "0.6.6-beta.1",
+  "version": "0.7.0-beta.1",
   "stable_approved": false,
   "criteria": {
     "regression": {
@@ -185,6 +185,10 @@
     "semantic_motion": {
       "status": "passed",
       "evidence": "Actual dual-format synthetic FFmpeg render: 66 frames each; measured moving green layer, title appears during specified interval across segment boundary; anchor and unsafe text rejection."
+    },
+    "academy_interactive_contract": {
+      "status": "passed",
+      "evidence": "4 new contract/export tests; 17 simulated DOM checks for hotspots, guarded branching, remediation, resume and invalid local state. Real browser remains pending."
     }
   }
 }

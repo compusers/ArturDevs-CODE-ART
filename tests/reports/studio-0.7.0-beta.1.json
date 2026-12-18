@@ -1,0 +1,13 @@
+{
+  "version": "0.7.0-beta.1",
+  "targeted": {
+    "python_passed": 4,
+    "dom_legacy": 18,
+    "dom_learning": 17,
+    "failed": 0
+  },
+  "scope": "Python contract and simulated DOM; no learner pilot or real browser certification",
+  "stable_approved": false,
+  "provider_calls": false,
+  "full_regression": "pending cumulative candidate"
+}

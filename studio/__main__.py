@@ -72,6 +72,7 @@ def main():
     local.add_argument("--asr-chunk-seconds",type=int,default=30);local.add_argument("--voice-focus",action="store_true")
     focus=sub.add_parser("voice-focus");focus.add_argument("audio",type=Path);focus.add_argument("--output",type=Path,required=True)
     metrics=sub.add_parser("alignment-metrics");metrics.add_argument("audio",type=Path);metrics.add_argument("reference",type=Path);metrics.add_argument("candidate",type=Path)
+    tpl=sub.add_parser("academy-template");tpl.add_argument("--kind",choices=("tutorial","microlearning","explanation"),required=True);tpl.add_argument("--title",required=True);tpl.add_argument("--duration",type=float,required=True);tpl.add_argument("--output",type=Path,required=True)
     m=sub.add_parser("menu");m.add_argument("manifest",type=Path);m.add_argument("--output",type=Path,required=True)
     for name in ("project-init","project-revise","project-run","project-status","project-pack","project-restore","project-export"):
         cmd=sub.add_parser(name);cmd.add_argument("--project",type=Path,required=True)
@@ -234,6 +235,11 @@ def main():
                 args.output.parent.mkdir(parents=True,exist_ok=True);atomic_json(args.output,obj)
             result={"output":str(args.output),"total_words":obj.get("total_words"),"observed_matches":obj.get("observed_matches"),
                     "matched_words":obj.get("matched_words"),"unresolved_phrases":len(obj["unresolved"]) if "unresolved" in obj else None}
+        elif args.command=="academy-template":
+            from studio.academy_content import template
+            from studio.checkpoint import atomic_json
+            if args.output.exists():raise ValueError("template output already exists")
+            args.output.parent.mkdir(parents=True,exist_ok=True);atomic_json(args.output,template(args.kind,args.title,args.duration));result={"output":str(args.output)}
         elif args.command=="menu":
             from studio.menu import generate
             generate(load(args.manifest),args.output);result={"menu":str(args.output)}

@@ -204,7 +204,7 @@ def render(plan,root,output,checkpoint_dir=None,*,budget_seconds=None,attempts=1
             if preflight(plan,root)!=inventory:raise ValueError("source assets changed during render")
             if "academy" in plan:
                 from studio.academy import export
-                export(plan["academy"],stage,plan["formats"][0],plan["captions"])
+                export(plan["academy"],stage,plan["formats"][0],plan["captions"],plan["duration"])
             (stage/"render-report.json").write_text(json.dumps({"plan":plan,"sources":inventory,"outputs":reports,
                     "checkpoint":{"signature":key,"render_path":"single-pass" if single_pass else "two-pass","segments_per_format":len(pieces),"reused":ck.reused,"built":ck.built,"dependency_reused":ck.dependency_reused}},indent=2,ensure_ascii=False))
             stage.rename(output)

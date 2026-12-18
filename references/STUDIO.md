@@ -1,4 +1,4 @@
-# CODE ART STUDIO — 0.6.6-beta.1
+# CODE ART STUDIO — 0.7.0-beta.1
 
 Modalidad candidata de edición y posproducción híbrida. Direct conserva su contrato, versión y gates. STUDIO trabaja sobre material nuevo aportado o autorizado para el proyecto; no obliga a generar ilustraciones ni reemplazar personas grabadas. El motor no adquiere derechos de uso ni verifica identidades.
 
@@ -252,3 +252,7 @@ Academy: `academy.caption_delivery` admite `burned` (predeterminado) o `player` 
 La EDL acepta `scene_events`, máximo 100. Ejemplo: `{"id":"roi","start":2.5,"duration":2,"kind":"title","text":"Retorno de inversión","placement":"top","animation":"slide"}`. En vez de start puede indicarse `"anchor":{"cue":0,"word":2}`, únicamente si esa palabra posee inicio y fin explícitos en los subtítulos validados. Usar títulos, llamadas y métricas (`kind:"metric",target:25,unit:"%"`). Los contadores usan valores aportados, no datos inferidos. Mantener eventos de la misma ubicación sin solapamiento.
 
 Las capas PNG de un clip admiten `"motion":{"x":0.8,"y":0.2,"ease":"smooth"}` con destino relativo dentro del encuadre. El movimiento de capas es una herramienta 2D de profundidad aparente; no equivale a una escena tridimensional. El MP4 incluye efectos renderizados y su reloj exacto; los archivos ASS quedan como recursos de edición.
+
+## Lecciones interactivas — 0.7.0-beta.1
+
+`python -m studio academy-template --kind tutorial --title "Fundamentos" --duration 45 --output academy.json` crea capítulos de partida que se integran en la EDL como academy; también admite microlearning y explanation. Agregar objetivos, preguntas y puntos de interés explícitos. Un punto de interés usa id/start/end/title/description, opcional jump y posición normalizada x/y. Las preguntas admiten remediation (tiempo anterior) y next (posterior); ambos pasan por la barrera de evaluaciones pendientes. El progreso se guarda localmente si el navegador lo permite, ligado a la versión real de lección mediante SHA-256. No usar resultados locales para acreditación académica.

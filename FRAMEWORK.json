@@ -21,11 +21,11 @@
   ],
   "stable_approved": false,
   "studio": {
-    "version": "0.6.6-beta.1",
-    "base": "15d6f64a9f7a35e03ce6588eaed74a91394749ff",
+    "version": "0.7.0-beta.1",
+    "base": "0d66ebd44dfe91f18791b902a5895b107b5d2174",
     "branch": "studio/pilot",
-    "decision": "docs/decisions/studio-semantic-motion.md",
-    "evidence": "tests/reports/studio-0.6.6-beta.1.json",
+    "decision": "docs/decisions/studio-learning.md",
+    "evidence": "tests/reports/studio-0.7.0-beta.1.json",
     "stable_approved": false
   }
 }

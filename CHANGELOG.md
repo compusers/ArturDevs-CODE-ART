@@ -1,3 +1,7 @@
+# Studio 0.7.0-beta.1
+
+- Academy: puntos de interés, repaso, ramificación protegida, objetivos, plantillas y progreso local versionado.
+
 # Studio 0.6.6-beta.1
 
 - Escenas semánticas con tipografía animada, contadores de datos y capas PNG con movimiento independiente.

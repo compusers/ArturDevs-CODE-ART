@@ -1,6 +1,6 @@
 {
   "name": "CODE ART STUDIO",
-  "version": "0.6.6-beta.1",
+  "version": "0.7.0-beta.1",
   "channel": "beta",
   "base_direct": "1.0.0-rc.2",
   "stable_approved": false,
@@ -68,6 +68,11 @@
     "semantic-scene-events",
     "word-anchored-motion",
     "animated-png-layers",
-    "data-counter-motion"
+    "data-counter-motion",
+    "academy-context-hotspots",
+    "guarded-branching",
+    "remediation",
+    "local-progress",
+    "authoring-templates"
   ]
 }
