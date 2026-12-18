@@ -45,7 +45,9 @@ def normalize(c, root, work, name, size, i, out=None, *, logo=None, position=Non
         args+=["-protocol_whitelist","file,pipe","-format_whitelist","png_pipe,image2","-i",root/o["file"]]
         width=max(2,round(w*o["width"]/2)*2)
         graph.append(f"[{j}:v]scale={width}:-2,format=rgba[overlay{j}]")
-        graph.append(f"[{current}][overlay{j}]overlay=(W-w)*{o['x']}:(H-h)*{o['y']}:enable='between(t,{o['start']},{o['end']})'[o{j}]")
+        from studio.semantic_motion import overlay_position
+        ox,oy=overlay_position(o,"x"),overlay_position(o,"y")
+        graph.append(f"[{current}][overlay{j}]overlay=x='(W-w)*{ox}':y='(H-h)*{oy}':enable='between(t,{o['start']},{o['end']})'[o{j}]")
         current=f"o{j}"
     if name in c["blur"]:
         bx,by,bw,bh=c["blur"][name]
@@ -100,7 +102,7 @@ def audio_track(plan,root,work,inventory,out=None):
 def single_pass_eligible(plan):
     # A simple music base has one whole-source piece per cut. Complex
     # timelines keep the recoverable two-pass path; do not weaken its gates.
-    return (plan["profile"]=="music" and not plan["captions"] and
+    return (plan["profile"]=="music" and not plan["captions"] and not plan.get("scene_events") and
             all(not (c["transition"] or c["stabilize"] or c["fade"] or c["overlays"] or c["blur"] or c["lut"] or c["vignette"])
                 and c["frames"]<=plan["segment_frames"] for c in plan["clips"]))
 
@@ -138,7 +140,12 @@ def render(plan,root,output,checkpoint_dir=None,*,budget_seconds=None,attempts=1
                     lambda p:verify_audio(p,plan["frames"]))
             for name in plan["formats"]:
                 size=size_for(name,plan["quality"])
-                captions=None;logo=None;pos=None
+                captions=None;logo=None;pos=None;motion=None
+                if plan.get("scene_events"):
+                    from studio.semantic_motion import title_motion
+                    motion=work/f"motion-{name}.ass"
+                    motion.write_text(title_motion(plan["scene_events"],size),encoding="utf-8")
+                    shutil.copyfile(motion,stage/motion.name)
                 if plan["captions"]:
                     captions=work/f"captions-{name}.ass"
                     captions.write_text(ass(plan["captions"],size),encoding="utf-8")
@@ -174,9 +181,9 @@ def render(plan,root,output,checkpoint_dir=None,*,budget_seconds=None,attempts=1
                         dependency=digest({"engine":engine,"stage":"visual","format":name,"size":size,"piece":piece,
                             "sources":[ck.state["artifacts"][paths[j].name]["sha256"] for j in used],
                             "logo":sha256(logo) if logo else None,"position":pos,
-                            "captions":sha256(captions) if captions else None})
+                            "captions":sha256(captions) if captions else None,"motion":sha256(motion) if motion else None})
                         path,_=ck.get(f"{name}-segment-{i:04}.mp4",
-                            lambda p:render_piece(piece,paths,p,work,size,codec,logo,captions,pos),
+                            lambda p:render_piece(piece,paths,p,work,size,codec,logo,captions,pos,motion),
                             lambda p:verify(p,size,piece["frames"],False),dependency=dependency)
                         done.append(path)
                 listed=work/f"join-{name}.txt"

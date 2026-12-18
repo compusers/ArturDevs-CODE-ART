@@ -1,4 +1,4 @@
-# CODE ART STUDIO — 0.6.5-beta.1
+# CODE ART STUDIO — 0.6.6-beta.1
 
 Modalidad candidata de edición y posproducción híbrida. Direct conserva su contrato, versión y gates. STUDIO trabaja sobre material nuevo aportado o autorizado para el proyecto; no obliga a generar ilustraciones ni reemplazar personas grabadas. El motor no adquiere derechos de uso ni verifica identidades.
 
@@ -246,3 +246,9 @@ Academy: `academy.caption_delivery` admite `burned` (predeterminado) o `player` 
 ## ASR por bloques — 0.6.5-beta.1
 
 `transcribe-local` y `karaoke-local` usan bloques recuperables de 30 s (opciones `--chunk-seconds` y `--asr-chunk-seconds`, 10–60 s), con contexto de un segundo. `--voice-focus` activa el realce de banda vocal, sin cambiar el maestro. Si faltan pesos o runtime, no se ejecuta ASR. No se genera una separación neuronal falsa. `voice-focus AUDIO --output análisis.wav` genera una copia mono 16 kHz y reporta muestras, duración, huellas y energía. `alignment-metrics AUDIO REFERENCIA.json CANDIDATO.json` calcula WER, cobertura y errores de límites respecto a las marcas aportadas. La referencia debe corresponder al maestro. La revisión karaoke permanece obligatoria.
+
+## Escenas semánticas — 0.6.6-beta.1
+
+La EDL acepta `scene_events`, máximo 100. Ejemplo: `{"id":"roi","start":2.5,"duration":2,"kind":"title","text":"Retorno de inversión","placement":"top","animation":"slide"}`. En vez de start puede indicarse `"anchor":{"cue":0,"word":2}`, únicamente si esa palabra posee inicio y fin explícitos en los subtítulos validados. Usar títulos, llamadas y métricas (`kind:"metric",target:25,unit:"%"`). Los contadores usan valores aportados, no datos inferidos. Mantener eventos de la misma ubicación sin solapamiento.
+
+Las capas PNG de un clip admiten `"motion":{"x":0.8,"y":0.2,"ease":"smooth"}` con destino relativo dentro del encuadre. El movimiento de capas es una herramienta 2D de profundidad aparente; no equivale a una escena tridimensional. El MP4 incluye efectos renderizados y su reloj exacto; los archivos ASS quedan como recursos de edición.

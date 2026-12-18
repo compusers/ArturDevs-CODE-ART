@@ -41,6 +41,8 @@ def spec_assets(spec, root):
         raise ValueError("invalid project EDL")
     draft={**spec,"caption_mode":"off"}
     draft.pop("music_revision",None)
+    # Word-anchored visual events are validated against the final reviewed cues at render.
+    draft.pop("scene_events",None)
     resolve(draft,root)
     return {name:source(root,str(relative(name)),ext) for name,ext in asset_names(spec).items()}
 

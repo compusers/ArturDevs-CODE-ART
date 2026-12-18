@@ -23,7 +23,7 @@ def timeline(clips,max_frames=450):
     if clock!=sum(c["frames"]-c["transition"] for c in clips):raise ValueError("segment clock mismatch")
     return result
 
-def render_piece(piece,paths,dest,work,size,codec,logo=None,captions=None,position=None):
+def render_piece(piece,paths,dest,work,size,codec,logo=None,captions=None,position=None,motion=None):
     """Composition with absolute subtitle PTS (karaoke survives cuts)."""
     i=piece["clip"];n=piece["frames"]
     if piece["kind"]=="body":
@@ -39,6 +39,9 @@ def render_piece(piece,paths,dest,work,size,codec,logo=None,captions=None,positi
                f"[1:v]trim=end_frame={n},settb=1/30,setpts=PTS-STARTPTS,format=yuv444p,tpad=stop_mode=clone:stop=2,fps=30,settb=1/30[b]",
                f"[a][b]xfade=transition={piece['transition']}:duration={seconds(n)}:offset=0,trim=end_frame={n},setpts=PTS-STARTPTS[base]"]
     current="base"
+    if motion:
+        graph.append(f"[{current}]settb=1/30,setpts=PTS+{piece['start']},ass={motion.name},setpts=PTS-STARTPTS[motion]")
+        current="motion"
     if logo:
         args+=["-i",logo]
         x,y=position

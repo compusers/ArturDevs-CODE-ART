@@ -1,3 +1,7 @@
+# Studio 0.6.6-beta.1
+
+- Escenas semánticas con tipografía animada, contadores de datos y capas PNG con movimiento independiente.
+
 # Studio 0.6.5-beta.1
 
 - ASR por bloques recuperables, realce acústico opcional y métricas de referencia.

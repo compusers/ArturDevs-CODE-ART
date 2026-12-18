@@ -21,11 +21,11 @@
   ],
   "stable_approved": false,
   "studio": {
-    "version": "0.6.5-beta.1",
-    "base": "27f87afdc169ed101d8259f558cf43d2123375a9",
+    "version": "0.6.6-beta.1",
+    "base": "15d6f64a9f7a35e03ce6588eaed74a91394749ff",
     "branch": "studio/pilot",
-    "decision": "docs/decisions/studio-asr-blocks.md",
-    "evidence": "tests/reports/studio-0.6.5-beta.1.json",
+    "decision": "docs/decisions/studio-semantic-motion.md",
+    "evidence": "tests/reports/studio-0.6.6-beta.1.json",
     "stable_approved": false
   }
 }

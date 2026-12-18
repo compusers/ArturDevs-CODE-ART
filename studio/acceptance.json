@@ -1,5 +1,5 @@
 {
-  "version": "0.6.5-beta.1",
+  "version": "0.6.6-beta.1",
   "stable_approved": false,
   "criteria": {
     "regression": {
@@ -181,6 +181,10 @@
     "neural_vocal_separation": {
       "status": "pending",
       "evidence": "No verified runtime/weights. Native band focus is not stem separation."
+    },
+    "semantic_motion": {
+      "status": "passed",
+      "evidence": "Actual dual-format synthetic FFmpeg render: 66 frames each; measured moving green layer, title appears during specified interval across segment boundary; anchor and unsafe text rejection."
     }
   }
 }

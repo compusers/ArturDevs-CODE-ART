@@ -1,6 +1,6 @@
 {
   "name": "CODE ART STUDIO",
-  "version": "0.6.5-beta.1",
+  "version": "0.6.6-beta.1",
   "channel": "beta",
   "base_direct": "1.0.0-rc.2",
   "stable_approved": false,
@@ -64,6 +64,10 @@
     "academy-player-caption-delivery",
     "sample-clock-asr-blocks",
     "voice-band-analysis",
-    "reference-alignment-metrics"
+    "reference-alignment-metrics",
+    "semantic-scene-events",
+    "word-anchored-motion",
+    "animated-png-layers",
+    "data-counter-motion"
   ]
 }

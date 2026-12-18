@@ -1,0 +1,21 @@
+{
+  "version": "0.6.6-beta.1",
+  "targeted": {
+    "passed": 4,
+    "failed": 0,
+    "seconds": 7.744
+  },
+  "render": {
+    "synthetic": true,
+    "formats": [
+      "horizontal",
+      "vertical"
+    ],
+    "frames_each": 66,
+    "overlay_motion_pixels_verified": true,
+    "semantic_visibility_verified": true
+  },
+  "stable_approved": false,
+  "provider_calls": false,
+  "full_regression": "pending cumulative candidate"
+}
