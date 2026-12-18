@@ -1,3 +1,7 @@
+# Studio 0.6.1-beta.1
+
+- Importador de marcas genéricas, Scribe y WhisperX sin llamadas externas; borrador local recuperable con revisión por frase; inicio y fin de palabra para barrido progresivo ASS, pausas precisas y gate por hash/texto/revisión. Conserva tiempos antiguos y opciones de desactivación.
+
 # Studio 0.6.0-beta.1
 
 - Candidato beta de validación: preflight del entorno, ASR local aislado y acotado, número esperado de artefactos, conservación de letra/transcripción y limpieza de temporales interrumpidos. Gate de estabilidad explícito; producción real y navegador requieren evidencia perceptual.

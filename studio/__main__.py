@@ -31,6 +31,20 @@ def main():
     a=sub.add_parser("align");a.add_argument("audio",type=Path);a.add_argument("lyrics",type=Path)
     group=a.add_mutually_exclusive_group(required=True);group.add_argument("--transcript",type=Path);group.add_argument("--model-dir",type=Path)
     a.add_argument("--command-timeout",type=int,default=1200);a.add_argument("--language",default="es");a.add_argument("--output",type=Path,required=True)
+    for name in ("karaoke-import","karaoke-draft","karaoke-editor","karaoke-finalize"):
+        cmd=sub.add_parser(name);cmd.add_argument("audio",type=Path)
+        if name=="karaoke-import":
+            cmd.add_argument("--input",type=Path,required=True);cmd.add_argument("--format",choices=("generic","scribe","whisperx"),required=True)
+            cmd.add_argument("--confirm-source",action="store_true")
+        else:
+            cmd.add_argument("lyrics",type=Path)
+            if name=="karaoke-draft":
+                inputs=cmd.add_mutually_exclusive_group();inputs.add_argument("--transcript",type=Path);inputs.add_argument("--model-dir",type=Path)
+                cmd.add_argument("--language",default="es");cmd.add_argument("--command-timeout",type=int,default=1200)
+            elif name=="karaoke-editor":cmd.add_argument("--draft",type=Path)
+            else:
+                cmd.add_argument("draft",type=Path);cmd.add_argument("--allow-partial",action="store_true")
+        cmd.add_argument("--output",type=Path,required=True)
     m=sub.add_parser("menu");m.add_argument("manifest",type=Path);m.add_argument("--output",type=Path,required=True)
     for name in ("project-init","project-revise","project-run","project-status","project-pack","project-restore","project-export"):
         cmd=sub.add_parser(name);cmd.add_argument("--project",type=Path,required=True)
@@ -101,6 +115,30 @@ def main():
             result=align(args.audio,args.lyrics,transcript)
             if args.output.exists():raise ValueError("alignment output already exists")
             args.output.parent.mkdir(parents=True,exist_ok=True);atomic_json(args.output,result)
+        elif args.command.startswith("karaoke-"):
+            from studio import karaoke
+            from studio.lyrics import read_json
+            from studio.checkpoint import atomic_json
+            if args.output.exists():raise ValueError("karaoke output already exists")
+            if args.command=="karaoke-import":
+                obj=karaoke.import_words(args.audio,read_json(args.input),args.format,args.confirm_source)
+            elif args.command=="karaoke-draft":
+                transcript=read_json(args.transcript) if args.transcript else None
+                if args.model_dir:
+                    import sys
+                    from studio.execution import command,policy
+                    with policy(args.command_timeout):
+                        transcript=json.loads(command([sys.executable,"-m","studio.asr_worker",args.audio,args.model_dir,args.language]))
+                obj=karaoke.make_draft(args.audio,args.lyrics,transcript)
+            elif args.command=="karaoke-editor":
+                obj=read_json(args.draft) if args.draft else karaoke.make_draft(args.audio,args.lyrics)
+                karaoke.editor_html(args.audio,args.lyrics,obj,args.output)
+            else:
+                obj=karaoke.finalize(args.audio,args.lyrics,read_json(args.draft),args.allow_partial)
+            if args.command!="karaoke-editor":
+                args.output.parent.mkdir(parents=True,exist_ok=True);atomic_json(args.output,obj)
+            result={"output":str(args.output),"total_words":obj.get("total_words"),"observed_matches":obj.get("observed_matches"),
+                    "matched_words":obj.get("matched_words"),"unresolved_phrases":len(obj["unresolved"]) if "unresolved" in obj else None}
         elif args.command=="menu":
             from studio.menu import generate
             generate(load(args.manifest),args.output);result={"menu":str(args.output)}

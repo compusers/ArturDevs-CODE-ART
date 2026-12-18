@@ -37,7 +37,8 @@ Ejecutar `python tools/release_gate.py`: código 1 mientras haya bloqueos y cód
 | Studio 0.5.2-alpha.1 | Reloj musical y reutilización por dependencia | Candidato |
 | Studio 0.5.3-alpha.1 | Gestión de producción y transferencia privada | Candidato |
 | Studio 0.6.0-beta.1 | Validación integrada, portabilidad y gates | Beta candidata; 162 pruebas, preflight musical real; revisión de canto y navegador pendientes |
-| Studio 0.6.1+ | Seguimiento de objetos, máscaras móviles, estabilización y mezcla avanzada | Pendiente |
+| Studio 0.6.1-beta.1 | Alineación revisable, importación local y barrido por palabra | Beta candidata; precisión de canto real y prueba de navegador pendientes |
+| Studio 0.6.2+ | Seguimiento de objetos, máscaras móviles, estabilización y mezcla avanzada | Pendiente |
 | Studio 0.7 | Piloto con canción y grabaciones autorizadas, ajuste perceptual | Fuentes y propuesta de reloj verificadas; ajuste perceptual y entrega pendientes |
 | Studio 0.8 | Piloto Academy y contrato de integración LMS | Pendiente |
 | Studio 1.0 | Estabilidad y aceptación real | Bloqueada por gates |

@@ -34,8 +34,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             words=c["words"]; chunks=[]
             for i,w in enumerate(words):
                 next_t=words[i+1]["time"] if i+1<len(words) else c["end"]
-                length=max(1,round(next_t*100)-round(w["time"]*100))
-                chunks.append("{\\k"+str(length)+"}"+clean(w["text"]))
+                start=round(w["time"]*100); boundary=round(next_t*100)
+                if "end" in w:
+                    stop=min(boundary,round(w["end"]*100))
+                    length=max(1,stop-start)
+                    chunks.append("{\\kf"+str(length)+"}"+clean(w["text"]))
+                    gap=max(0,boundary-start-length)
+                    if gap:chunks[-1]+="{\\k"+str(gap)+"}"+r"\h"
+                else:
+                    length=max(1,boundary-start)
+                    chunks.append("{\\k"+str(length)+"}"+clean(w["text"]))
             line=" ".join(chunks)
         else:
             line="{\\c&HFFFFFF&}"+clean(c["text"])

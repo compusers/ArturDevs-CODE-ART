@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-VERSION = "0.6.0-beta.1"
+VERSION = "0.6.1-beta.1"
 FORMATS = {"horizontal": (1920, 1080), "vertical": (1080, 1920), "square": (1080, 1080)}
 PROFILES = ("music", "academy", "commercial", "documentary", "real-estate", "social")
 COLORS = ("natural", "teal-orange", "golden", "noir", "vintage", "cyberpunk", "dark", "cold", "dreamy")
@@ -74,12 +74,19 @@ def cues(items, end):
         if "words" in item:
             words=item["words"]
             if not isinstance(words,list) or not 1<=len(words)<=40: raise ValueError("invalid word cues")
-            times=[]; prev_word=a-.01
+            times=[]; prev_word=a-.01; previous_end=a
             for word in words:
-                fields(word,("time","text"),("time","text"))
+                fields(word,("time","end","text"),("time","text"))
                 t=number(word["time"],a,b)
-                if t<=prev_word or t>=b: raise ValueError("word times out of order")
-                times.append({"time":t,"text":string(word["text"],40)})
+                if t<=prev_word or t>=b or t<previous_end: raise ValueError("word times out of order")
+                timed={"time":t,"text":string(word["text"],40)}
+                if "end" in word:
+                    e=number(word["end"],t,b)
+                    if e-t<.01-1e-9:raise ValueError("word end must follow the start")
+                    timed["end"]=e
+                    previous_end=e
+                else:previous_end=t
+                times.append(timed)
                 prev_word=t
             if abs(times[0]["time"]-a)>.005 or " ".join(w["text"] for w in times).split()!=cue["text"].split():
                 raise ValueError("word cues must match phrase and start")

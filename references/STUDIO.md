@@ -1,4 +1,4 @@
-# CODE ART STUDIO — 0.6.0-beta.1
+# CODE ART STUDIO — 0.6.1-beta.1
 
 Modalidad candidata de edición y posproducción híbrida. Direct conserva su contrato, versión y gates. STUDIO trabaja sobre material nuevo aportado o autorizado para el proyecto; no obliga a generar ilustraciones ni reemplazar personas grabadas. El motor no adquiere derechos de uso ni verifica identidades.
 
@@ -41,7 +41,7 @@ Los nombres de ejemplo requieren reemplazar o aportar los archivos indicados; no
 - clips: file relativo a assets, in/out en segundos de la fuente, speed 0.5–2, color/intensity 0–1, adjust brightness/contrast/saturation/gamma, focus por formato [x,y] 0–1, transition en segundos desde el clip previo, transition_kind fade/wipeleft/wiperight/slideleft/dissolve, vignette, stabilize, gain, fade en segundos. Reencuadre mediante crop sin estirar, posición manual revisable. No habilitar enfoque inteligente por defecto.
 - lut: ruta .cube dentro de assets; aplicación a intensidad completa separada del preset. overlays: hasta cuatro PNG por clip con file, start/end en segundos relativos al clip editado, width como fracción del ancho, x/y normalizados. blur: regiones estáticas por formato [x,y,w,h] normalizados. No sustituye seguimiento de privacidad; revisar escena a escena, preferir ocultamiento opaco si el riesgo lo exige.
 - audio.mode master: archivo MP3/WAV/M4A/AAC/FLAC/OGG con duración equivalente al reloj ±60 ms por padding; no normaliza, no cambia velocidad ni añade SFX. AAC a 48 kHz estéreo con una codificación compartida. Source: conservar audio de tomas, crossfade conforme al video, silencio si una toma no tiene audio, gain/denoise/normalize opcionales. La normalización es de una pasada y no certifica sonoridad de entrega. Silent: no pista.
-- captions: grupos start/end/text sin solapamientos. Para karaoke agregar words: lista time/text coherente y ordenada con la frase, comenzando en start. caption_mode: auto (compatible con EDL anteriores), off (suprime render y sidecars), phrase (descarta marcas por palabra), karaoke (exige tiempos por palabra). lyrics_alignment: {file,reviewed,allow_partial}; solo con audio maestro, sin duplicar captions manuales. Se generan SRT y ASS por formato. La revisión explícita del archivo es obligatoria; no inventar tiempos.
+- captions: grupos start/end/text sin solapamientos. Para karaoke agregar words: lista time/text (end opcional para barrido progresivo) coherente y ordenada con la frase, comenzando en start. caption_mode: auto (compatible con EDL anteriores), off (suprime render y sidecars), phrase (descarta marcas por palabra), karaoke (exige tiempos por palabra). lyrics_alignment: {file,reviewed,allow_partial}; solo con audio maestro, sin duplicar captions manuales. Se generan SRT y ASS por formato. La revisión explícita del archivo es obligatoria; no inventar tiempos.
 - watermark y covers booleanos. watermark_style: size small/medium/large; opacity 0.3–1; position top-right/top-left/bottom-right/bottom-left; shadow true/false. El isotipo se recorta al área alfa visible antes de escalar; valores medios de ancho visible: 14% horizontal, 20% vertical y 17% square, 94% de opacidad y sombra por defecto; esquina superior derecha, márgenes seguros. covers extrae primer fotograma real. segment_seconds: 1–30, defecto 15; clips se normalizan por toma y los cuerpos finales se parten por reloj de frames.
 - academy opcional: title; chapters [{time,title}]; questions [{time,prompt,options,correct,feedback}]. Índice correcto base cero. Exporta HTML/CSS/JS, VTT opcional y referencia MP4. Abrir preferentemente desde servidor HTTP local (sin Internet):
 
@@ -143,3 +143,33 @@ El ZIP `full` contiene EDL, fuentes referenciadas, diario y checkpoints verifica
 `python -m studio doctor` descubre FFmpeg, FFprobe, filtros, codificadores y dependencias locales. El reconocimiento local opcional se ejecuta en proceso aislado con heartbeat y `align --command-timeout N`, sin descargar pesos. Un modelo instalado no demuestra precisión cantada. Importar marcas observadas si no está disponible. `project-init --extra letra.txt --extra transcripcion.json` conserva archivos de apoyo explícitos con el respaldo; no se ejecutan ni se asignan tiempos inventados.
 
 `project-status` informa artefactos esperados, formatos verificados/pendientes y estado del diario. El porcentaje de artefactos no equivale al tiempo de render restante. La salida final exige bytes verificados, reloj común, decodificación y revisión editorial. `python -m studio gate` devuelve 1 mientras existan criterios no aprobados; no promociona el canal por sí mismo. Consultar matriz de aceptación y reportes de QA. Beta significa candidato para pruebas, no producción estable.
+
+
+## Alineación karaoke revisable — 0.6.1-beta.1
+
+El motor opera en el reloj absoluto del maestro. Con inicio y fin observados por palabra produce barrido ASS `\kf`; las pausas conservan su duración y las palabras anteriores permanecen resaltadas. Una EDL antigua con solo inicios conserva su resaltado discreto `\k`. Los subtítulos pueden desactivarse o mostrarse por frase desde el menú de producción.
+
+### Flujo privado sin cargos
+```sh
+# Opcional: importar JSON temporizado ya obtenido del mismo maestro.
+python -m studio karaoke-import assets/maestro.mp3 --input palabras.json --format whisperx --confirm-source --output transcripcion.json
+python -m studio karaoke-draft assets/maestro.mp3 letra.txt --transcript transcripcion.json --output borrador.json
+# Alternativa local: generar un borrador vacío, sin interpolación ni proveedor.
+python -m studio karaoke-draft assets/maestro.mp3 letra.txt --output borrador.json
+# Alternativa ASR offline: requiere faster-whisper y pesos ya instalados.
+python -m studio karaoke-draft assets/maestro.mp3 letra.txt --model-dir /ruta/modelo --language es --command-timeout 1200 --output borrador.json
+python -m studio karaoke-editor assets/maestro.mp3 letra.txt --draft borrador.json --output editor.html
+python -m studio karaoke-finalize assets/maestro.mp3 letra.txt borrador-revisado.json --output assets/alineacion.json
+```
+
+`karaoke-import` admite JSON genérico (`words[].text/start/end`), Scribe (`words`, descarta separadores y eventos) y WhisperX (`words` o `segments[].words`). No llama proveedores: importa archivos. Si no trae el SHA-256 del maestro, `--confirm-source` declara explícitamente su procedencia; nunca corrige un hash diferente. Las palabras sin tiempos quedan pendientes. El reconocimiento de canto puede confundir repeticiones, respiraciones, palabras y voces; toda frase requiere escucha y confirmación. Una barra aislada entre palabras se interpreta como separación editorial de frases sin alterar el archivo fuente.
+
+El HTML autocontenido incluye letra y borrador, no el audio. Abierto en un navegador compatible con Web Crypto (archivo local o localhost), exige el MP3 exacto por SHA-256; marca inicio y fin, permite corrección numérica, vista previa, confirmación por frase, exportación y reanudación JSON. Cambiar tiempos invalida la revisión. El editor no envía información ni depende de servicios externos. La validación CLI coteja texto canónico, hash del audio/letra, duración, orden, límites y revisión por frase. Sin tiempos válidos no exporta alineación completa. `--allow-partial` requiere decisión explícita y conserva el listado de frases omitidas; no es apto para declarar completa la letra.
+
+Para activar en el proyecto: guardar `alineacion.json` bajo activos privados; en el menú elegir karaoke e indicar el archivo relativo y confirmar revisión. Equivalente EDL:
+```json
+{"caption_mode":"karaoke","lyrics_alignment":{"file":"alineacion.json","reviewed":true,"allow_partial":false}}
+```
+Eliminar captions duplicadas; conservar el gate independiente de revisión visual (`music_revision.reviewed`). En proyectos gestionados, incorporar letra, borrador y alineación al respaldo privado mediante activos referenciados y archivos de apoyo; revisar la EDL usando `project-revise`. Render por segmentos conserva el reloj absoluto. No añadir medios, letras de clientes, transcripciones o borradores privados a Git.
+
+La exactitud cantada y la revisión del piloto real permanecen pendientes hasta disponer de marcas comprobadas. No realizar cargos, instalar pesos ni transmitir audio automáticamente.

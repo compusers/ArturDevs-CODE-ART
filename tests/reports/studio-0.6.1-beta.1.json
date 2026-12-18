@@ -1,0 +1,42 @@
+{
+  "version": "0.6.1-beta.1",
+  "base": "280d4400c793a903dbce8d3bf602a5eda4315226",
+  "branch": "studio/pilot",
+  "framework": "ad130151ec4add73a7d6f0ff8ec10ddd81941229",
+  "unittest": {
+    "command": "python -m unittest discover -s tests -v",
+    "passed": 171,
+    "failed": 0,
+    "seconds": 84.879,
+    "note": "Accumulated run before slash-marker test addition; final karaoke targeted suite below."
+  },
+  "karaoke_targeted": {
+    "command": "python -m unittest discover -s tests -p test_studio_karaoke.py -v",
+    "passed": 10,
+    "failed": 0,
+    "seconds": 3.334,
+    "actual_raster_progressive": true,
+    "gap_hold": true,
+    "canonical_phrase_split": true,
+    "distinct_total_checks": 172
+  },
+  "dom": {
+    "studio_menu_checks": 13,
+    "karaoke_editor": "passed simulated DOM",
+    "real_browser": "pending"
+  },
+  "private_pilot": {
+    "draft_generated": true,
+    "audio_hash_match": true,
+    "timestamps_observed": false,
+    "editor_and_draft_saved": true,
+    "external_provider": false,
+    "final_render": false
+  },
+  "stable_approved": false,
+  "limitations": [
+    "real singing timing unavailable; reviewed timing input required",
+    "browser interaction not certified",
+    "independent chat and actual music editorial review pending"
+  ]
+}

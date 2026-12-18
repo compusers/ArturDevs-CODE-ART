@@ -1,10 +1,10 @@
 {
-  "version": "0.6.0-beta.1",
+  "version": "0.6.1-beta.1",
   "stable_approved": false,
   "criteria": {
     "regression": {
       "status": "passed",
-      "evidence": "162/162 accumulated Python unittest checks (Direct and Studio) at 0.6.0-beta.1; 78.843 s."
+      "evidence": "171/171 accumulated suite (84.879 s), then 10/10 final karaoke checks (3.334 s), including newly added slash phrase marker regression; 172 distinct checks total."
     },
     "ingest_edl": {
       "status": "passed",
@@ -20,7 +20,7 @@
     },
     "karaoke": {
       "status": "passed",
-      "evidence": "fixture observed-word alignment and rendered subtitle color at three times across segment boundaries; no real sung-word accuracy certification"
+      "evidence": "Synthetic actual FFmpeg/libass progressive fill, held color in gap, resumed at next observed word; previous Full HD dual format and legacy compatibility."
     },
     "tempo_candidate": {
       "status": "passed",
@@ -105,6 +105,18 @@
     "capability_preflight": {
       "status": "passed",
       "evidence": "Python 3.12.16, FFmpeg/FFprobe 7.1.6, required filters and encoders, Pillow and NumPy detected; optional ASR unavailable."
+    },
+    "karaoke_editor_dom": {
+      "status": "passed",
+      "evidence": "Node simulated DOM: hash check, marking, review, invalidation, save/recovery and mismatch."
+    },
+    "karaoke_editor_browser": {
+      "status": "pending",
+      "evidence": "Real browser rendering and interaction not certified in environment."
+    },
+    "karaoke_review_contract": {
+      "status": "passed",
+      "evidence": "10 targeted tests: imports, provenance, canonical words, review, gaps, overlaps, draft recovery, partial gate and progressive pixels."
     }
   }
 }

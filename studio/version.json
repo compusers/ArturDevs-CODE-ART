@@ -1,6 +1,6 @@
 {
   "name": "CODE ART STUDIO",
-  "version": "0.6.0-beta.1",
+  "version": "0.6.1-beta.1",
   "channel": "beta",
   "base_direct": "1.0.0-rc.2",
   "stable_approved": false,
@@ -42,6 +42,11 @@
     "readiness-doctor",
     "bounded-asr",
     "expected-progress",
-    "support-asset-backup"
+    "support-asset-backup",
+    "karaoke-word-ends",
+    "progressive-karaoke",
+    "offline-karaoke-editor",
+    "provider-neutral-word-import",
+    "phrase-review-gate"
   ]
 }

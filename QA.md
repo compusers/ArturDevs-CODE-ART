@@ -125,3 +125,13 @@ Suite local acumulada: 29/29 pruebas (9 de 0.9.0 y 20 nuevas). Se ejecutaron dos
 - Validaciones DOM: Studio 13, Academy 11 y menú Direct. Navegador real bloqueado por ausencia del ejecutable Chromium (wrapper termina 127).
 - ASR local sin dependencia/pesos en el entorno; no simular canto ni consumir proveedor. Gate estable continúa bloqueado por revisión audiovisual real, activación/reanudación en conversación independiente, navegador, piloto Academy y aceptación.
 - Informe reproducible: `tests/reports/studio-0.6.0-beta.1.json`. Ejecutar `python -m studio doctor` y `python -m studio gate`; el segundo retorna 1 con bloqueos.
+
+
+## Studio 0.6.1-beta.1 — alineación revisable
+
+- Suite acumulada: 171/171 en 84.879 s. Tras añadir el caso de separador editorial, suite final de karaoke: 10/10 en 3.334 s (172 casos distintos en ambos conjuntos).
+- Render real FFmpeg/libass: aumento de píxeles resaltados a mitad de palabra, pausa sin avance y reanudación en la siguiente. Los tiempos antiguos permanecen compatibles.
+- Importación sin red: JSON genérico, Scribe y WhisperX; rechazo de hash diferente, tiempos ausentes/no revisados, texto modificado y solapamientos. El modo parcial explícito conserva pendientes.
+- Editor: simulación DOM verifica marca, revisión, invalidación, guardado/recuperación y rechazo de borrador ajeno. Navegador físico pendiente.
+- Piloto privado: borrador y editor generados y guardados sin publicar fuentes ni transcripciones; no contiene marcas observadas, no se declara alineación ni MP4 final.
+- Evidencia: `tests/reports/studio-0.6.1-beta.1.json`. Gate sigue cerrado.

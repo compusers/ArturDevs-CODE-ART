@@ -54,20 +54,26 @@ def read_json(path):
     if p.stat().st_size>2*1024*1024:raise ValueError("alignment input too large")
     return json.loads(p.read_text(encoding="utf-8"),parse_constant=lambda _:None)
 
+def lyric_lines(path):
+    """Canonical singable phrases; a standalone slash denotes a phrase break."""
+    path=Path(path)
+    if path.stat().st_size>128*1024:raise ValueError("lyrics input too large")
+    lines=[part.split() for line in path.read_text(encoding="utf-8-sig").splitlines()
+           for part in re.split(r"\s+/\s+",line.strip()) if part.strip()]
+    if not 1<=sum(map(len,lines))<=MAX_WORDS:
+        raise ValueError("invalid lyrics length")
+    if any(len(tokens)>40 or len(" ".join(tokens))>250 or any(not norm(t) or len(t)>40 for t in tokens) for tokens in lines):
+        raise ValueError("lyrics need one short singable phrase per line")
+    return lines
+
 def align(audio,lyrics,transcript):
     """Monotone sequence matching with authentic observed word starts.
     Unmatched lines are intentionally omitted, not interpolated. Repeats are
     aligned in their sequence context, but ambiguous singing still needs review."""
-    p=Path(lyrics)
-    if p.stat().st_size>128*1024:raise ValueError("lyrics input too large")
-    lines=[line.strip() for line in p.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+    tokens_by_line=lyric_lines(lyrics);lines=[" ".join(tokens) for tokens in tokens_by_line]
     flat=[];ranges=[]
-    for line in lines:
-        tokens=line.split()
-        if len(line)>250 or len(tokens)>40 or any(not norm(t) or len(t)>40 for t in tokens):
-            raise ValueError("lyrics need one short singable phrase per line")
+    for tokens in tokens_by_line:
         a=len(flat);flat+=tokens;ranges.append((a,len(flat)))
-    if not 1<=len(flat)<=MAX_WORDS:raise ValueError("invalid lyrics length")
     words,limit=validate_transcript(transcript,audio)
     matcher=difflib.SequenceMatcher(None,[norm(t) for t in flat],[norm(w["text"]) for w in words],autojunk=False)
     mapping={a+i:b+i for a,b,n in matcher.get_matching_blocks() for i in range(n)}
@@ -80,8 +86,9 @@ def align(audio,lyrics,transcript):
         start=observed[0]["start"];end=observed[-1]["end"]
         if start<prev or end-start<.04 or any(y["start"]-x["end"]>3 for x,y in zip(observed,observed[1:])) or any(y["start"]-x["start"]<.01 for x,y in zip(observed,observed[1:])):
             unresolved.append({"line":len(result)+len(unresolved)+1,"text":line,"reason":"timing_ambiguous"});continue
+        boundaries=all(x["end"]-x["start"]>=.01-1e-9 and (j==len(observed)-1 or x["end"]<=observed[j+1]["start"]) for j,x in enumerate(observed))
         result.append({"start":start,"end":end,"text":" ".join(flat[a:b]),
-                       "words":[{"time":w["start"],"text":t} for w,t in zip(observed,flat[a:b])]})
+                       "words":[{"time":w["start"],"text":t,**({"end":w["end"]} if boundaries else {})} for w,t in zip(observed,flat[a:b])]})
         prev=end
     return {"schema":1,"audio_sha256":sha256(audio),"lyrics_sha256":sha256(lyrics),"audio_duration":limit,
             "method":"monotone-observed-word-matching","review_required":True,"total_lines":len(lines),
