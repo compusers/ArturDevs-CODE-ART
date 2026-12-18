@@ -1,0 +1,15 @@
+{
+  "version": "0.8.0-beta.1",
+  "targeted": {
+    "python_passed": 2,
+    "seconds": 3.614,
+    "scorm_api_simulated": 14,
+    "failed": 0
+  },
+  "actual_scorm_zip": true,
+  "real_lms_certified": false,
+  "xapi_network": false,
+  "provider_calls": false,
+  "stable_approved": false,
+  "full_regression": "pending cumulative candidate"
+}

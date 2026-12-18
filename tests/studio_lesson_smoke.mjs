@@ -15,7 +15,7 @@ class El {
   pause(){this.paused=true;}
   play(){this.paused=false;this.dispatch("play");return Promise.resolve();}
 }
-const ids=["video","title","quiz","prompt","feedback","continue","options","progress","count","chapters","status","reset","transcript-toggle","transcript","transcript-search","transcript-count","transcript-cues","hotspots","hotspot-buttons","hotspot-detail","hotspot-layer","hotspot-title","hotspot-description","hotspot-jump","hotspot-close","remediation","resume","objectives","objective-list","save-status"];
+const ids=["video","title","quiz","prompt","feedback","continue","options","progress","count","chapters","status","reset","transcript-toggle","transcript","transcript-search","transcript-count","transcript-cues","hotspots","hotspot-buttons","hotspot-detail","hotspot-layer","hotspot-title","hotspot-description","hotspot-jump","hotspot-close","remediation","resume","objectives","objective-list","save-status","export-progress"];
 const elements=Object.fromEntries(ids.map(id=>[id,new El()]));
 elements.quiz.hidden=true;elements.transcript.hidden=true;
 const data={title:"Lección",video:"horizontal.mp4",captions:true,transcript:[{start:0,end:.9,text:"Introducción al tema",words:[{time:0,end:.3,text:"Introducción"},{time:.3,end:.5,text:"al"},{time:.5,end:.9,text:"tema"}]},{start:2,end:3,text:"Aplicación práctica"}],chapters:[{time:0,title:"Inicio"},{time:2,title:"Aplicación"}],questions:[{time:1,prompt:"Pregunta",options:["A","B"],correct:1,feedback:"Correcto"}]};

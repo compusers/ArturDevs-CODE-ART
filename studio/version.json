@@ -1,6 +1,6 @@
 {
   "name": "CODE ART STUDIO",
-  "version": "0.7.0-beta.1",
+  "version": "0.8.0-beta.1",
   "channel": "beta",
   "base_direct": "1.0.0-rc.2",
   "stable_approved": false,
@@ -73,6 +73,10 @@
     "guarded-branching",
     "remediation",
     "local-progress",
-    "authoring-templates"
+    "authoring-templates",
+    "scorm-package-candidate",
+    "scorm12-api-adapter",
+    "offline-xapi-export",
+    "anonymous-learning-snapshot"
   ]
 }

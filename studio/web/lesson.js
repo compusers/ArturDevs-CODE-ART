@@ -12,7 +12,7 @@
     if(!force&&Math.abs(t-lastSave)<5)return;
     lastSave=t;
     const ok=store.save({position:t,completed:[...completed],finished});
-    $("save-status").textContent=ok?"Progreso guardado en este dispositivo.":"Progreso solo en esta sesión.";
+    $("save-status").textContent=ok?(store.hosted?"Progreso enviado al LMS.":"Progreso guardado en este dispositivo."):"Progreso solo en esta sesión.";
   }
   function show(i){
     active=i;video.pause();const q=data.questions[i];$("quiz").hidden=false;
@@ -69,6 +69,13 @@
     video.pause();active=-1;completed.clear();finished=false;resumePending=false;$("resume").hidden=true;$("quiz").hidden=true;
     video.currentTime=0;store.clear();syncTranscript();syncContext();update();persist(true);
   });
-  $("save-status").textContent=store.available()?"Progreso local disponible.":"Progreso solo en esta sesión.";
+  $("export-progress").addEventListener("click",()=>{
+    if(resumePending){$("save-status").textContent="Retoma o reinicia la lección antes de exportar.";return;}
+    const snapshot={schema:1,lesson_id:data.lesson_id,duration:data.duration,position:video.currentTime,
+      completed:[...completed],question_count:data.questions.length,finished,snapshot_at:new Date().toISOString()};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)],{type:"application/json"}));
+    const link=document.createElement("a");link.href=url;link.download="lesson-progress.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  $("save-status").textContent=store.available()?(store.hosted?"Progreso gestionado por LMS.":"Progreso local disponible."):"Progreso solo en esta sesión.";
   update();
 })();

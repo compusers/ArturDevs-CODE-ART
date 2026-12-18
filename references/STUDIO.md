@@ -1,4 +1,4 @@
-# CODE ART STUDIO — 0.7.0-beta.1
+# CODE ART STUDIO — 0.8.0-beta.1
 
 Modalidad candidata de edición y posproducción híbrida. Direct conserva su contrato, versión y gates. STUDIO trabaja sobre material nuevo aportado o autorizado para el proyecto; no obliga a generar ilustraciones ni reemplazar personas grabadas. El motor no adquiere derechos de uso ni verifica identidades.
 
@@ -256,3 +256,9 @@ Las capas PNG de un clip admiten `"motion":{"x":0.8,"y":0.2,"ease":"smooth"}` co
 ## Lecciones interactivas — 0.7.0-beta.1
 
 `python -m studio academy-template --kind tutorial --title "Fundamentos" --duration 45 --output academy.json` crea capítulos de partida que se integran en la EDL como academy; también admite microlearning y explanation. Agregar objetivos, preguntas y puntos de interés explícitos. Un punto de interés usa id/start/end/title/description, opcional jump y posición normalizada x/y. Las preguntas admiten remediation (tiempo anterior) y next (posterior); ambos pasan por la barrera de evaluaciones pendientes. El progreso se guarda localmente si el navegador lo permite, ligado a la versión real de lección mediante SHA-256. No usar resultados locales para acreditación académica.
+
+## Integración LMS — 0.8.0-beta.1
+
+`python -m studio academy-package ENTREGA --output leccion-scorm.zip` genera un paquete SCORM 1.2 candidato con un MP4 verificado, HTML5 y manifiesto; `--format` selecciona un formato disponible. No se publica ni se conecta a un LMS. El reproductor empaquetado busca el adaptador SCORM del LMS anfitrión y guarda progreso, no calificaciones certificadas.
+
+Desde el reproductor se exporta progreso JSON. `python -m studio academy-xapi progreso.json --account alumno-prueba --account-homepage https://example.org --activity https://example.org/curso --output declaracion.json` genera una declaración local; sustituir identificadores por los autorizados. No incluye envío al LRS. Los flujos LMS reales requieren prueba y validación independiente.

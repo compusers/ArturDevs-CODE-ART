@@ -44,7 +44,7 @@ Ejecutar `python tools/release_gate.py`: código 1 mientras haya bloqueos y cód
 | Studio 0.6.5-beta.1 | Aislamiento vocal offline opcional, comparación ASR/CTC, evaluación de precisión y recuperación por bloques ASR | Candidato; ASR por bloques, realce nativo y métricas probados; separación neuronal y corpus pendientes |
 | Studio 0.6.6-beta.1 | Línea temporal semántica, títulos, contadores y capas PNG animadas | Candidato; render dual sintético verificado; edición 3D y puntos interactivos en hitos siguientes |
 | Studio 0.7.0-beta.1 | Plantillas didácticas, evaluación ramificada, puntos interactivos y progreso local | Candidato; DOM simulado; navegador y piloto pendientes |
-| Studio 0.8 | Exportación LMS (SCORM/xAPI), resultados, versionado de lecciones y QA audiovisual; seguimiento de objetos/máscaras según necesidad | Pendiente |
+| Studio 0.8.0-beta.1 | Exportación LMS candidata SCORM 1.2, xAPI offline y progreso por versión | Candidato; ZIP real y API simulada; LMS/LRS real pendiente |
 | Studio 1.0 | Estabilidad y aceptación real | Bloqueada por gates |
 
 Los hitos iniciales forman un único candidato versionado; no se publican versiones que no hayan sido verificadas. Mantener Direct main sin modificación hasta promoción autorizada. Consultar references/STUDIO.md y studio/acceptance.json.

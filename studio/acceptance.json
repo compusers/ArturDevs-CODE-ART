@@ -1,5 +1,5 @@
 {
-  "version": "0.7.0-beta.1",
+  "version": "0.8.0-beta.1",
   "stable_approved": false,
   "criteria": {
     "regression": {
@@ -189,6 +189,22 @@
     "academy_interactive_contract": {
       "status": "passed",
       "evidence": "4 new contract/export tests; 17 simulated DOM checks for hotspots, guarded branching, remediation, resume and invalid local state. Real browser remains pending."
+    },
+    "lms_package": {
+      "status": "passed",
+      "evidence": "Actual synthetic FFmpeg render decoded again, ZIP CRC/inventory verified; manifest XML, rebuilt assets, modified video rejected."
+    },
+    "scorm_api_simulation": {
+      "status": "passed",
+      "evidence": "14 simulated API checks incl. state/finish, failed init without local fallback."
+    },
+    "xapi_offline": {
+      "status": "passed",
+      "evidence": "Deterministic statement, explicit account and activity, invalid progress rejected; no LRS call."
+    },
+    "lms_live": {
+      "status": "pending",
+      "evidence": "No real LMS/LRS integration tested; candidate only."
     }
   }
 }

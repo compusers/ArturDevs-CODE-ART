@@ -1,3 +1,7 @@
+# Studio 0.8.0-beta.1
+
+- Empaquetado LMS candidato SCORM 1.2, adaptador local y conversión xAPI offline.
+
 # Studio 0.7.0-beta.1
 
 - Academy: puntos de interés, repaso, ramificación protegida, objetivos, plantillas y progreso local versionado.
