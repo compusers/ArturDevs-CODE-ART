@@ -21,11 +21,11 @@
   ],
   "stable_approved": false,
   "studio": {
-    "version": "0.6.1-beta.1",
-    "base": "280d4400c793a903dbce8d3bf602a5eda4315226",
+    "version": "0.6.2-beta.1",
+    "base": "3ddfefce167e6b0652b1920a4678f03045dbc1c1",
     "branch": "studio/pilot",
-    "decision": "docs/decisions/studio-karaoke.md",
-    "evidence": "tests/reports/studio-0.6.1-beta.1.json",
+    "decision": "docs/decisions/studio-phonetic-alignment.md",
+    "evidence": "tests/reports/studio-0.6.2-beta.1.json",
     "stable_approved": false
   }
 }

@@ -68,7 +68,7 @@ def finalize(audio,lyrics,draft,allow_partial=False):
         raise ValueError("karaoke draft belongs to different audio or lyrics")
     if not isinstance(draft.get("lines"),list) or len(draft["lines"])!=len(lines):
         raise ValueError("draft lyric structure mismatch")
-    result=[];unresolved=[];previous=0;marked=0
+    result=[];unresolved=[];previous=0;marked=0;phonetic_reviewed=0
     for n,(canonical,line) in enumerate(zip(lines,draft["lines"]),1):
         if not isinstance(line,dict) or not isinstance(line.get("words"),list) or type(line.get("reviewed")) is not bool:
             raise ValueError("invalid draft phrase")
@@ -80,8 +80,16 @@ def finalize(audio,lyrics,draft,allow_partial=False):
             s,e=w.get("start"),w.get("end")
             if not _finite(s,limit) or not _finite(e,limit) or e-s<.01-1e-9 or s<cursor:
                 reason="missing_or_overlapping_word_timing";break
-            if w.get("source") not in ("observed","manual"):
+            if w.get("source") not in ("observed","manual","phonetic"):
                 reason="unverified_word_provenance";break
+            if w.get("source")=="phonetic":
+                from studio.phonetic_model import MODEL_ID,MODEL_REVISION,WEIGHTS_SHA256
+                meta=draft.get("phonetic_alignment")
+                if (not isinstance(meta,dict) or meta.get("weights_sha256")!=WEIGHTS_SHA256
+                    or meta.get("model")!=MODEL_ID or meta.get("model_revision")!=MODEL_REVISION
+                    or not _finite(w.get("confidence"),1) or not _finite(w.get("phone_coverage"),1)
+                    or w["confidence"]<.30 or w["phone_coverage"]<.75):
+                    reason="invalid_phonetic_provenance";break
             cursor=e
         if not reason and not line["reviewed"]:reason="phrase_not_reviewed"
         if reason:
@@ -89,11 +97,12 @@ def finalize(audio,lyrics,draft,allow_partial=False):
             continue
         result.append({"start":words[0]["start"],"end":words[-1]["end"],"text":" ".join(canonical),
                        "words":[{"time":w["start"],"end":w["end"],"text":w["text"]} for w in words]})
-        previous=words[-1]["end"];marked+=len(words)
+        previous=words[-1]["end"];marked+=len(words);phonetic_reviewed+=sum(w["source"]=="phonetic" for w in words)
     if unresolved and not allow_partial:raise ValueError(f"{len(unresolved)} phrases need timing/review; no full alignment exported")
     if not result:raise ValueError("no reviewed complete phrases")
     return {"schema":1,"audio_sha256":sha256(audio),"lyrics_sha256":sha256(lyrics),"audio_duration":limit,
-            "method":"reviewed-observed-word-boundaries","review_required":True,
+            "method":"reviewed-phonetic-word-boundaries" if phonetic_reviewed else "reviewed-observed-word-boundaries","review_required":True,
+            "reviewed_phonetic_words":phonetic_reviewed,
             "total_lines":len(lines),"matched_words":marked,"total_words":sum(map(len,lines)),
             "unresolved":unresolved,"cues":cues(result,limit)}
 

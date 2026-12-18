@@ -135,3 +135,13 @@ Suite local acumulada: 29/29 pruebas (9 de 0.9.0 y 20 nuevas). Se ejecutaron dos
 - Editor: simulación DOM verifica marca, revisión, invalidación, guardado/recuperación y rechazo de borrador ajeno. Navegador físico pendiente.
 - Piloto privado: borrador y editor generados y guardados sin publicar fuentes ni transcripciones; no contiene marcas observadas, no se declara alineación ni MP4 final.
 - Evidencia: `tests/reports/studio-0.6.1-beta.1.json`. Gate sigue cerrado.
+
+
+## Studio 0.6.2-beta.1 — alineación fonética local
+
+- Regresión completa 189/189 en 79.467 s; 17 pruebas dirigidas a pronunciación, Viterbi CTC, límites, homogeneidad del reloj, rechazo de silencio y evidencia insuficiente, pesos faltantes, revisión y recuperación.
+- Carga sintética: 11 110 frames / 924 fonemas / 196 palabras, 196 candidatos aceptados en 1.38 s y 42.8 MiB de RSS pico del proceso. Medición del algoritmo CTC con posteriores fabricados para prueba, **no** del modelo neuronal ni de precisión del canto.
+- Fallo tras primer bloque: recuperación de bytes verificados, corrupción detectada y reconstrucción selectiva, reutilización completa sin instanciar productor. Prueba de transferencia ZIP y restauración del caché fonético incluida.
+- Preflight de audio autorizado: 222.216 s decodificados (222.2192 s metadatos), 42 frases, 196 palabras, 924 fonemas candidatos, 12 bloques previstos. Diccionario privado de tres pronunciaciones provisionales; no se publican sus contenidos ni los medios.
+- Modelo Wav2Vec2 español fijado por revisión y SHA-256 (SafeTensors); runtime y pesos no disponibles en ejecución. La inferencia real y exactitud del canto siguen pendientes. No se generaron tiempos reales ni video final; no se transmitió audio externamente.
+- Evidencia: `tests/reports/studio-0.6.2-beta.1.json`. Mantener gate estable cerrado.

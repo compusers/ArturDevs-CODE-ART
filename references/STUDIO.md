@@ -1,4 +1,4 @@
-# CODE ART STUDIO — 0.6.1-beta.1
+# CODE ART STUDIO — 0.6.2-beta.1
 
 Modalidad candidata de edición y posproducción híbrida. Direct conserva su contrato, versión y gates. STUDIO trabaja sobre material nuevo aportado o autorizado para el proyecto; no obliga a generar ilustraciones ni reemplazar personas grabadas. El motor no adquiere derechos de uso ni verifica identidades.
 
@@ -173,3 +173,35 @@ Para activar en el proyecto: guardar `alineacion.json` bajo activos privados; en
 Eliminar captions duplicadas; conservar el gate independiente de revisión visual (`music_revision.reviewed`). En proyectos gestionados, incorporar letra, borrador y alineación al respaldo privado mediante activos referenciados y archivos de apoyo; revisar la EDL usando `project-revise`. Render por segmentos conserva el reloj absoluto. No añadir medios, letras de clientes, transcripciones o borradores privados a Git.
 
 La exactitud cantada y la revisión del piloto real permanecen pendientes hasta disponer de marcas comprobadas. No realizar cargos, instalar pesos ni transmitir audio automáticamente.
+
+
+## Motor fonético local — 0.6.2-beta.1
+
+Alineación forzada CTC sobre la letra conocida, con pronunciación orientada a español mexicano, alternativas alofónicas y correcciones IPA explícitas. No genera una transcripción ficticia: la red acústica aporta distribuciones de probabilidad por fonema; el algoritmo monotónico busca una ruta que preserve el orden del texto y las repeticiones. Las marcas temporales se obtienen de la retícula de audio (20 ms), no del reparto de duración. La resolución de la retícula no equivale a precisión de canto.
+
+### Modelo y preflight
+- Modelo candidato: [Cnam-LMSSC/wav2vec2-spanish-phonemizer](https://huggingface.co/Cnam-LMSSC/wav2vec2-spanish-phonemizer/tree/6e8a11b261acab0fb6ab6258b7082a2e88b4ed36), revisión `6e8a11b261acab0fb6ab6258b7082a2e88b4ed36`. Modelo base Wav2Vec2 específico de fonemas españoles, aproximadamente 94.4M parámetros; la ficha declara MIT. Entrenado con habla, no validado aquí para canto con acompañamiento. Consultar términos de componentes y datasets para redistribución. Studio no redistribuye pesos.
+- Archivo admitido: [model.safetensors](https://huggingface.co/Cnam-LMSSC/wav2vec2-spanish-phonemizer/resolve/6e8a11b261acab0fb6ab6258b7082a2e88b4ed36/model.safetensors) (~378 MB), SHA-256 `7908db3be13eb7c0012a9479dea3746d25152c6ea24d041e07b1a28f6e20fa2f`. Rechaza modelos distintos y archivos pickle. El adaptador usa arquitectura explícita, normalización de 16 kHz, CPU y configuración de red desconectada; no carga código remoto ni descarga automáticamente.
+- Dependencias opcionales: Python, NumPy, FFmpeg y FFprobe de Studio, más PyTorch CPU, Transformers y SafeTensors. Preparar entorno aislado y comprobar avisos/versiones antes de instalar. Como punto de partida reproducible para Python 3.12, las versiones publicadas PyTorch 2.9.1 CPU, Transformers 4.57.3 (configuración del modelo) y SafeTensors 0.7.0 son candidatas; **no certificadas conjuntamente en este entorno**. Usar ruedas de fuentes oficiales [PyTorch](https://pytorch.org/get-started/previous-versions/) y [PyPI](https://pypi.org/project/transformers/4.57.3/). Instalar únicamente tras revisión; no es requisito de render sin fonética.
+- Guardar el archivo verificado en una carpeta local fuera de Git. La preparación de pesos se hace una sola vez; el procesamiento posterior no requiere conexión. `doctor` comprueba existencia, versión e integridad y distingue preparación de inferencia certificada.
+
+```sh
+python -m studio doctor --phonetic-model /ruta/modelo
+python -m studio karaoke-phonetic-preflight maestro.mp3 letra.txt --pronunciations pronunciaciones.json --model-dir /ruta/modelo
+python -m studio karaoke-phonetic maestro.mp3 letra.txt --model-dir /ruta/modelo --pronunciations pronunciaciones.json --checkpoint-dir /proyecto/privado/checkpoints --budget-seconds 180 --command-timeout 600 --output borrador-fonetico.json
+python -m studio karaoke-editor maestro.mp3 letra.txt --draft borrador-fonetico.json --output editor.html
+python -m studio karaoke-finalize maestro.mp3 letra.txt borrador-revisado.json --output alineacion.json
+```
+
+`--pronunciations` es opcional. Diccionario JSON de palabras exactas a listas de símbolos IPA de la red (ejemplo: `{"hola":["o","l","a"]}`). Corrige nombres, siglas, números y pronunciaciones artísticas; cualquier ortografía no soportada se informa por índice, no se inventa su lectura. La letra original sigue intacta.
+
+### Resiliencia y límites
+Se decodifica el mismo maestro a mono 16 kHz exclusivamente para reconocimiento. Se calcula por bloques de 20 s con 2 s de contexto a cada lado, conservando cada fila una sola vez en el reloj global. Hasta 600 s, 30 000 frames, 64 millones de celdas CTC y 1–8 hilos CPU. Los posteriors se conservan como NPY sin pickle, con firma del maestro, pesos, runtime, ventana, código y decodificador, journal y SHA-256. Tras pausa (código 75), cierre o corrupción parcial, repetir mismo comando y directorio: reutiliza bloques válidos. Un bloque en marcha puede sobrepasar el presupuesto de lote; el timeout exterior lo interrumpe. El progreso estructurado se reenvía al anfitrión. No representa estimación exacta del tiempo restante.
+
+Para un proyecto gestionado usar su directorio `checkpoints`, que ya está incluido en `project-pack`/restore. No incluir pesos ni clientes en Git. Registrar diccionario, letra y borrador como apoyo privado; el archivo final de alineación debe ser un activo referenciado en EDL. Un cambio de audio, runtime o pesos invalida la caché; una corrección de pronunciación puede reutilizar posteriors si todo lo acústico permanece idéntico.
+
+### Gate de calidad
+
+Una palabra sólo obtiene candidato con cobertura fonética y evidencia mínima de los límites; el score es una heurística de evidencia, no confianza calibrada. Palabras sin soporte se dejan sin marcas. El editor distingue candidatos dorados y confirmación por frase; corregir cualquier candidato dudoso escuchando el maestro. No convertir una ruta CTC forzada en certificación, especialmente ante coros repetidos, melismas, voces simultáneas o ruido. No habilitar automáticamente subtítulos finales sin revisión. El render mantiene la elección off/frase/karaoke y el audio maestro inalterado.
+
+Las pruebas de alineación sintética y recuperación prueban el motor matemático, no el desempeño del modelo neuronal. Sin pesos y runtime local, el preflight no declara inferencia ni tiempos reales y el gate del piloto permanece pendiente.

@@ -1,10 +1,10 @@
 {
-  "version": "0.6.1-beta.1",
+  "version": "0.6.2-beta.1",
   "stable_approved": false,
   "criteria": {
     "regression": {
       "status": "passed",
-      "evidence": "171/171 accumulated suite (84.879 s), then 10/10 final karaoke checks (3.334 s), including newly added slash phrase marker regression; 172 distinct checks total."
+      "evidence": "189/189 accumulated Python unittest checks (Direct and Studio) at 0.6.2-beta.1; 79.467 s."
     },
     "ingest_edl": {
       "status": "passed",
@@ -68,7 +68,7 @@
     },
     "sung_lyrics_asr": {
       "status": "pending",
-      "evidence": "pending: optional faster-whisper and local weights not installed; observed timestamps required; no paid/remote ASR invoked."
+      "evidence": "Local ASR and new phonetic model weights/runtime unavailable; actual singing timing and review pending; no paid/remote provider."
     },
     "resilience": {
       "status": "passed",
@@ -117,6 +117,26 @@
     "karaoke_review_contract": {
       "status": "passed",
       "evidence": "10 targeted tests: imports, provenance, canonical words, review, gaps, overlaps, draft recovery, partial gate and progressive pixels."
+    },
+    "phonetic_ctc": {
+      "status": "passed",
+      "evidence": "17 targeted checks including synthetic log posteriors, Mexican IPA lexicon, repeated phonemes, absolute gaps, rejection of silence/low evidence, bounds, provenance and review."
+    },
+    "phonetic_recovery": {
+      "status": "passed",
+      "evidence": "Synthetic acoustic producer interrupted after first chunk; reused verified chunk, rebuilt corrupt chunk, full reuse without model invocation; ZIP project pack/restore reused verified NPY; progress forwarded once."
+    },
+    "phonetic_pilot_preflight": {
+      "status": "passed",
+      "evidence": "Authorized real master decoded as 222.216 s, 196 canonical words, 924 candidate phones with three explicit provisional pronunciation overrides; 12 expected chunks. No acoustic inference or real timestamps."
+    },
+    "phonetic_neural_inference": {
+      "status": "pending",
+      "evidence": "Pinned upstream model adapter implemented; PyTorch, Transformers, SafeTensors and verified model weights unavailable in execution. No download, no remote inference."
+    },
+    "phonetic_sung_accuracy": {
+      "status": "pending",
+      "evidence": "Requires real neural inference and independent listening review per phrase; score heuristic is not calibrated and cannot certify singing accuracy."
     }
   }
 }

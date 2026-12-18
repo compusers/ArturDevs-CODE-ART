@@ -1,6 +1,6 @@
 {
   "name": "CODE ART STUDIO",
-  "version": "0.6.1-beta.1",
+  "version": "0.6.2-beta.1",
   "channel": "beta",
   "base_direct": "1.0.0-rc.2",
   "stable_approved": false,
@@ -47,6 +47,11 @@
     "progressive-karaoke",
     "offline-karaoke-editor",
     "provider-neutral-word-import",
-    "phrase-review-gate"
+    "phrase-review-gate",
+    "local-phonetic-ctc",
+    "spanish-ipa-lexicon",
+    "safe-pinned-acoustic-model",
+    "phonetic-checkpoints",
+    "phonetic-review"
   ]
 }

@@ -1,0 +1,63 @@
+{
+  "version": "0.6.2-beta.1",
+  "base": "3ddfefce167e6b0652b1920a4678f03045dbc1c1",
+  "branch": "studio/pilot",
+  "framework": "ad130151ec4add73a7d6f0ff8ec10ddd81941229",
+  "unittest": {
+    "command": "python -m unittest discover -s tests -v",
+    "passed": 189,
+    "failed": 0,
+    "seconds": 79.467
+  },
+  "phonetics": {
+    "targeted_checks": 17,
+    "synthetic_benchmark": {
+      "synthetic_frames": 11110,
+      "synthetic_words": 196,
+      "synthetic_phones": 924,
+      "accepted_candidates": 196,
+      "seconds": 1.38,
+      "process_peak_rss_mib": 42.8
+    },
+    "benchmark_scope": "CTC only; no neural inference; synthetic posteriors",
+    "model_id": "Cnam-LMSSC/wav2vec2-spanish-phonemizer",
+    "model_revision": "6e8a11b261acab0fb6ab6258b7082a2e88b4ed36",
+    "weights_sha256": "7908db3be13eb7c0012a9479dea3746d25152c6ea24d041e07b1a28f6e20fa2f",
+    "model_inference_executed": false,
+    "resume_verified": true,
+    "portable_cache_restore": true,
+    "missing_weights_rejected": true
+  },
+  "private_pilot_preflight": {
+    "duration_metadata": 222.2192,
+    "duration_decoded": 222.216,
+    "words": 196,
+    "phrases": 42,
+    "phonemes_provisional": 924,
+    "expected_chunks": 12,
+    "provisional_pronunciation_overrides": 3,
+    "timestamps_produced": false
+  },
+  "dom": {
+    "karaoke_editor": "passed simulated DOM",
+    "production_menu": "13 simulated checks passed",
+    "browser_real": false
+  },
+  "environment": {
+    "python": "3.12.16",
+    "ffmpeg": "7.1.6",
+    "numpy": "2.3.5",
+    "torch": false,
+    "transformers": false,
+    "safetensors": false,
+    "model_weights": false,
+    "provider_calls": false
+  },
+  "stable_approved": false,
+  "limitations": [
+    "no actual acoustic inference without optional local dependencies and pinned weights",
+    "no singing boundary accuracy claim",
+    "three provisional pilot pronunciations need review",
+    "real browser and final pilot render pending"
+  ]
+}

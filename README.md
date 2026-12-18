@@ -1,7 +1,7 @@
 # ArturDevs CODE ART Direct
 
 ## CODE ART STUDIO — modalidad candidata
-Para solicitudes de edición o posproducción sobre grabaciones aportadas activar [STUDIO](references/STUDIO.md) antes de aplicar el flujo Direct. Usar su EDL y módulos locales; no sustituir grabaciones por ilustraciones ni exigir reparto generado. Studio y Direct conservan contratos separados; las reglas de integridad, costos, revisión y marca siguen aplicando. Versión Studio 0.6.1-beta.1, no estable.
+Para solicitudes de edición o posproducción sobre grabaciones aportadas activar [STUDIO](references/STUDIO.md) antes de aplicar el flujo Direct. Usar su EDL y módulos locales; no sustituir grabaciones por ilustraciones ni exigir reparto generado. Studio y Direct conservan contratos separados; las reglas de integridad, costos, revisión y marca siguen aplicando. Versión Studio 0.6.2-beta.1, no estable.
 
 
 **Una instrucción, configuración adaptativa, ilustraciones originales y video.**
@@ -55,10 +55,14 @@ La matriz [release/acceptance.json](release/acceptance.json) y el comando `pytho
 
 En la rama candidata `studio/pilot`, el render conserva fuentes normalizadas, audio común, segmentos finales y salidas verificadas mediante checkpoints SHA-256. Repetir el mismo comando después de una interrupción. `python -m studio menu` exporta un menú HTML local para configurar subtítulos, karaoke, marca y segmentos. `python -m studio align` alinea letra a palabras observadas en una transcripción temporizada; el ASR offline es opcional y no se instala automáticamente. Consultar [STUDIO](references/STUDIO.md). Direct main conserva su versión.
 
-## Studio 0.6.1-beta.1 — gestión de producción
+## Studio 0.6.2-beta.1 — gestión de producción
 
 La rama `studio/pilot` ofrece el candidato beta con `reclock`, `project-init`, `project-revise`, `project-run`, `project-status`, `project-pack`, `project-restore` y `project-export`. Consultar [contrato Studio](references/STUDIO.md). Usar `doctor` para comprobar capacidades y `gate` para distinguir evidencia de pendientes. El anfitrión debe guardar y recuperar el ZIP en almacenamiento privado durable; el CLI no modifica ChatGPT ni sube medios. Direct main permanece inalterado. El candidato no es una publicación estable.
 
 ### Karaoke revisable
 
 Importación de tiempos observados, borrador editable sin conexión, revisión por frase y barrido progresivo por palabra. Consultar [alineación karaoke](references/STUDIO.md). No se llama a proveedores ni se inventan tiempos.
+
+### Motor fonético local
+
+Alineación CTC español, modelo Wav2Vec2 SafeTensors fijado por SHA-256, inferencia segmentada offline y revisión karaoke. Usar `python -m studio doctor --phonetic-model RUTA` y `karaoke-phonetic-preflight`. Consultar [STUDIO](references/STUDIO.md) para preparar pesos, reanudar bloques y revisar candidatos.

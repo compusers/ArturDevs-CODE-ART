@@ -26,7 +26,7 @@ def main():
     r.add_argument("--assets",type=Path,required=True);r.add_argument("--master",required=True)
     r.add_argument("--caption-mode",choices=("off","phrase","karaoke"),required=True)
     r.add_argument("--output",type=Path,required=True)
-    sub.add_parser("doctor");sub.add_parser("gate")
+    doctor=sub.add_parser("doctor");doctor.add_argument("--phonetic-model",type=Path);sub.add_parser("gate")
     d=sub.add_parser("analyze");d.add_argument("file",type=Path)
     a=sub.add_parser("align");a.add_argument("audio",type=Path);a.add_argument("lyrics",type=Path)
     group=a.add_mutually_exclusive_group(required=True);group.add_argument("--transcript",type=Path);group.add_argument("--model-dir",type=Path)
@@ -45,6 +45,18 @@ def main():
             else:
                 cmd.add_argument("draft",type=Path);cmd.add_argument("--allow-partial",action="store_true")
         cmd.add_argument("--output",type=Path,required=True)
+    check=sub.add_parser("karaoke-phonetic-preflight")
+    check.add_argument("audio",type=Path);check.add_argument("lyrics",type=Path)
+    check.add_argument("--model-dir",type=Path);check.add_argument("--pronunciations",type=Path)
+    phon=sub.add_parser("karaoke-phonetic")
+    phon.add_argument("audio",type=Path);phon.add_argument("lyrics",type=Path)
+    phon.add_argument("--model-dir",type=Path,required=True)
+    phon.add_argument("--checkpoint-dir",type=Path)
+    phon.add_argument("--pronunciations",type=Path)
+    phon.add_argument("--threads",type=int,choices=range(1,9),default=4)
+    phon.add_argument("--budget-seconds",type=int)
+    phon.add_argument("--command-timeout",type=int,default=1200)
+    phon.add_argument("--output",type=Path,required=True)
     m=sub.add_parser("menu");m.add_argument("manifest",type=Path);m.add_argument("--output",type=Path,required=True)
     for name in ("project-init","project-revise","project-run","project-status","project-pack","project-restore","project-export"):
         cmd=sub.add_parser(name);cmd.add_argument("--project",type=Path,required=True)
@@ -66,7 +78,7 @@ def main():
             result=evaluate();print(json.dumps(result,indent=2));return 0 if result["stable_approved"] else 1
         elif args.command=="doctor":
             from studio.capabilities import doctor
-            result=doctor()
+            result=doctor(args.phonetic_model)
         elif args.command.startswith("project-"):
             from studio import project
             if args.command=="project-init":result=project.initialize(args.manifest,args.assets,args.project,args.extra)
@@ -115,6 +127,32 @@ def main():
             result=align(args.audio,args.lyrics,transcript)
             if args.output.exists():raise ValueError("alignment output already exists")
             args.output.parent.mkdir(parents=True,exist_ok=True);atomic_json(args.output,result)
+        elif args.command=="karaoke-phonetic-preflight":
+            from studio.phonetic_pipeline import preflight_local
+            from studio.lyrics import read_json
+            result=preflight_local(args.audio,args.lyrics,read_json(args.pronunciations) if args.pronunciations else None,args.model_dir)
+        elif args.command=="karaoke-phonetic":
+            import sys
+            from studio.execution import command,policy,CommandTimeout
+            from studio.checkpoint import atomic_json,cache_root
+            if args.output.exists():raise ValueError("karaoke output already exists")
+            if args.budget_seconds is not None and not 1<=args.budget_seconds<=3600:
+                raise ValueError("phonetic budget outside 1–3600")
+            cache=cache_root(args.output,args.checkpoint_dir)
+            worker=[sys.executable,"-m","studio.phonetic_worker",args.audio,args.lyrics,args.model_dir,cache,"--threads",args.threads]
+            if args.pronunciations:worker+=["--pronunciations",args.pronunciations]
+            if args.budget_seconds:worker+=["--budget-seconds",args.budget_seconds]
+            try:
+                with policy(args.command_timeout):
+                    draft=json.loads(command(worker,forward_phonetic=True))
+            except CommandTimeout as exc:
+                print(json.dumps({"state":"paused","message":str(exc),"checkpoint_dir":str(cache)}));return 75
+            if draft.get("state")=="paused":
+                print(json.dumps({**draft,"checkpoint_dir":str(cache)}));return 75
+            args.output.parent.mkdir(parents=True,exist_ok=True);atomic_json(args.output,draft)
+            result={"output":str(args.output),"total_words":draft["total_words"],
+                    "phonetic_matches":draft["phonetic_matches"],"review_required":True,
+                    "checkpoint_dir":str(cache)}
         elif args.command.startswith("karaoke-"):
             from studio import karaoke
             from studio.lyrics import read_json

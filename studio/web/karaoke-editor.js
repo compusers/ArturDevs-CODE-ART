@@ -4,7 +4,7 @@ const original=JSON.parse(el("draft").textContent);
 let draft=JSON.parse(JSON.stringify(original)), selectedLine=0,selectedWord=0,verified=false,objectUrl=null,loadedFile=null;
 const player=el("audio"), audioHash=original.audio_sha256, duration=original.audio_duration;
 const finite=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<=duration;
-const validWord=w=>finite(w.start)&&finite(w.end)&&w.end-w.start>=.01-1e-9&&["observed","manual"].includes(w.source);
+const validWord=w=>finite(w.start)&&finite(w.end)&&w.end-w.start>=.01-1e-9&&["observed","manual","phonetic"].includes(w.source);
 const round=t=>Math.round(t*1000)/1000;
 function validLine(line){return line.words.every((w,i)=>validWord(w)&&(i===0||line.words[i-1].end<=w.start));}
 function current(){return draft.lines[selectedLine].words[selectedWord];}
@@ -18,9 +18,9 @@ function render(){
  const root=el("lines"),scroll=root.scrollTop;root.replaceChildren();
  draft.lines.forEach((line,i)=>{const row=document.createElement("div");row.className="phrase"+(i===selectedLine?" selected":"")+(line.reviewed?" reviewed":"");
  const words=document.createElement("div");words.className="words";
- line.words.forEach((w,j)=>{const b=makeButton(w.text,()=>select(i,j));b.className=(validWord(w)?"timed ":"")+(i===selectedLine&&j===selectedWord?"active":"");b.setAttribute("aria-pressed",String(i===selectedLine&&j===selectedWord));words.append(b);});
+ line.words.forEach((w,j)=>{const b=makeButton(w.text,()=>select(i,j));b.className=(validWord(w)?"timed ":"")+(i===selectedLine&&j===selectedWord?"active":"");if(w.source==="phonetic"){b.className+=" candidate";b.title="Candidato fonético · evidencia "+Math.round(w.confidence*100)+"% (no calibrada)";}b.setAttribute("aria-pressed",String(i===selectedLine&&j===selectedWord));words.append(b);});
  row.append(words);root.append(row);});root.scrollTop=scroll;
- el("selected").textContent="Frase "+(selectedLine+1)+" · "+current().text;
+ el("selected").textContent="Frase "+(selectedLine+1)+" · "+current().text+(current().source==="phonetic"?" · candidato fonético, requiere escucha":"");
  ["mark-start","mark-end","play-line","back","forward","review","apply"].forEach(k=>el(k).disabled=!verified);
  preview();
 }
@@ -43,7 +43,7 @@ function apply(){
  if(el("start").value===""||el("end").value===""){status("Marca inicio y fin.",true);return;}
  const s=Number(el("start").value),e=Number(el("end").value);
  if(!finite(s)||!finite(e)||e-s<.01-1e-9){status("El fin debe superar el inicio y estar dentro del audio.",true);return;}
- Object.assign(current(),{start:s,end:e,source:"manual"});draft.lines[selectedLine].reviewed=false;status("Tiempos guardados en borrador.");render();
+ Object.assign(current(),{start:s,end:e,source:"manual"});delete current().confidence;delete current().phone_coverage;delete current().reason;draft.lines[selectedLine].reviewed=false;status("Tiempos guardados en borrador.");render();
 }
 el("audio-file").onchange=async()=>{
  const file=el("audio-file").files[0];loadedFile=file;verified=false;el("audio-status").textContent="Verificando audio…";player.pause();player.removeAttribute("src");player.load();if(objectUrl)URL.revokeObjectURL(objectUrl);render();
@@ -66,7 +66,7 @@ el("back").onclick=()=>{if(verified)player.currentTime=Math.max(0,player.current
 el("forward").onclick=()=>{if(verified)player.currentTime=Math.min(duration,player.currentTime+.1);};
 el("mark-start").onclick=()=>setTime("start");el("mark-end").onclick=()=>setTime("end");
 el("apply").onclick=apply;el("previous").onclick=()=>move(-1);el("next").onclick=()=>move(1);
-el("clear").onclick=()=>{Object.assign(current(),{start:null,end:null,source:"unmarked"});draft.lines[selectedLine].reviewed=false;select(selectedLine,selectedWord);};
+el("clear").onclick=()=>{Object.assign(current(),{start:null,end:null,source:"unmarked"});delete current().confidence;delete current().phone_coverage;delete current().reason;draft.lines[selectedLine].reviewed=false;select(selectedLine,selectedWord);};
 el("play-line").onclick=()=>{if(!verified)return;const line=draft.lines[selectedLine];const first=line.words.find(w=>finite(w.start));if(first)player.currentTime=Math.max(0,first.start-.3);player.play().catch(e=>status(e.message,true));};
 el("review").onclick=()=>{if(!verified){status("Verifica el audio primero.",true);return;}try{checkReview(selectedLine);draft.lines[selectedLine].reviewed=true;status("Frase confirmada.");render();}catch(e){status(e.message,true);}};
 el("save").onclick=()=>{const a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)],{type:"application/json"}));a.href=url;a.download="karaoke-draft.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};

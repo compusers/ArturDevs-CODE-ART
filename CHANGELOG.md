@@ -1,3 +1,7 @@
+# Studio 0.6.2-beta.1
+
+- Motor de pronunciación española, alineación forzada CTC y adaptador Wav2Vec2 local con pesos seguros verificados, retícula 20 ms, bloques recuperables y confidencia heurística. Preflight del maestro, diccionarios IPA, progreso y revisión humana por frase. Inferencia con pesos reales pendiente.
+
 # Studio 0.6.1-beta.1
 
 - Importador de marcas genéricas, Scribe y WhisperX sin llamadas externas; borrador local recuperable con revisión por frase; inicio y fin de palabra para barrido progresivo ASS, pausas precisas y gate por hash/texto/revisión. Conserva tiempos antiguos y opciones de desactivación.

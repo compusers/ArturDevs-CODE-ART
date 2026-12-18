@@ -53,11 +53,25 @@ def _progress(stderr):
             result[k] = v.strip()
     return result
 
-def command(args, cwd=None, timeout=None, *, capture_stderr=False):
+def _phonetic_progress(stderr, seen):
+    # communicate() returns cumulative output after timeouts: forward each complete
+    # validated progress event once, never arbitrary subprocess diagnostics.
+    for line in (stderr or b"").splitlines():
+        if not line.startswith(b"STUDIO_EVENT "):continue
+        try:obj=json.loads(line[len(b"STUDIO_EVENT "):])
+        except (ValueError,UnicodeError):continue
+        if not isinstance(obj,dict) or obj.get("event")!="phonetic_progress":continue
+        done,total,reused=(obj.get(k) for k in ("completed","total","reused"))
+        if all(type(v) is int for v in (done,total,reused)) and 0<=reused<=done<=total<=30 and done>seen:
+            emit("phonetic_progress",completed=done,total=total,reused=reused);seen=done
+    return seen
+
+def command(args, cwd=None, timeout=None, *, capture_stderr=False, forward_phonetic=False):
     args = [str(x) for x in args]
     program = os.path.basename(args[0])
     limit = min(timeout or _timeout.get(), _timeout.get())
     start = time.monotonic()
+    seen=0
     process = subprocess.Popen(args, cwd=cwd, stdin=subprocess.DEVNULL,
                                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                start_new_session=os.name == "posix")
@@ -68,8 +82,10 @@ def command(args, cwd=None, timeout=None, *, capture_stderr=False):
                 raise CommandTimeout(f"{program} exceeded {limit}s")
             try:
                 out, err = process.communicate(timeout=min(_heartbeat.get(), limit-elapsed))
+                if forward_phonetic:seen=_phonetic_progress(err,seen)
                 break
             except subprocess.TimeoutExpired as exc:
+                if forward_phonetic:seen=_phonetic_progress(exc.stderr,seen)
                 emit("heartbeat", command=program, elapsed=round(time.monotonic()-start,1),
                      **_progress(exc.stderr))
         if process.returncode:
