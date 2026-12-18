@@ -5,7 +5,7 @@ description: Produce videoclips informativos y publicitarios con ilustraciones o
 # ArturDevs CODE ART Direct 1.0.0-rc.2 — Motion Cinema
 
 ## CODE ART STUDIO — modalidad candidata
-Para solicitudes de edición o posproducción sobre grabaciones aportadas activar [STUDIO](references/STUDIO.md) antes de aplicar el flujo Direct. Usar su EDL y módulos locales; no sustituir grabaciones por ilustraciones ni exigir reparto generado. Studio y Direct conservan contratos separados; las reglas de integridad, costos, revisión y marca siguen aplicando. Versión Studio 0.5.0-alpha.1 en studio/pilot, no estable. Aplicar el estado de render persistente de STUDIO, no repetir menús resueltos, usar alineación musical revisada cuando esté habilitada y mantener la marca oficial con área visible configurable.
+Para solicitudes de edición o posproducción sobre grabaciones aportadas activar [STUDIO](references/STUDIO.md) antes de aplicar el flujo Direct. Usar su EDL y módulos locales; no sustituir grabaciones por ilustraciones ni exigir reparto generado. Studio y Direct conservan contratos separados; las reglas de integridad, costos, revisión y marca siguen aplicando. Versión Studio 0.5.1-alpha.1 en studio/pilot, no estable. Resolver explícitamente studio/pilot, comprobar el ejecutable y conservar el directorio privado; main contiene Direct. Usar presupuesto de lote y eventos de actividad, sin afirmar recuperación entre entornos no verificada. Aplicar el estado de render persistente de STUDIO, no repetir menús resueltos, usar alineación musical revisada cuando esté habilitada y mantener la marca oficial con área visible configurable.
 
 
 ## Activación y prioridad

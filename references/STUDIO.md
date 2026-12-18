@@ -1,4 +1,4 @@
-# CODE ART STUDIO — 0.5.0-alpha.1
+# CODE ART STUDIO — 0.5.1-alpha.1
 
 Modalidad candidata de edición y posproducción híbrida. Direct conserva su contrato, versión y gates. STUDIO trabaja sobre material nuevo aportado o autorizado para el proyecto; no obliga a generar ilustraciones ni reemplazar personas grabadas. El motor no adquiere derechos de uso ni verifica identidades.
 
@@ -93,3 +93,13 @@ El archivo de letra TXT UTF-8 contiene únicamente frases cantadas, una por lín
 El alineador compara texto normalizado (acentos/puntuación) en orden con las palabras observadas, mantiene las palabras originales de la letra y sus inicios observados, y omite frases no coincidentes. El reporte contiene cues, huellas, líneas sin resolver y `review_required:true`. Revisar los candidatos escuchando el audio, corregir tiempos o transcripción y marcar reviewed en el menú/EDL. No usar coincidencia textual como garantía de alineación perceptual, especialmente en estribillos repetidos; ninguna duración se reparte artificialmente. Si se habilita allow_partial, las frases pendientes permanecen omitidas.
 
 El menú HTML se abre localmente, carga la configuración existente incrustada y exporta un JSON que mantiene clips y audio; no accede a medios ni inicia render. Una instrucción completa utiliza directamente la EDL sin pedir confirmaciones redundantes. El anfitrión conserva el estado de configuración y realiza las acciones de recuperación.
+
+## Resiliencia de ejecución (0.5.1)
+
+El anfitrión debe resolver explícitamente la rama `studio/pilot` y verificar `python -m studio --version` antes de producir. La rama `main` mantiene Direct. Para un proyecto aprobado ejecutar lotes con presupuesto suave:
+
+```sh
+python -m studio render proyecto.json --assets assets --output output --budget-seconds 90 --command-timeout 120 --attempts 2
+```
+
+El código 75 indica pausa deliberada, no fallo. Reejecutar con los mismos archivos y directorios; los artefactos verificados se conservan. El presupuesto se revisa entre artefactos; un comando en curso puede completar o llegar a su timeout. stdout contiene JSON; stderr emite `STUDIO_EVENT` con actividad, tiempos, artefactos y progreso FFmpeg cuando esté disponible. Los errores de validación no se reintentan. SIGTERM y Ctrl+C cierran el subproceso y dejan el último checkpoint confirmado. La normalización se divide cuando la fuente declara 30 FPS y el corte está alineado, sin velocidad modificada, fade, estabilización ni overlays; otras tomas mantienen normalización por toma para preservar semántica. La detección de CFR por metadatos no sustituye revisar continuidad de fuentes VFR.

@@ -1,0 +1,28 @@
+"""Recoverable normalization for stateless, frame-aligned 30fps source cuts."""
+from studio.contract import FPS
+from studio.media import ff, verify
+
+def eligible(clip, source):
+    return (clip["speed"] == 1 and not clip["stabilize"] and not clip["fade"]
+            and not clip["overlays"] and source.get("fps") == source.get("nominal_fps") == "30/1"
+            and abs(clip["in"]*FPS-round(clip["in"]*FPS)) < .0001)
+
+def normalize_recoverable(ck, clip, root, work, name, size, index, limit, inventory, normalize):
+    prefix = f"{name}-source-{index:03}"
+    if clip["frames"] <= limit or not eligible(clip, inventory[clip["file"]]):
+        return ck.get(prefix+".mp4", lambda p: normalize(clip,root,work,name,size,index,p),
+                      lambda p: verify(p,size,clip["frames"],False))[0]
+    parts = []
+    for start in range(0, clip["frames"], limit):
+        count = min(limit,clip["frames"]-start)
+        part = {**clip, "in":clip["in"]+start/FPS, "frames":count}
+        part["out"] = part["in"]+count/FPS
+        path,_ = ck.get(f"{prefix}-part-{start:06}.mp4",
+                        lambda p: normalize(part,root,work,name,size,index,p),
+                        lambda p: verify(p,size,count,False))
+        parts.append((path,count))
+    def join(dest):
+        listing=work/(prefix+".txt")
+        listing.write_text("".join(f"file '{p.name}'\nduration {n/FPS:.9f}\n" for p,n in parts),encoding="utf-8")
+        ff("-f","concat","-safe","1","-i",listing,"-map","0:v:0","-c","copy",dest,cwd=work)
+    return ck.get(prefix+".mp4",join,lambda p:verify(p,size,clip["frames"],False))[0]

@@ -1,7 +1,6 @@
 """Local media inspection and controlled FFmpeg invocation."""
 import json
 import math
-import subprocess
 from fractions import Fraction
 from pathlib import Path
 from studio.contract import source, sha256, FPS
@@ -10,15 +9,14 @@ from studio.contract import source, sha256, FPS
 LOCAL_FORMATS="mov,matroska,webm,wav,mp3,aac,flac,ogg"
 LOCAL_INPUT=["-protocol_whitelist","file,pipe","-format_whitelist",LOCAL_FORMATS]
 
+from studio.execution import command
+
 def run(args, cwd=None, timeout=1800):
-    command = [str(x) for x in args]
-    p = subprocess.run(command, cwd=cwd, capture_output=True, timeout=timeout)
-    if p.returncode:
-        raise RuntimeError(f"{Path(command[0]).name} failed: {p.stderr.decode(errors='replace')[-1800:]}")
-    return p.stdout
+    return command(args, cwd=cwd, timeout=timeout)
 
 def ff(*args,cwd=None):
-    return run(["ffmpeg","-nostdin","-hide_banner","-loglevel","error","-y","-filter_threads","1","-filter_complex_threads","1",*args],cwd=cwd)
+    return run(["ffmpeg","-nostdin","-hide_banner","-loglevel","error","-progress","pipe:2",
+                "-stats_period","2","-y","-filter_threads","1","-filter_complex_threads","1",*args],cwd=cwd)
 
 def probe(path,count=False):
     return json.loads(run(["ffprobe","-v","error",*LOCAL_INPUT,*(["-count_frames"] if count else []),
@@ -45,7 +43,7 @@ def preflight(plan,root):
             v=stream(m,"video")
             if not v or not 0<v["width"]<=8192 or not 0<v["height"]<=8192:
                 raise ValueError("invalid source video dimensions")
-            inventory[c["file"]]={"sha256":sha256(path),"duration":duration(m,"video"),"audio":stream(m,"audio") is not None}
+            inventory[c["file"]]={"sha256":sha256(path),"duration":duration(m,"video"),"audio":stream(m,"audio") is not None,"fps":v.get("avg_frame_rate"),"nominal_fps":v.get("r_frame_rate")}
         if c["lut"]:
             p=source(root,c["lut"],(".cube",))
             inventory[c["lut"]]={"sha256":sha256(p),"kind":"lut"}

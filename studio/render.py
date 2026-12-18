@@ -90,11 +90,12 @@ def audio_track(plan,root,work,inventory,out=None):
     shutil.rmtree(audio_work)
     return out
 
-def render(plan,root,output,checkpoint_dir=None):
+def render(plan,root,output,checkpoint_dir=None,*,budget_seconds=None,attempts=1):
     from studio.checkpoint import Checkpoints,cache_root,signature,lock
     from studio.segments import timeline,render_piece
     from studio.branding import build,position,verify_logo
     from studio.media import verify_audio
+    from studio.normalization import normalize_recoverable
     root=Path(root).resolve(); output=Path(output).resolve()
     if output.exists(): raise ValueError("output directory must not exist")
     output.parent.mkdir(parents=True,exist_ok=True)
@@ -102,7 +103,7 @@ def render(plan,root,output,checkpoint_dir=None):
     cache=cache_root(output,checkpoint_dir); key=signature(plan,inventory,BRAND)
     with lock(cache):
         if output.exists():raise ValueError("output directory must not exist")
-        ck=Checkpoints(cache,key);work=ck.work
+        ck=Checkpoints(cache,key,budget_seconds,attempts);work=ck.work
         # Only the final publication is temporary; expensive verified outputs persist.
         with tempfile.TemporaryDirectory(prefix="studio-publish-",dir=output.parent) as tmp:
             stage=Path(tmp)/"deliverables";stage.mkdir()
@@ -128,10 +129,8 @@ def render(plan,root,output,checkpoint_dir=None):
                     pos=position(size,brand_meta["pixel_size"],plan["watermark_style"],name)
                 paths=[]
                 for i,c in enumerate(plan["clips"]):
-                    path,_=ck.get(f"{name}-source-{i:03}.mp4",
-                        lambda p:normalize(c,root,work,name,size,i,p),
-                        lambda p:verify(p,size,c["frames"],False))
-                    paths.append(path)
+                    paths.append(normalize_recoverable(ck,c,root,work,name,size,i,
+                                                      plan["segment_frames"],inventory,normalize))
                 done=[]
                 for i,piece in enumerate(pieces):
                     path,_=ck.get(f"{name}-segment-{i:04}.mp4",

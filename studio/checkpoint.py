@@ -5,6 +5,8 @@ import os
 import re
 import sys
 import uuid
+import time
+from studio.execution import CommandTimeout, RenderPaused, emit
 from contextlib import contextmanager
 from pathlib import Path
 from studio.contract import VERSION, sha256
@@ -56,11 +58,14 @@ def lock(root):
             else:fcntl.flock(f,fcntl.LOCK_UN)
 
 class Checkpoints:
-    def __init__(self,root,key):
+    def __init__(self,root,key,budget_seconds=None,attempts=1):
         if not re.fullmatch("[a-f0-9]{64}",key):raise ValueError("invalid checkpoint signature")
         self.work=Path(root)/key
         self.work.mkdir(parents=True,exist_ok=True)
         self.path=self.work/"state.json";self.key=key;self.reused=0;self.built=0
+        self.deadline=time.monotonic()+budget_seconds if budget_seconds else None
+        if not 1<=attempts<=3:raise ValueError("attempts outside 1–3")
+        self.attempts=attempts
         self.state={"schema":1,"signature":key,"state":"in_progress","artifacts":{}}
         if self.path.exists():
             try:
@@ -68,7 +73,7 @@ class Checkpoints:
                 if obj["signature"]==key and isinstance(obj["artifacts"],dict):
                     self.state=obj
             except (ValueError,KeyError,TypeError):pass
-        self.state["state"]="in_progress";self.save()
+        self.state["state"]="in_progress";self.state.pop("error",None);self.save()
 
     def save(self):atomic_json(self.path,self.state)
 
@@ -82,22 +87,41 @@ class Checkpoints:
             self.reused+=1
             print(f"Studio: reutilizado {name}",file=sys.stderr,flush=True)
             return path,old["validation"]
-        self.state["artifacts"].pop(name,None);self.save()
+        if self.deadline and time.monotonic()>=self.deadline:
+            self.state.update(state="paused",active=None);self.save()
+            emit("paused",reason="budget",built=self.built,reused=self.reused)
+            raise RenderPaused("render paused at a verified checkpoint; rerun to resume")
+        self.state["artifacts"].pop(name,None)
+        self.state["active"]=name;self.save()
+        emit("artifact_started",artifact=name,built=self.built,reused=self.reused)
         tmp=path.with_name(path.stem+"."+uuid.uuid4().hex+".part"+path.suffix)
         tmp.unlink(missing_ok=True)
         try:
-            build(tmp)
-            report=validate(tmp)
+            for attempt in range(1,self.attempts+1):
+                try:
+                    build(tmp)
+                    report=validate(tmp)
+                    break
+                except CommandTimeout:
+                    if attempt==self.attempts:raise
+                    tmp.unlink(missing_ok=True)
+                    emit("retry",artifact=name,attempt=attempt+1)
             if not tmp.is_file() or tmp.stat().st_size<=0:raise ValueError("empty checkpoint")
             os.replace(tmp,path)
             self.state["artifacts"][name]={"sha256":sha256(path),"bytes":path.stat().st_size,"validation":report}
-            self.built+=1;self.save()
+            self.built+=1;self.state["active"]=None;self.save()
+            emit("artifact_verified",artifact=name,built=self.built,reused=self.reused)
             print(f"Studio: guardado {name}",file=sys.stderr,flush=True)
             return path,report
+        except BaseException as exc:
+            self.state.update(state="interrupted" if isinstance(exc,KeyboardInterrupt) else "failed",
+                              error={"type":type(exc).__name__,"artifact":name},active=None)
+            self.save()
+            raise
         finally:tmp.unlink(missing_ok=True)
 
     def completed(self):
-        self.state["state"]="complete";self.save()
+        self.state.update(state="complete",active=None);self.state.pop("error",None);self.save()
 
 def status(root,key):
     path=Path(root)/key/"state.json"
@@ -114,4 +138,4 @@ def status(root,key):
         if not isinstance(record,dict):continue
         if p.is_file() and not p.is_symlink() and p.stat().st_size==record.get("bytes") and sha256(p)==record.get("sha256"):
             valid+=1
-    return {"signature":key,"state":state["state"],"artifacts":len(items),"valid":valid}
+    return {"signature":key,"state":state["state"],"artifacts":len(items),"valid":valid,"active":state.get("active"),"error":state.get("error"),"timeline_segments":len(state.get("timeline",[]))}

@@ -1,3 +1,7 @@
+# Studio 0.5.1-alpha.1
+
+- Ejecución acotada con actividad estructurada, timeout y reintentos exclusivos de timeout; pausa reanudable entre artefactos. Normalización recuperable para cortes 30 FPS elegibles; conserva el método original para efectos dependientes del tiempo.
+
 # Studio 0.5.0-alpha.1 — recuperación y letra musical
 
 - Checkpoints persistentes por toma, segmento, audio común y salida validada; huella de fuentes/motor, escritura atómica, candado y comando status. Reanudación tras cierre sin volver a evaluar bytes intactos.

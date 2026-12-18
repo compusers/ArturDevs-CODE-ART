@@ -1,12 +1,16 @@
 """Studio CLI. No network or paid providers."""
 import argparse
 import json
+import signal
 from pathlib import Path
 from studio.contract import load, resolve, VERSION
 from studio.media import preflight
 from studio.render import render,BRAND
 
 def main():
+    def terminate(_signum,_frame):
+        raise KeyboardInterrupt("render interrupted")
+    signal.signal(signal.SIGTERM,terminate)
     p=argparse.ArgumentParser(description="CODE ART STUDIO "+VERSION)
     p.add_argument("--version",action="version",version=VERSION)
     sub=p.add_subparsers(dest="command",required=True)
@@ -14,6 +18,10 @@ def main():
         s=sub.add_parser(name);s.add_argument("manifest",type=Path);s.add_argument("--assets",type=Path,required=True)
         if name in ("render","status"):
             s.add_argument("--output",type=Path,required=True);s.add_argument("--checkpoint-dir",type=Path)
+        if name=="render":
+            s.add_argument("--budget-seconds",type=int)
+            s.add_argument("--command-timeout",type=int,default=1800)
+            s.add_argument("--attempts",type=int,choices=(1,2,3),default=1)
     d=sub.add_parser("analyze");d.add_argument("file",type=Path)
     a=sub.add_parser("align");a.add_argument("audio",type=Path);a.add_argument("lyrics",type=Path)
     group=a.add_mutually_exclusive_group(required=True);group.add_argument("--transcript",type=Path);group.add_argument("--model-dir",type=Path)
@@ -40,9 +48,21 @@ def main():
             elif args.command=="status":
                 from studio.checkpoint import status,cache_root,signature
                 result=status(cache_root(args.output,args.checkpoint_dir),signature(plan,preflight(plan,args.assets),BRAND))
-            else:result=render(plan,args.assets,args.output,args.checkpoint_dir)
+            else:
+                from studio.execution import policy,RenderPaused
+                if args.budget_seconds is not None and not 1<=args.budget_seconds<=86400:
+                    raise ValueError("budget seconds outside 1–86400")
+                try:
+                    with policy(args.command_timeout):
+                        result=render(plan,args.assets,args.output,args.checkpoint_dir,
+                                      budget_seconds=args.budget_seconds,attempts=args.attempts)
+                except RenderPaused as exc:
+                    print(json.dumps({"state":"paused","message":str(exc)}))
+                    return 75
         print(json.dumps(result,indent=2,ensure_ascii=False))
+    except KeyboardInterrupt:
+        p.exit(130,"Studio: interrupted; verified checkpoints retained\n")
     except (ValueError,OSError,RuntimeError,TypeError,KeyError) as e:
         p.exit(2,f"Studio: {e}\n")
 
-if __name__=="__main__":main()
+if __name__=="__main__":raise SystemExit(main())

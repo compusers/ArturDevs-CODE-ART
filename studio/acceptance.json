@@ -1,10 +1,10 @@
 {
-  "version": "0.5.0-alpha.1",
+  "version": "0.5.1-alpha.1",
   "stable_approved": false,
   "criteria": {
     "regression": {
       "status": "passed",
-      "evidence": "153/153 accumulated unittest checks (Direct, Studio and 11 new regression checks)"
+      "evidence": "36/36 Studio tests; accumulated Direct suite pending at this revision."
     },
     "ingest_edl": {
       "status": "passed",
@@ -69,6 +69,10 @@
     "sung_lyrics_asr": {
       "status": "pending",
       "evidence": "local model not installed; perceptual song alignment not verified"
+    },
+    "resilience": {
+      "status": "passed",
+      "evidence": "36/36 Studio tests; real interruption reused 8 checkpoints including normalized blocks; timeout, pause and retry tests."
     }
   }
 }

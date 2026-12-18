@@ -1,0 +1,21 @@
+{
+  "version": "0.5.1-alpha.1",
+  "base": "0d85035fdba115ce618f5759ee38a743a0ccc701",
+  "test_command": "python -m unittest discover -s tests -p 'test_studio*.py' -v",
+  "passed": 36,
+  "failed": 0,
+  "seconds": 67.146,
+  "interrupt": {
+    "terminated_process": true,
+    "before": 8,
+    "reused": 8,
+    "decoded": true
+  },
+  "pending": [
+    "real long music pilot",
+    "cross-environment transfer",
+    "real browser",
+    "canto ASR",
+    "Direct all-suite at beta"
+  ]
+}
