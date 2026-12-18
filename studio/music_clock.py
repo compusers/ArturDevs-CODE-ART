@@ -32,6 +32,8 @@ def reclock(manifest, root, new_master, caption_mode):
     from studio.contract import resolve
     if manifest.get("profile")!="music":
         raise ValueError("reclock requires the music profile")
+    if manifest.get("scene_events"):
+        raise ValueError("reclock requires explicit re-authoring of temporal scene events; remove or revise them first")
     if caption_mode not in ("off","phrase","karaoke"):
         raise ValueError("choose off, phrase or karaoke explicitly")
     template=copy.deepcopy(manifest)

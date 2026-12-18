@@ -56,6 +56,9 @@ def preflight(plan,root):
             inventory[o["file"]]={"sha256":sha256(p),"kind":"overlay"}
         if c["out"]>inventory[c["file"]]["duration"]+.02:
             raise ValueError("clip range outside source")
+    if plan["audio"]["mode"]=="mix":
+        from studio.audio_mix import inventory as audio_inventory
+        audio_inventory(plan["audio"],root,inventory)
     if plan["audio"]["mode"]=="master":
         name=plan["audio"]["file"]
         p=source(root,name,(".mp3",".wav",".m4a",".aac",".flac",".ogg"))

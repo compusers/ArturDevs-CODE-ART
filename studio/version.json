@@ -1,7 +1,7 @@
 {
   "name": "CODE ART STUDIO",
-  "version": "0.8.0-beta.1",
-  "channel": "beta",
+  "version": "0.9.0-rc.1",
+  "channel": "rc",
   "base_direct": "1.0.0-rc.2",
   "stable_approved": false,
   "schema": 1,
@@ -77,6 +77,11 @@
     "scorm-package-candidate",
     "scorm12-api-adapter",
     "offline-xapi-export",
-    "anonymous-learning-snapshot"
+    "anonymous-learning-snapshot",
+    "sample-clock-audio-mix",
+    "role-based-ducking",
+    "moving-blur-mask",
+    "local-batch-queue",
+    "academy-e2e-smoke"
   ]
 }

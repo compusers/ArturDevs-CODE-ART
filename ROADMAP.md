@@ -45,6 +45,11 @@ Ejecutar `python tools/release_gate.py`: código 1 mientras haya bloqueos y cód
 | Studio 0.6.6-beta.1 | Línea temporal semántica, títulos, contadores y capas PNG animadas | Candidato; render dual sintético verificado; edición 3D y puntos interactivos en hitos siguientes |
 | Studio 0.7.0-beta.1 | Plantillas didácticas, evaluación ramificada, puntos interactivos y progreso local | Candidato; DOM simulado; navegador y piloto pendientes |
 | Studio 0.8.0-beta.1 | Exportación LMS candidata SCORM 1.2, xAPI offline y progreso por versión | Candidato; ZIP real y API simulada; LMS/LRS real pendiente |
+| Studio 0.9.0-rc.1 | Mezcla por pistas, máscaras con keyframes, cola recuperable y prueba local integral | Candidato; gate estable pendiente |
 | Studio 1.0 | Estabilidad y aceptación real | Bloqueada por gates |
 
 Los hitos iniciales forman un único candidato versionado; no se publican versiones que no hayan sido verificadas. Mantener Direct main sin modificación hasta promoción autorizada. Consultar references/STUDIO.md y studio/acceptance.json.
+
+## Fase posterior: Studio Windows
+
+Tras aceptar el núcleo estable, construir interfaz de escritorio separada con binarios de FFmpeg revisados, timeline multipista no destructiva, biblioteca, proxy media, keyframes, FX/filtros/transiciones, render en segundo plano, historial y recuperación. Validar primero en Windows; no declarar instalador sin compilación y prueba del entorno objetivo.

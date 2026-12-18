@@ -21,11 +21,11 @@
   ],
   "stable_approved": false,
   "studio": {
-    "version": "0.8.0-beta.1",
-    "base": "0f80fd9c0a915980ea0b23b0505fb7ebb86d151c",
+    "version": "0.9.0-rc.1",
+    "base": "08cc3cdf5c6e5af3e6bf2788fa2880312acd417f",
     "branch": "studio/pilot",
-    "decision": "docs/decisions/studio-lms.md",
-    "evidence": "tests/reports/studio-0.8.0-beta.1.json",
+    "decision": "docs/decisions/studio-local-production.md",
+    "evidence": "tests/reports/studio-0.9.0-rc.1.json",
     "stable_approved": false
   }
 }

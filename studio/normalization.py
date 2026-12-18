@@ -5,7 +5,7 @@ from studio.concat_clock import write_listing
 
 def eligible(clip, source):
     return (clip["speed"] == 1 and not clip["stabilize"] and not clip["fade"]
-            and not clip["overlays"] and source.get("fps") == source.get("nominal_fps") == "30/1"
+            and not clip["overlays"] and not any(isinstance(r,dict) for r in clip.get("blur",{}).values()) and source.get("fps") == source.get("nominal_fps") == "30/1"
             and abs(clip["in"]*FPS-round(clip["in"]*FPS)) < .0001)
 
 def normalize_recoverable(ck, clip, root, work, name, size, index, limit, inventory, normalize,engine):

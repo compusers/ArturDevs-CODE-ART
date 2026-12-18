@@ -75,6 +75,8 @@ def main():
     tpl=sub.add_parser("academy-template");tpl.add_argument("--kind",choices=("tutorial","microlearning","explanation"),required=True);tpl.add_argument("--title",required=True);tpl.add_argument("--duration",type=float,required=True);tpl.add_argument("--output",type=Path,required=True)
     pkg=sub.add_parser("academy-package");pkg.add_argument("delivery",type=Path);pkg.add_argument("--format",choices=("horizontal","vertical","square"));pkg.add_argument("--output",type=Path,required=True)
     xapi=sub.add_parser("academy-xapi");xapi.add_argument("progress",type=Path);xapi.add_argument("--account",required=True);xapi.add_argument("--account-homepage",required=True);xapi.add_argument("--activity",required=True);xapi.add_argument("--output",type=Path,required=True)
+    batch=sub.add_parser("batch-run");batch.add_argument("manifest",type=Path);batch.add_argument("--workspace",type=Path,required=True);batch.add_argument("--journal",type=Path,required=True);batch.add_argument("--budget-seconds",type=int);batch.add_argument("--command-timeout",type=int,default=1200);batch.add_argument("--continue-on-error",action="store_true")
+    bs=sub.add_parser("batch-status");bs.add_argument("--journal",type=Path,required=True)
     m=sub.add_parser("menu");m.add_argument("manifest",type=Path);m.add_argument("--output",type=Path,required=True)
     for name in ("project-init","project-revise","project-run","project-status","project-pack","project-restore","project-export"):
         cmd=sub.add_parser(name);cmd.add_argument("--project",type=Path,required=True)
@@ -237,6 +239,12 @@ def main():
                 args.output.parent.mkdir(parents=True,exist_ok=True);atomic_json(args.output,obj)
             result={"output":str(args.output),"total_words":obj.get("total_words"),"observed_matches":obj.get("observed_matches"),
                     "matched_words":obj.get("matched_words"),"unresolved_phrases":len(obj["unresolved"]) if "unresolved" in obj else None}
+        elif args.command=="batch-run":
+            from studio.batch import run
+            result=run(load(args.manifest),args.workspace,args.journal,args.budget_seconds,args.command_timeout,args.continue_on_error)
+            print(json.dumps(result,indent=2,ensure_ascii=False));return {"complete":0,"paused":75}.get(result["state"],2)
+        elif args.command=="batch-status":
+            result=load(args.journal/"batch-state.json")
         elif args.command=="academy-package":
             from studio.academy_lms import package
             result=package(args.delivery,args.output,args.format)

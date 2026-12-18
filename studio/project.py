@@ -24,6 +24,9 @@ def asset_names(spec):
     if audio.get("mode")=="master":
         from studio.music_clock import EXTENSIONS
         extensions[audio["file"]]=EXTENSIONS
+    if audio.get("mode")=="mix":
+        from studio.audio_mix import EXTENSIONS
+        for track in audio["tracks"]:extensions[track["file"]]=EXTENSIONS
     if spec.get("lyrics_alignment"):extensions[spec["lyrics_alignment"]["file"]]=(".json",)
     return extensions
 

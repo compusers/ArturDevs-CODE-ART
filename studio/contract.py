@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-VERSION = "0.8.0-beta.1"
+VERSION = "0.9.0-rc.1"
 FORMATS = {"horizontal": (1920, 1080), "vertical": (1080, 1920), "square": (1080, 1080)}
 PROFILES = ("music", "academy", "commercial", "documentary", "real-estate", "social")
 COLORS = ("natural", "teal-orange", "golden", "noir", "vintage", "cyberpunk", "dark", "cold", "dreamy")
@@ -125,10 +125,21 @@ def clip(item, root):
     blur=item.get("blur",{})
     fields(blur,FORMATS)
     for region in blur.values():
-        if not isinstance(region,list) or len(region)!=4:
+        keyframed=isinstance(region,dict)
+        if keyframed:
+            fields(region,("from","to","ease"),("from","to"))
+            if region.get("ease","linear") not in ("linear","smooth"):raise ValueError("invalid blur easing")
+            values=region["from"]
+        else:values=region
+        if not isinstance(values,list) or len(values)!=4:
             raise ValueError("blur needs x,y,width,height")
-        x,y,w,h=[number(v,0,1) for v in region]
+        x,y,w,h=[number(v,0,1) for v in values]
         if w<.05 or h<.05 or x+w>1 or y+h>1: raise ValueError("invalid blur region")
+        if keyframed:
+            dest=region["to"]
+            if not isinstance(dest,list) or len(dest)!=2:raise ValueError("blur destination needs x,y")
+            dx,dy=[number(v,0,1) for v in dest]
+            if dx+w>1 or dy+h>1:raise ValueError("blur destination outside frame")
     lut=item.get("lut")
     if lut is not None:
         p=source(root,lut,(".cube",))
@@ -177,9 +188,13 @@ def resolve(obj, root):
     if quality not in ("full-hd","preview"):
         raise ValueError("invalid quality")
     audio = obj.get("audio",{"mode":"source"})
-    fields(audio,("mode","file","denoise","normalize","gain"),("mode",))
+    if not isinstance(audio,dict) or "mode" not in audio:raise ValueError("invalid audio configuration")
     mode = audio["mode"]
-    if mode not in ("master","source","silent"):
+    if mode=="mix":
+        from studio.audio_mix import validate
+        audio=validate(audio,root,total/FPS)
+    else:fields(audio,("mode","file","denoise","normalize","gain"),("mode",))
+    if mode not in ("master","source","silent","mix"):
         raise ValueError("unknown audio mode")
     if mode == "master":
         source(root,audio.get("file"),(".mp3",".wav",".m4a",".aac",".flac",".ogg"))

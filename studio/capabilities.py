@@ -15,6 +15,7 @@ def doctor(phonetic_model=None,asr_model_dir=None,asr_manifest=None):
         filters=command(["ffmpeg","-hide_banner","-filters"],timeout=10).decode(errors="replace")
         encoders=command(["ffmpeg","-hide_banner","-encoders"],timeout=10).decode(errors="replace")
         tools["ffmpeg"]["required_filters"]=all(f" {name} " in filters for name in ("ass","xfade","scale","overlay","lut3d"))
+        tools["ffmpeg"]["mix_filters"]=all(f" {name} " in filters for name in ("adelay","amix","sidechaincompress","alimiter","afftdn"))
         tools["ffmpeg"]["required_encoders"]=all(f" {name} " in encoders for name in ("libx264","aac"))
     dependencies={name:importlib.util.find_spec(name) is not None for name in ("PIL","numpy","faster_whisper","playwright")}
     from studio.phonetic_model import readiness

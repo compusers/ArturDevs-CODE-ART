@@ -1,3 +1,7 @@
+# Studio 0.9.0-rc.1
+
+- Candidato local: mezcla por pistas, ducking, máscaras animadas y producción secuencial recuperable.
+
 # Studio 0.8.0-beta.1
 
 - Empaquetado LMS candidato SCORM 1.2, adaptador local y conversión xAPI offline.

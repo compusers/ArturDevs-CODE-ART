@@ -164,3 +164,14 @@ Suite local acumulada: 29/29 pruebas (9 de 0.9.0 y 20 nuevas). Se ejecutaron dos
 - Academy: render FFmpeg de prueba en modo player idéntico al modo off por hash de fotogramas decodificados; distinto del modo burned. SRT, ASS, WebVTT y datos de palabras presentes. DOM simulado: 18 verificaciones de lección, 16 de menú y suite karaoke aprobada.
 - Maestro musical autorizado: guía previa reutilizada con 1 069 eventos y 167 palabras sin marcas; no se realizó nueva inferencia neuronal ni render completo.
 - Pendientes: pesos y runtime compatibles, evaluación de precisión, escucha, navegador real, piloto educativo y aceptación estable. Evidencia: `tests/reports/studio-0.6.4-beta.1.json`.
+
+## Studio 0.6.5–0.9.0-rc.1 — ciclo local de producción
+
+- 0.6.5: realce acústico del maestro autorizado exacto a 222.216 s (3,555,456 muestras a 16 kHz), fuente intacta. ASR por bloques y métricas probados con observaciones sintéticas; pesos ausentes.
+- 0.6.6: 66 fotogramas por formato en una prueba dual de movimiento semántico; posición de capa y visibilidad verificadas numéricamente. Word-anchor requiere inicio/fin explícitos.
+- 0.7: plantilla, evaluación ramificada, puntos interactivos, repaso y persistencia. DOM simulado, navegador real pendiente.
+- 0.8: ZIP de candidato SCORM con video decodificado de nuevo, inventario XML/CRC y API simulada; xAPI offline, sin LRS. No certifica uso real en LMS.
+- 0.9: mezcla 48 kHz con roles y ducking medido, mismo audio decodificado en salidas, máscara animada y recuperación de una cola de dos proyectos. Demo integral reproducible sintética de 195 frames/6.5 s por formato; inspección de cuatro fotogramas y ZIP SCORM verificado. No equivale a una lección narrada real.
+- Dependencias de reconocimiento y separación neuronal ausentes. No se descargaron modelos, no se invocaron proveedores. Chromium no ejecutable; evaluación perceptual y piloto reales siguen pendientes.
+- Regresión final acumulada: **238/238 pruebas Python**, 178.475 s, 22 nuevas desde 0.6.4. En una corrida anterior se detectó incompatibilidad con clips antiguos sin clave `blur`; se corrigió con valor por defecto, se reprodujeron los cuatro casos de recuperación y se repitió la suite completa con código congelado. Cinco suites DOM simuladas de Studio aprobadas (menú, karaoke, lección, aprendizaje y API SCORM).
+- Evidencia: `tests/reports/studio-0.9.0-rc.1.json`. Matriz: 44 aprobados, 12 pendientes. Gate estable cerrado; Windows todavía no iniciado.

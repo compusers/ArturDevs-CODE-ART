@@ -1,7 +1,7 @@
 # ArturDevs CODE ART Direct
 
 ## CODE ART STUDIO — modalidad candidata
-Para solicitudes de edición o posproducción sobre grabaciones aportadas activar [STUDIO](references/STUDIO.md) antes de aplicar el flujo Direct. Usar su EDL y módulos locales; no sustituir grabaciones por ilustraciones ni exigir reparto generado. Studio y Direct conservan contratos separados; las reglas de integridad, costos, revisión y marca siguen aplicando. Versión Studio 0.8.0-beta.1, no estable.
+Para solicitudes de edición o posproducción sobre grabaciones aportadas activar [STUDIO](references/STUDIO.md) antes de aplicar el flujo Direct. Usar su EDL y módulos locales; no sustituir grabaciones por ilustraciones ni exigir reparto generado. Studio y Direct conservan contratos separados; las reglas de integridad, costos, revisión y marca siguen aplicando. Versión Studio 0.9.0-rc.1, no estable.
 
 
 **Una instrucción, configuración adaptativa, ilustraciones originales y video.**
@@ -90,3 +90,7 @@ Academy: puntos de interés, repaso, ramificación protegida, objetivos, plantil
 ## Studio 0.8.0-beta.1
 
 Empaquetado LMS candidato SCORM 1.2, adaptador local y conversión xAPI offline. Consultar [STUDIO](references/STUDIO.md).
+
+## Studio 0.9.0-rc.1
+
+Candidato local: mezcla por pistas, ducking, máscaras animadas y producción secuencial recuperable. Consultar [STUDIO](references/STUDIO.md).

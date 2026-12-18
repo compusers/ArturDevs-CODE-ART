@@ -50,10 +50,9 @@ def normalize(c, root, work, name, size, i, out=None, *, logo=None, position=Non
         graph.append(f"[{current}][overlay{j}]overlay=x='(W-w)*{ox}':y='(H-h)*{oy}':enable='between(t,{o['start']},{o['end']})'[o{j}]")
         current=f"o{j}"
     if name in c["blur"]:
-        bx,by,bw,bh=c["blur"][name]
-        bw,bh=max(2,int(bw*w)//2*2),max(2,int(bh*h)//2*2)
-        bx,by=min(w-bw,int(bx*w)//2*2),min(h-bh,int(by*h)//2*2)
-        graph.append(f"[{current}]split[copy][part];[part]crop={bw}:{bh}:{bx}:{by},boxblur=luma_radius=min(h\\,w)/6:luma_power=2:chroma_radius=min(ch\\,cw)/6:chroma_power=2[blur];[copy][blur]overlay={bx}:{by}[v]")
+        from studio.mask_motion import blur_geometry
+        bx,by,bw,bh=blur_geometry(c["blur"][name],size,c["frames"])
+        graph.append(f"[{current}]split[copy][part];[part]crop={bw}:{bh}:x='{bx}':y='{by}',boxblur=luma_radius=min(h\\,w)/6:luma_power=2:chroma_radius=min(ch\\,cw)/6:chroma_power=2[blur];[copy][blur]overlay=x='{bx}':y='{by}'[v]")
         current="v"
     if logo:
         args += ["-i",logo]
@@ -69,6 +68,9 @@ def audio_track(plan,root,work,inventory,out=None):
     a=plan["audio"]; mode=a["mode"]; clips=plan["clips"]
     if mode=="silent": return None
     out=out or work/"common.m4a"
+    if mode=="mix":
+        from studio.audio_mix import compose
+        return compose(a,root,plan["frames"],out)
     if mode=="master":
         # A single encode shared unchanged across every format.
         ff(*LOCAL_INPUT,"-i",root/a["file"],"-map","0:a:0","-af","apad","-t",sec(plan["frames"]),"-ac","2","-ar","48000","-c:a","aac","-b:a","256k",out)

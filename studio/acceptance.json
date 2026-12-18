@@ -1,10 +1,10 @@
 {
-  "version": "0.8.0-beta.1",
+  "version": "0.9.0-rc.1",
   "stable_approved": false,
   "criteria": {
     "regression": {
       "status": "passed",
-      "evidence": "Regresión acumulada previa; nueva evidencia por hito en informe de versión."
+      "evidence": "Regresión final congelada: 238/238 pruebas Python en 178.475 s; 22 adicionales respecto a 0.6.4. Se corrigió la compatibilidad con clips antiguos sin clave blur y se repitió toda la suite."
     },
     "ingest_edl": {
       "status": "passed",
@@ -205,6 +205,26 @@
     "lms_live": {
       "status": "pending",
       "evidence": "No real LMS/LRS integration tested; candidate only."
+    },
+    "multitrack_audio": {
+      "status": "passed",
+      "evidence": "Actual dual preview 90 frames each, same decoded audio; spectral energy verified music ducked under voice; original inputs unchanged; invalid ranges and project inventory rejected/checked."
+    },
+    "moving_blur_mask": {
+      "status": "passed",
+      "evidence": "Actual 60-frame moving blur over grid fixture, pixel variation decreased at moving region across segment boundary; no tracking claim."
+    },
+    "local_batch": {
+      "status": "passed",
+      "evidence": "Two real project renders; simulated pause before second, first delivery hash-verified and reused on resume. Journal identity and path validation tested."
+    },
+    "academy_e2e": {
+      "status": "passed",
+      "evidence": "Actual synthetic 6.5-second dual output, 195 frames each, identical decoded audio, title/counter/PNG motion visual samples reviewed, covers, HTML5, verified ZIP candidate SCORM. No learner/LMS browser certification."
+    },
+    "local_model_preflight": {
+      "status": "passed",
+      "evidence": "FFmpeg/FFprobe/PIL/NumPy available; faster-whisper/Whisper/PyTorch/Transformers/SafeTensors/Vosk/ONNX/PocketSphinx/Demucs and known weight caches absent; no fabricated inference."
     }
   }
 }

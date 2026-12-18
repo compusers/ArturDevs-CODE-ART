@@ -23,6 +23,10 @@ class SemanticTest(unittest.TestCase):
         event={"id":"count","start":0,"duration":.4,"kind":"metric","text":"Puntos","target":25,"unit":"%"}
         data=title_motion(resolve_events([event],[],60),(640,360))
         self.assertIn("Puntos · 0%",data);self.assertIn("Puntos · 25%",data)
+    def test_music_reclock_does_not_reuse_scene_clock(self):
+        from studio.music_clock import reclock
+        with self.assertRaisesRegex(ValueError,"re-authoring"):
+            reclock({"profile":"music","scene_events":[{"start":0}]},Path("."),"master.wav","off")
     def test_real_animated_render(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)

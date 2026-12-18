@@ -1,0 +1,87 @@
+{
+  "version": "0.9.0-rc.1",
+  "full_regression": {
+    "python_passed": 238,
+    "failed": 0,
+    "seconds": 178.475,
+    "additional_since_0.6.4": 22,
+    "earlier_run": {
+      "passed": 237,
+      "errors": 1,
+      "resolution": "Legacy clip without blur key: safe default; four directed tests and subsequent full rerun passed."
+    }
+  },
+  "dom_simulated": {
+    "studio_menu": 16,
+    "karaoke_editor": "passed",
+    "academy_lesson": 18,
+    "academy_learning": 17,
+    "scorm_api": 14,
+    "real_browser": false
+  },
+  "directed": {
+    "mix_and_batch": 5,
+    "moving_mask": 1,
+    "legacy_compatibility": 4
+  },
+  "local_demo": {
+    "synthetic": true,
+    "duration_seconds": 6.5,
+    "frames_per_format": 195,
+    "fps": 30,
+    "resolutions": [
+      [
+        640,
+        360
+      ],
+      [
+        360,
+        640
+      ]
+    ],
+    "decoded_audio_identical": true,
+    "audio_synthetic_tones": true,
+    "sample_frames_visually_inspected": 4,
+    "interactive_html": true,
+    "scorm_zip_verified": true,
+    "real_lms_certified": false
+  },
+  "authorized_master": {
+    "pcm_samples_16khz": 3555456,
+    "duration_seconds": 222.216,
+    "source_unchanged": true,
+    "new_word_timestamps": false,
+    "new_complete_music_render": false
+  },
+  "runtime": {
+    "ffmpeg": "7.1.6",
+    "numpy": true,
+    "pillow": true,
+    "supported_neural_runtime_and_model_weights_available": false,
+    "chromium_executable_available": false
+  },
+  "acceptance": {
+    "passed": 44,
+    "pending_count": 12,
+    "pending": [
+      "academy_browser",
+      "real_music_pilot",
+      "learner_pilot",
+      "maintainer_stable_acceptance",
+      "studio_menu_browser",
+      "sung_lyrics_asr",
+      "cross_chat_host",
+      "karaoke_editor_browser",
+      "phonetic_neural_inference",
+      "phonetic_sung_accuracy",
+      "neural_vocal_separation",
+      "lms_live"
+    ],
+    "stable_approved": false
+  },
+  "provider_calls": false,
+  "additional_charges": false,
+  "model_downloads": false,
+  "dependency_installation": false,
+  "windows_app_compiled": false
+}
