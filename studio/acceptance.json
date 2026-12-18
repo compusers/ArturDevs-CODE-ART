@@ -1,10 +1,10 @@
 {
-  "version": "0.6.3-beta.1",
+  "version": "0.6.4-beta.1",
   "stable_approved": false,
   "criteria": {
     "regression": {
       "status": "passed",
-      "evidence": "200/200 accumulated Python unittest checks (including 11 native local/clock tests), 88.029 seconds. Studio simulated karaoke, menu and lesson DOM passed."
+      "evidence": "216/216 accumulated Python unittest checks, including 16 hybrid/Academy checks; 98.404 seconds on frozen code. Three simulated DOM suites passed."
     },
     "ingest_edl": {
       "status": "passed",
@@ -28,7 +28,7 @@
     },
     "academy_dom": {
       "status": "passed",
-      "evidence": "node tests/studio_lesson_smoke.mjs: 11 simulated checks"
+      "evidence": "18 simulated checks including transcript search, explicit word timing, toggle and guarded seek"
     },
     "academy_browser": {
       "status": "pending",
@@ -60,7 +60,7 @@
     },
     "studio_menu_dom": {
       "status": "passed",
-      "evidence": "13 simulated checks, menu exports valid options while retaining EDL"
+      "evidence": "16 simulated checks: existing EDL/export settings and optional Academy player caption delivery."
     },
     "studio_menu_browser": {
       "status": "pending",
@@ -68,7 +68,7 @@
     },
     "sung_lyrics_asr": {
       "status": "pending",
-      "evidence": "Local ASR and new phonetic model weights/runtime unavailable; actual singing timing and review pending; no paid/remote provider."
+      "evidence": "Hybrid ASR integration and manifest verification implemented; faster-whisper runtime/weights absent. Real neural transcription and singing accuracy remain pending."
     },
     "resilience": {
       "status": "passed",
@@ -153,6 +153,18 @@
     "single_pass_music_base": {
       "status": "passed",
       "evidence": "Synthetic dual preview with rotation, brand, shared audio and no source encode; real bounded one-second dual Full HD samples from two authorized rotated sources decoded 30 frames each, same PCM, visual samples inspected. Not a new full music render."
+    },
+    "hybrid_alignment": {
+      "status": "passed",
+      "evidence": "Exhaustive small sequence enumeration, repeated omissions, accent matching, import binding, advisory onset and conflicting CTC rejection."
+    },
+    "offline_asr_checkpoint": {
+      "status": "passed",
+      "evidence": "Synthetic model inventory and hash verification, symlink rejection, simulated worker reuse and corruption recovery. Actual neural inference pending. Simulated timeout persisted paused state; explicit missing runtime returned error and wrote no transcript."
+    },
+    "academy_caption_delivery": {
+      "status": "passed",
+      "evidence": "Actual FFmpeg synthetic preview: player-only decoded pixels equal captions-off, different from burned; SRT/ASS/VTT and timed transcript retained."
     }
   }
 }

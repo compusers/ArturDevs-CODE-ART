@@ -14,7 +14,7 @@ header{border-bottom:1px solid #3b3d40;padding-bottom:22px;margin-bottom:26px}h1
 </style>
 </head>
 <body><main>
-<header><h1>CODE ART <span style="color:#eec477">STUDIO</span></h1><p>Configuración del montaje · 0.6.3-beta.1</p></header>
+<header><h1>CODE ART <span style="color:#eec477">STUDIO</span></h1><p>Configuración del montaje · 0.6.4-beta.1</p></header>
 <div class="layout"><form id="config">
 <section><h2>Exportación</h2>
 <div class="formats">
@@ -32,6 +32,7 @@ header{border-bottom:1px solid #3b3d40;padding-bottom:22px;margin-bottom:26px}h1
 </section>
 <section><h2>Letra y subtítulos</h2>
 <label for="captions">Modo</label><select id="captions"><option value="off">Desactivados</option><option value="phrase">Subtítulos por frase</option><option value="karaoke">Karaoke por palabra</option><option value="auto">Conservar temporización de la EDL</option></select>
+<div id="academy-delivery" hidden><label for="caption-delivery">Subtítulos en Academy</label><select id="caption-delivery"><option value="burned">Incrustados en el video</option><option value="player">Opcionales en el reproductor HTML5</option></select></div>
 <div id="alignment">
 <label for="alignment-file">Archivo de alineación (opcional, relativo a assets)</label><input id="alignment-file" type="text" maxlength="250" placeholder="lyric-alignment.json">
 <label class="check"><input id="reviewed" type="checkbox">Revisé las palabras y tiempos del archivo</label>
@@ -67,6 +68,7 @@ const style=original.watermark_style||{};
 for(const input of document.querySelectorAll('[name=format]'))input.checked=(original.formats||['horizontal','vertical']).includes(input.value);
 el('quality').value=original.quality||'full-hd';el('covers').checked=original.covers!==false;
 el('segment').value=original.segment_seconds||15;el('captions').value=original.caption_mode||'auto';
+el('academy-delivery').hidden=!original.academy;el('caption-delivery').value=original.academy?.caption_delivery||'burned';
 el('alignment-file').value=original.lyrics_alignment?.file||'';el('reviewed').checked=original.lyrics_alignment?.reviewed===true;
 el('partial').checked=original.lyrics_alignment?.allow_partial===true;el('watermark').checked=original.watermark!==false;
 el('mark-size').value=style.size||'medium';el('opacity').value=Math.round((style.opacity??.94)*100);el('position').value=style.position||'top-right';el('shadow').checked=style.shadow!==false;
@@ -78,7 +80,7 @@ if(original.music_revision){
 function update(){
  const mode=el('captions').value, fmt=el('preview-format').value,mark=el('mark'),enabled=el('watermark').checked;
  el('alignment').hidden=mode==='off';el('brand-settings').hidden=!enabled;mark.hidden=!enabled;
- el('sample').hidden=mode==='off';el('highlight').classList.toggle('highlight',mode==='karaoke'||mode==='auto');
+ el('sample').hidden=mode==='off'||(!!original.academy&&el('caption-delivery').value==='player');el('highlight').classList.toggle('highlight',mode==='karaoke'||mode==='auto');
  el('opacity-value').textContent=el('opacity').value+'%';
  el('frame').className='frame '+fmt;
  const scale={small:.75,medium:1,large:1.25}[el('mark-size').value],ratio={horizontal:14,vertical:20,square:17}[fmt];
@@ -92,6 +94,7 @@ function update(){
 function configuration(){
  const next=JSON.parse(JSON.stringify(original));next.formats=formats();next.quality=el('quality').value;next.covers=el('covers').checked;
  next.segment_seconds=Number(el('segment').value);next.caption_mode=el('captions').value;next.watermark=el('watermark').checked;
+ if(next.academy)next.academy.caption_delivery=el('caption-delivery').value;
  next.watermark_style={size:el('mark-size').value,opacity:Number(el('opacity').value)/100,position:el('position').value,shadow:el('shadow').checked};
  const file=el('alignment-file').value.trim();
  if(file)next.lyrics_alignment={file,reviewed:el('reviewed').checked,allow_partial:el('partial').checked};else delete next.lyrics_alignment;

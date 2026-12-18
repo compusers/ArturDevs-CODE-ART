@@ -1,5 +1,6 @@
 """Audio-grounded lyric alignment; no synthetic karaoke timing or network requests."""
 import difflib
+import os
 import json
 import math
 import re
@@ -34,12 +35,14 @@ def validate_transcript(obj,audio):
 
 def local_transcript(audio,model_dir,language="es"):
     """Optional local ASR. No install/download: explicitly supplied model directory only."""
+    os.environ.update(HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",HF_HUB_DISABLE_TELEMETRY="1")
     model_dir=Path(model_dir).resolve()
     if not model_dir.is_dir() or not (model_dir/"model.bin").is_file() or not (model_dir/"tokenizer.json").is_file():
         raise ValueError("complete local faster-whisper model directory required; no downloads")
     try:from faster_whisper import WhisperModel
     except ImportError as exc:raise ValueError("optional faster-whisper not installed; provide timed transcript") from exc
-    model=WhisperModel(str(model_dir),device="cpu",compute_type="int8",local_files_only=True)
+    model=WhisperModel(str(model_dir),device="cpu",compute_type="int8",cpu_threads=4,num_workers=1,local_files_only=True)
+    master_hash=sha256(audio)
     segments,_=model.transcribe(str(audio),language=language,word_timestamps=True,condition_on_previous_text=False)
     items=[]
     for segment in segments:
@@ -47,7 +50,8 @@ def local_transcript(audio,model_dir,language="es"):
             if not norm(word.word):continue
             items.append({"text":word.word.strip(),"start":word.start,"end":word.end})
             if len(items)>MAX_WORDS:raise ValueError("transcript exceeds word budget")
-    return {"audio_sha256":sha256(audio),"words":items}
+    if sha256(audio)!=master_hash:raise ValueError("audio changed during recognition")
+    return {"audio_sha256":master_hash,"words":items}
 
 def read_json(path):
     p=Path(path)

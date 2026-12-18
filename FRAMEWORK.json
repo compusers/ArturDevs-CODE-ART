@@ -21,11 +21,11 @@
   ],
   "stable_approved": false,
   "studio": {
-    "version": "0.6.3-beta.1",
-    "base": "3ddfefce167e6b0652b1920a4678f03045dbc1c1",
+    "version": "0.6.4-beta.1",
+    "base": "ddabe63c1a50fb76fa4dc4dc08bf0ffb53cbda5a",
     "branch": "studio/pilot",
-    "decision": "docs/decisions/studio-native-local-preparation.md",
-    "evidence": "tests/reports/studio-0.6.3-beta.1.json",
+    "decision": "docs/decisions/studio-hybrid-academy.md",
+    "evidence": "tests/reports/studio-0.6.4-beta.1.json",
     "stable_approved": false
   }
 }

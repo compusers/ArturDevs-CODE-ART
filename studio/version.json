@@ -1,6 +1,6 @@
 {
   "name": "CODE ART STUDIO",
-  "version": "0.6.3-beta.1",
+  "version": "0.6.4-beta.1",
   "channel": "beta",
   "base_direct": "1.0.0-rc.2",
   "stable_approved": false,
@@ -56,6 +56,11 @@
     "automatic-offline-karaoke-preparation",
     "measured-acoustic-guide",
     "exact-concat-clock",
-    "single-pass-music-base"
+    "single-pass-music-base",
+    "offline-asr-manifest",
+    "unique-monotone-hybrid-alignment",
+    "asr-transcript-checkpoint",
+    "academy-searchable-synchronized-transcript",
+    "academy-player-caption-delivery"
   ]
 }

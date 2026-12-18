@@ -1,0 +1,68 @@
+{
+  "version": "0.6.4-beta.1",
+  "channel": "beta",
+  "base_remote_commit": "ddabe63c1a50fb76fa4dc4dc08bf0ffb53cbda5a",
+  "framework_revision": "ad130151ec4add73a7d6f0ff8ec10ddd81941229",
+  "environment": {
+    "python": "3.12.16",
+    "ffmpeg": "7.1.6",
+    "numpy": "2.3.5",
+    "provider_calls": false,
+    "dependencies_installed": false,
+    "asr_runtime": false,
+    "phonetic_runtime": false,
+    "browser_binary_available": false
+  },
+  "regression": {
+    "command": "python -m unittest discover -s tests -v",
+    "passed": 216,
+    "failed": 0,
+    "seconds": 98.404,
+    "new_checks": 16,
+    "frozen_code": true
+  },
+  "dom": {
+    "academy": 18,
+    "studio_menu": 16,
+    "karaoke": "passed",
+    "scope": "simulated DOM, not real browser"
+  },
+  "hybrid": {
+    "scope": "synthetic observations and simulated ASR worker",
+    "exhaustive_binary_sequences_max_length": 3,
+    "crosscheck_seconds": 0.15,
+    "onset_advisory_seconds": 0.08,
+    "manifest_hash_inventory": true,
+    "cache_reuse": true,
+    "cache_corruption_rebuilt": true,
+    "timeout_paused": true,
+    "review_gate_preserved": true
+  },
+  "academy": {
+    "scope": "real FFmpeg synthetic preview; no real learner pilot",
+    "player_only_decoded_video_matches_off": true,
+    "burned_differs": true,
+    "vtt_ass_srt_and_transcript": true,
+    "quiz_guarded_seek_simulation": true
+  },
+  "pilot_preflight": {
+    "decoded_seconds": 222.216,
+    "canonical_words": 167,
+    "lexical_phones": 739,
+    "acoustic_events": 1069,
+    "guide_reused": true,
+    "word_timings": 0,
+    "backend": "acoustic-guide-only",
+    "new_complete_video_render": false,
+    "asr_missing_runtime_cli_exit": 2,
+    "false_transcript_saved": false
+  },
+  "limits": [
+    "ASR and CTC neural weights/runtimes absent; actual speech/singing recognition not certified.",
+    "Transcript candidate timing requires review; DSP events do not identify words.",
+    "ASR cache recovery is whole transcript; interrupted inference restarts.",
+    "Actual browser interaction and learner pilot pending.",
+    "MP4 linear; optional interactive features require companion HTML5 player."
+  ],
+  "stable_approved": false
+}

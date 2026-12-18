@@ -5,7 +5,7 @@ from pathlib import Path
 from studio.contract import fields, number, string
 
 def validate(data,duration):
-    fields(data,("title","chapters","questions"),("title",))
+    fields(data,("title","chapters","questions","caption_delivery"),("title",))
     title=string(data["title"],120); chapters=[]; questions=[]
     items=data.get("chapters",[]); qs=data.get("questions",[])
     if not isinstance(items,list) or len(items)>100 or not isinstance(qs,list) or len(qs)>100:
@@ -26,14 +26,16 @@ def validate(data,duration):
         prev=t
         questions.append({"time":t,"prompt":string(item["prompt"],500),"options":[string(x,200) for x in opts],
                           "correct":correct,"feedback":string(item["feedback"],500)})
-    return {"title":title,"chapters":chapters,"questions":questions}
+    delivery=data.get("caption_delivery","burned")
+    if delivery not in ("burned","player"):raise ValueError("invalid academy caption delivery")
+    return {"title":title,"chapters":chapters,"questions":questions,"caption_delivery":delivery}
 
-def export(data,directory,format_name):
+def export(data,directory,format_name,cues=()):
     source=Path(__file__).parent/"web"
-    for filename in ("lesson.html","lesson.js","lesson.css"):
+    for filename in ("lesson.html","lesson.js","lesson-transcript.js","lesson.css"):
         shutil.copyfile(source/filename,directory/filename)
     # Script data uses JSON only and escapes HTML delimiters; no executable user content.
-    payload=json.dumps({**data,"video":format_name+".mp4","captions":(directory/"captions.srt").exists()},ensure_ascii=True)
+    payload=json.dumps({**data,"video":format_name+".mp4","captions":(directory/"captions.srt").exists(),"transcript":list(cues)},ensure_ascii=True)
     payload=payload.replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
     (directory/"lesson-data.js").write_text("window.STUDIO_LESSON = "+payload+";\n",encoding="utf-8")
     srt=directory/"captions.srt"

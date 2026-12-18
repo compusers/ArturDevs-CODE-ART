@@ -1,3 +1,11 @@
+# Studio 0.6.4-beta.1
+
+- ASR local con manifiesto de integridad y recuperación de transcripción completa.
+- Conciliación conservadora de guion, ASR y CTC; conflictos sin tiempos y evidencia acústica orientativa.
+- Academy: transcripción buscable sincronizada, salto con gate de quiz, subtítulos WebVTT opcionales y exportación sin incrustar.
+- Regresiones de ambigüedad, integridad, caché, FFmpeg y DOM simulado.
+- Candidato: inferencia real, escucha, navegador y piloto educativo pendientes.
+
 # Studio 0.6.3-beta.1
 
 - Preparación de karaoke offline automatizada: selección del backend fonético verificado o guía acústica multibanda sin pesos; eventos medidos sin asignación de palabras, caché recuperable, editor con navegación acústica y bloqueo intacto de subtítulos no revisados.

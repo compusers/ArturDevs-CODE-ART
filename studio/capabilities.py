@@ -5,7 +5,7 @@ import sys
 from studio.execution import command
 from studio.contract import VERSION
 
-def doctor(phonetic_model=None):
+def doctor(phonetic_model=None,asr_model_dir=None,asr_manifest=None):
     tools={}
     for program in ("ffmpeg","ffprobe"):
         if not shutil.which(program):tools[program]={"available":False};continue
@@ -18,7 +18,9 @@ def doctor(phonetic_model=None):
         tools["ffmpeg"]["required_encoders"]=all(f" {name} " in encoders for name in ("libx264","aac"))
     dependencies={name:importlib.util.find_spec(name) is not None for name in ("PIL","numpy","faster_whisper","playwright")}
     from studio.phonetic_model import readiness
+    from studio.asr_backend import readiness as asr_readiness
+    asr=asr_readiness(asr_model_dir,asr_manifest)
     return {"acoustic_guide":{"available":bool(dependencies["numpy"] and all(tools.get(x,{}).get("available") for x in ("ffmpeg","ffprobe"))),
                               "requires_weights":False,"word_alignment":False,"provider_calls":False},
             "phonetic":readiness(phonetic_model),"version":VERSION,"python":sys.version.split()[0],"tools":tools,"dependencies":dependencies,
-            "local_asr_ready":False,"note":"ASR additionally requires supplied verified local weights and song accuracy review."}
+            "local_asr_ready":asr["ready_to_attempt"],"asr":asr,"note":"ASR additionally requires supplied verified local weights and song accuracy review."}

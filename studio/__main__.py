@@ -26,7 +26,7 @@ def main():
     r.add_argument("--assets",type=Path,required=True);r.add_argument("--master",required=True)
     r.add_argument("--caption-mode",choices=("off","phrase","karaoke"),required=True)
     r.add_argument("--output",type=Path,required=True)
-    doctor=sub.add_parser("doctor");doctor.add_argument("--phonetic-model",type=Path);sub.add_parser("gate")
+    doctor=sub.add_parser("doctor");doctor.add_argument("--phonetic-model",type=Path);doctor.add_argument("--asr-model-dir",type=Path);doctor.add_argument("--asr-manifest",type=Path);sub.add_parser("gate")
     d=sub.add_parser("analyze");d.add_argument("file",type=Path)
     a=sub.add_parser("align");a.add_argument("audio",type=Path);a.add_argument("lyrics",type=Path)
     group=a.add_mutually_exclusive_group(required=True);group.add_argument("--transcript",type=Path);group.add_argument("--model-dir",type=Path)
@@ -60,9 +60,14 @@ def main():
     local=sub.add_parser("karaoke-local")
     local.add_argument("audio",type=Path);local.add_argument("lyrics",type=Path)
     local.add_argument("--model-dir",type=Path);local.add_argument("--pronunciations",type=Path)
+    local.add_argument("--transcript",type=Path);local.add_argument("--asr-model-dir",type=Path);local.add_argument("--asr-manifest",type=Path);local.add_argument("--language",default="es")
     local.add_argument("--checkpoint-dir",type=Path);local.add_argument("--threads",type=int,choices=range(1,9),default=4)
     local.add_argument("--budget-seconds",type=int);local.add_argument("--command-timeout",type=int,default=1200)
     local.add_argument("--output",type=Path,required=True);local.add_argument("--editor",type=Path)
+    trans=sub.add_parser("transcribe-local");trans.add_argument("audio",type=Path)
+    trans.add_argument("--asr-model-dir",type=Path,required=True);trans.add_argument("--asr-manifest",type=Path,required=True)
+    trans.add_argument("--language",default="es");trans.add_argument("--checkpoint-dir",type=Path)
+    trans.add_argument("--budget-seconds",type=int);trans.add_argument("--command-timeout",type=int,default=1200);trans.add_argument("--output",type=Path,required=True)
     m=sub.add_parser("menu");m.add_argument("manifest",type=Path);m.add_argument("--output",type=Path,required=True)
     for name in ("project-init","project-revise","project-run","project-status","project-pack","project-restore","project-export"):
         cmd=sub.add_parser(name);cmd.add_argument("--project",type=Path,required=True)
@@ -84,7 +89,7 @@ def main():
             result=evaluate();print(json.dumps(result,indent=2));return 0 if result["stable_approved"] else 1
         elif args.command=="doctor":
             from studio.capabilities import doctor
-            result=doctor(args.phonetic_model)
+            result=doctor(args.phonetic_model,args.asr_model_dir,args.asr_manifest)
         elif args.command.startswith("project-"):
             from studio import project
             if args.command=="project-init":result=project.initialize(args.manifest,args.assets,args.project,args.extra)
@@ -171,15 +176,29 @@ def main():
                 raise ValueError("editor and checkpoint directory must be disjoint")
             try:
                 draft=prepare(args.audio,args.lyrics,cache,model_dir=args.model_dir,pronunciations=args.pronunciations,
-                    threads=args.threads,budget_seconds=args.budget_seconds,command_timeout=args.command_timeout)
+                    threads=args.threads,budget_seconds=args.budget_seconds,command_timeout=args.command_timeout,
+                    transcript=args.transcript,asr_model_dir=args.asr_model_dir,asr_manifest=args.asr_manifest,language=args.language)
             except RenderPaused as exc:
                 print(json.dumps({"state":"paused","message":str(exc),"checkpoint_dir":str(cache)}));return 75
             args.output.parent.mkdir(parents=True,exist_ok=True);atomic_json(args.output,draft)
             if args.editor:editor_html(args.audio,args.lyrics,draft,args.editor)
             result={"output":str(args.output),"editor":str(args.editor) if args.editor else None,
                     "total_words":draft["total_words"],"phonetic_matches":draft.get("phonetic_matches",0),
+                    "observed_matches":draft.get("observed_matches",0),
                     "acoustic_events":len(draft["acoustic_guide"]["events"]),
                     "local_preparation":draft["local_preparation"],"checkpoint_dir":str(cache)}
+        elif args.command=="transcribe-local":
+            from studio.asr_backend import transcribe
+            from studio.checkpoint import atomic_json,cache_root
+            from studio.execution import RenderPaused,policy
+            if args.output.exists():raise ValueError("transcript output already exists")
+            cache=cache_root(args.output,args.checkpoint_dir)
+            try:
+                with policy(args.command_timeout):obj,stats=transcribe(args.audio,args.asr_model_dir,args.asr_manifest,cache,args.language,args.budget_seconds)
+            except RenderPaused as exc:
+                print(json.dumps({"state":"paused","message":str(exc),"checkpoint_dir":str(cache)}));return 75
+            args.output.parent.mkdir(parents=True,exist_ok=True);atomic_json(args.output,obj)
+            result={"output":str(args.output),"words":len(obj["words"]),"checkpoint":stats,"review_required":True}
         elif args.command.startswith("karaoke-"):
             from studio import karaoke
             from studio.lyrics import read_json

@@ -1,4 +1,4 @@
-# CODE ART STUDIO — 0.6.3-beta.1
+# CODE ART STUDIO — 0.6.4-beta.1
 
 Modalidad candidata de edición y posproducción híbrida. Direct conserva su contrato, versión y gates. STUDIO trabaja sobre material nuevo aportado o autorizado para el proyecto; no obliga a generar ilustraciones ni reemplazar personas grabadas. El motor no adquiere derechos de uso ni verifica identidades.
 
@@ -226,3 +226,19 @@ La guía cacheada se asocia al hash del maestro, algoritmo, versión NumPy y FFm
 El perfil musical sin subtítulos, transiciones ni efectos complejos, con tomas que caben completas en el límite de segmento, compone encuadre, corrección cromática y marca de agua directamente en el segmento final con H.264 CRF 19. Autodetección de orientación de FFmpeg. El resto conserva la ruta de normalización y composición segmentada. Ambas usan fronteras acumuladas en microsegundos para evitar deriva de redondeo al concatenar, pista AAC compartida y verificación estricta de 30 FPS, fotogramas, duración, hashes y decodificación. El informe de render identifica la ruta elegida. No supone validación perceptual ni garantía de velocidad en todos los equipos.
 
 Los cambios de versión invalidan firmas del motor para evitar mezclar renderizaciones incompatibles. Los MP4 ya entregados no se sobrescriben; los proyectos pueden recuperarse y volver a renderizar desde sus decisiones editoriales.
+
+## Transcripción y alineación híbrida — 0.6.4-beta.1
+
+ASR local opcional con faster-whisper/CTranslate2 en CPU INT8 (cuatro hilos, un trabajador). El directorio de pesos debe contener exclusivamente los archivos declarados en un manifiesto JSON externo y confiable de forma `{"schema":1,"files":{"model.bin":"<sha256>","config.json":"<sha256>","tokenizer.json":"<sha256>"}}`; incluir todos los demás archivos locales necesarios (.bin/.json/.txt) con sus huellas reales. No generar confianza a partir de pesos de origen desconocido. No hay descarga ni instalación automática.
+
+```sh
+python -m studio doctor --asr-model-dir /modelos/asr --asr-manifest /modelos/asr.sha256.json
+python -m studio transcribe-local maestro.mp3 --asr-model-dir /modelos/asr --asr-manifest /modelos/asr.sha256.json --output transcripcion.json
+python -m studio karaoke-local maestro.mp3 letra.txt --transcript transcripcion.json --checkpoint-dir /privado/cache --output borrador.json --editor editor.html
+# ASR + CTC en el mismo flujo, si ambos están disponibles:
+python -m studio karaoke-local maestro.mp3 letra.txt --asr-model-dir /modelos/asr --asr-manifest /modelos/asr.sha256.json --model-dir /modelos/ctc --output candidato.json
+```
+
+Sin guion, transcribe-local genera palabras candidatas y sus límites, asociados al audio exacto. El reconocimiento de canto no está certificado. Con guion, las coincidencias ambiguas por omisiones/repeticiones quedan sin tiempos ASR; CTC puede aportar su propio candidato. Si ambos coinciden dentro de 150 ms en ambos límites, se preservan los límites observados; discrepancias mayores dejan la palabra sin marca. Los eventos de señal a ±80 ms son únicamente orientativos. No se calculan tiempos por interpolación ni se aprueba una frase automáticamente. El resultado sigue siendo borrador hasta revisión. La recuperación ASR reutiliza el archivo completo validado; no conserva segmentos parciales de una inferencia interrumpida. Las rutas históricas de importación mantienen compatibilidad.
+
+Academy: `academy.caption_delivery` admite `burned` (predeterminado) o `player` (sin subtítulos incrustados; conserva SRT, ASS y WebVTT). El paquete HTML5 permite activar la pista desde el control del video y mostrar/ocultar la transcripción, buscar fragmentos y saltar mediante capítulos o frases con la misma barrera de evaluación. Sólo se resalta una palabra si tiene inicio y fin explícitos. El MP4 independiente no ejecuta interactividad. Los controles requieren navegador compatible; las pruebas de lógica no sustituyen la prueba real.

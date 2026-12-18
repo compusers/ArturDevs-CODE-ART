@@ -26,4 +26,11 @@ assert.equal(saved.caption_mode,"off");assert.equal(saved.segment_seconds,5);ass
 assert.deepEqual(saved.clips,original.clips);assert.deepEqual(saved.audio,original.audio);
 nodes.captions.value="karaoke";nodes.reviewed.checked=false;nodes.config.events.submit({preventDefault(){}});
 assert.match(nodes.status.textContent,/Revisa/);
-console.log(JSON.stringify({passed:true,checks:13,scope:"simulated DOM, no browser layout/interaction certification"}));
+assert.equal(nodes["academy-delivery"].hidden,true);
+nodes.manifest.textContent=JSON.stringify({...original,profile:"academy",academy:{title:"Lección"},caption_mode:"off"});
+const academyContext=vm.createContext(context.document?{document:context.document,Blob:context.Blob,URL:context.URL,setTimeout:context.setTimeout}:{});
+vm.runInContext(body,academyContext);
+assert.equal(nodes["academy-delivery"].hidden,false);
+nodes["caption-delivery"].value="player";nodes.config.events.submit({preventDefault(){}});
+assert.equal(saved.academy.caption_delivery,"player");
+console.log(JSON.stringify({passed:true,checks:16,scope:"simulated DOM, no browser layout/interaction certification"}));

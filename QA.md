@@ -155,3 +155,12 @@ Suite local acumulada: 29/29 pruebas (9 de 0.9.0 y 20 nuevas). Se ejecutaron dos
 - Ruta de una pasada: prueba dual preview con metadatos de rotación, marca y pista común; prueba acotada real de 1 s, Full HD horizontal y vertical, 30 fotogramas cada una, audio PCM idéntico y muestras visuales inspeccionadas. No se generaron nuevos montajes completos ni se pretende medir una aceleración determinada.
 - Sin instalación de dependencias, descarga de pesos, proveedores ni cargos adicionales. La precisión de canto y aceptación estable siguen bloqueadas.
 - Evidencia: `tests/reports/studio-0.6.3-beta.1.json`.
+
+## Studio 0.6.4-beta.1 — transcripción híbrida y Academy
+
+- Regresión completa: 216/216 pruebas Python, 98.404 segundos; 16 nuevas pruebas. La corrida final utiliza código congelado (la corrida inicial durante edición invalidó una firma de recuperación).
+- Coincidencias inequívocas verificadas contra enumeración exhaustiva de secuencias binarias de hasta tres tokens; omisiones repetidas, tildes, conflictos entre backends, huella de audio y eventos acústicos orientativos.
+- ASR: inventario SHA-256 sintético, rechazo de enlace simbólico y archivo adicional, simulación de trabajador, caché recuperada, corrupción reconstruida y timeout con estado paused. El runtime real no está instalado; el CLI devuelve error explícito y no escribe transcripción falsa.
+- Academy: render FFmpeg de prueba en modo player idéntico al modo off por hash de fotogramas decodificados; distinto del modo burned. SRT, ASS, WebVTT y datos de palabras presentes. DOM simulado: 18 verificaciones de lección, 16 de menú y suite karaoke aprobada.
+- Maestro musical autorizado: guía previa reutilizada con 1 069 eventos y 167 palabras sin marcas; no se realizó nueva inferencia neuronal ni render completo.
+- Pendientes: pesos y runtime compatibles, evaluación de precisión, escucha, navegador real, piloto educativo y aceptación estable. Evidencia: `tests/reports/studio-0.6.4-beta.1.json`.

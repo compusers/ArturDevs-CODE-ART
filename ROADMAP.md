@@ -40,9 +40,11 @@ Ejecutar `python tools/release_gate.py`: código 1 mientras haya bloqueos y cód
 | Studio 0.6.1-beta.1 | Alineación revisable, importación local y barrido por palabra | Beta candidata; precisión de canto real y prueba de navegador pendientes |
 | Studio 0.6.2-beta.1 | Alineación fonética local, inferencia por bloques y revisión de candidatos | Beta candidata; inferencia con pesos y precisión de canto pendientes |
 | Studio 0.6.3-beta.1 | Preparación local automática, guía acústica, reloj exacto y render simple de una pasada | Beta candidata; marcas de canto reales y navegador pendientes |
-| Studio 0.6.3+ | Seguimiento de objetos, máscaras móviles, estabilización y mezcla avanzada | Pendiente |
-| Studio 0.7 | Piloto con canción y grabaciones autorizadas, ajuste perceptual | Fuentes y propuesta de reloj verificadas; ajuste perceptual y entrega pendientes |
-| Studio 0.8 | Piloto Academy y contrato de integración LMS | Pendiente |
+| Studio 0.6.4-beta.1 | ASR local verificable, conciliación CTC/ASR, transcripción interactiva y subtítulos opcionales | Beta candidata; inferencia real pendiente |
+| Studio 0.6.5 | Aislamiento vocal offline opcional, comparación ASR/CTC, evaluación de precisión y recuperación por bloques ASR | Recomendado; recursos y corpus de prueba pendientes |
+| Studio 0.6.6 | Línea temporal educativa con escenas, animación 2.5D, marcadores y puntos interactivos | Recomendado |
+| Studio 0.7 | Plantillas didácticas, evaluación ramificada, accesibilidad y progreso local; prueba de navegador y piloto educativo/musical | Pendiente |
+| Studio 0.8 | Exportación LMS (SCORM/xAPI), resultados, versionado de lecciones y QA audiovisual; seguimiento de objetos/máscaras según necesidad | Pendiente |
 | Studio 1.0 | Estabilidad y aceptación real | Bloqueada por gates |
 
 Los hitos iniciales forman un único candidato versionado; no se publican versiones que no hayan sido verificadas. Mantener Direct main sin modificación hasta promoción autorizada. Consultar references/STUDIO.md y studio/acceptance.json.
