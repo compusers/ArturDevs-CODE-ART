@@ -1,5 +1,5 @@
 {
-  "version": "0.5.1-alpha.1",
+  "version": "0.5.2-alpha.1",
   "stable_approved": false,
   "criteria": {
     "regression": {
@@ -73,6 +73,14 @@
     "resilience": {
       "status": "passed",
       "evidence": "36/36 Studio tests; real interruption reused 8 checkpoints including normalized blocks; timeout, pause and retry tests."
+    },
+    "music_reclock": {
+      "status": "passed",
+      "evidence": "Synthetic frame-exact reclock; authorized real audio duration verified against synthetic montage; review/hash and fresh lyrics gates. Real performance edit pending."
+    },
+    "dependency_reuse": {
+      "status": "passed",
+      "evidence": "Verified five reused visual artifacts when master changed without timing change; output audio hash differed."
     }
   }
 }

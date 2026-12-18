@@ -22,6 +22,10 @@ def main():
             s.add_argument("--budget-seconds",type=int)
             s.add_argument("--command-timeout",type=int,default=1800)
             s.add_argument("--attempts",type=int,choices=(1,2,3),default=1)
+    r=sub.add_parser("reclock");r.add_argument("manifest",type=Path)
+    r.add_argument("--assets",type=Path,required=True);r.add_argument("--master",required=True)
+    r.add_argument("--caption-mode",choices=("off","phrase","karaoke"),required=True)
+    r.add_argument("--output",type=Path,required=True)
     d=sub.add_parser("analyze");d.add_argument("file",type=Path)
     a=sub.add_parser("align");a.add_argument("audio",type=Path);a.add_argument("lyrics",type=Path)
     group=a.add_mutually_exclusive_group(required=True);group.add_argument("--transcript",type=Path);group.add_argument("--model-dir",type=Path)
@@ -29,7 +33,15 @@ def main():
     m=sub.add_parser("menu");m.add_argument("manifest",type=Path);m.add_argument("--output",type=Path,required=True)
     args=p.parse_args()
     try:
-        if args.command=="analyze":
+        if args.command=="reclock":
+            from studio.music_clock import reclock
+            from studio.checkpoint import atomic_json
+            draft,result=reclock(load(args.manifest),args.assets,args.master,args.caption_mode)
+            if args.output.exists():raise ValueError("clock draft output already exists")
+            args.output.parent.mkdir(parents=True,exist_ok=True)
+            atomic_json(args.output,draft)
+            result["draft"]=str(args.output)
+        elif args.command=="analyze":
             from studio.analysis import diagnostics
             result=diagnostics(args.file)
         elif args.command=="align":

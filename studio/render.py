@@ -91,7 +91,7 @@ def audio_track(plan,root,work,inventory,out=None):
     return out
 
 def render(plan,root,output,checkpoint_dir=None,*,budget_seconds=None,attempts=1):
-    from studio.checkpoint import Checkpoints,cache_root,signature,lock
+    from studio.checkpoint import Checkpoints,cache_root,signature,lock,digest,engine_fingerprint
     from studio.segments import timeline,render_piece
     from studio.branding import build,position,verify_logo
     from studio.media import verify_audio
@@ -100,7 +100,7 @@ def render(plan,root,output,checkpoint_dir=None,*,budget_seconds=None,attempts=1
     if output.exists(): raise ValueError("output directory must not exist")
     output.parent.mkdir(parents=True,exist_ok=True)
     inventory=preflight(plan,root)
-    cache=cache_root(output,checkpoint_dir); key=signature(plan,inventory,BRAND)
+    cache=cache_root(output,checkpoint_dir); engine=engine_fingerprint(BRAND); key=signature(plan,inventory,BRAND)
     with lock(cache):
         if output.exists():raise ValueError("output directory must not exist")
         ck=Checkpoints(cache,key,budget_seconds,attempts);work=ck.work
@@ -130,12 +130,17 @@ def render(plan,root,output,checkpoint_dir=None,*,budget_seconds=None,attempts=1
                 paths=[]
                 for i,c in enumerate(plan["clips"]):
                     paths.append(normalize_recoverable(ck,c,root,work,name,size,i,
-                                                      plan["segment_frames"],inventory,normalize))
+                                                      plan["segment_frames"],inventory,normalize,engine))
                 done=[]
                 for i,piece in enumerate(pieces):
+                    used=[piece["clip"]] if piece["kind"]=="body" else [piece["clip"]-1,piece["clip"]]
+                    dependency=digest({"engine":engine,"stage":"visual","format":name,"size":size,"piece":piece,
+                        "sources":[ck.state["artifacts"][paths[j].name]["sha256"] for j in used],
+                        "logo":sha256(logo) if logo else None,"position":pos,
+                        "captions":sha256(captions) if captions else None})
                     path,_=ck.get(f"{name}-segment-{i:04}.mp4",
                         lambda p:render_piece(piece,paths,p,work,size,codec,logo,captions,pos),
-                        lambda p:verify(p,size,piece["frames"],False))
+                        lambda p:verify(p,size,piece["frames"],False),dependency=dependency)
                     done.append(path)
                 listed=work/f"join-{name}.txt"
                 # Explicit duration prevents concat's microsecond rounding from accumulating at cuts.
@@ -156,7 +161,7 @@ def render(plan,root,output,checkpoint_dir=None,*,budget_seconds=None,attempts=1
                 from studio.academy import export
                 export(plan["academy"],stage,plan["formats"][0])
             (stage/"render-report.json").write_text(json.dumps({"plan":plan,"sources":inventory,"outputs":reports,
-                    "checkpoint":{"signature":key,"segments_per_format":len(pieces),"reused":ck.reused,"built":ck.built}},indent=2,ensure_ascii=False))
+                    "checkpoint":{"signature":key,"segments_per_format":len(pieces),"reused":ck.reused,"built":ck.built,"dependency_reused":ck.dependency_reused}},indent=2,ensure_ascii=False))
             stage.rename(output)
             ck.completed()
     return reports

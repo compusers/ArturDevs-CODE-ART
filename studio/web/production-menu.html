@@ -14,7 +14,7 @@ header{border-bottom:1px solid #3b3d40;padding-bottom:22px;margin-bottom:26px}h1
 </style>
 </head>
 <body><main>
-<header><h1>CODE ART <span style="color:#eec477">STUDIO</span></h1><p>Configuración del montaje · 0.5.1-alpha.1</p></header>
+<header><h1>CODE ART <span style="color:#eec477">STUDIO</span></h1><p>Configuración del montaje · 0.5.2-alpha.1</p></header>
 <div class="layout"><form id="config">
 <section><h2>Exportación</h2>
 <div class="formats">
@@ -26,6 +26,9 @@ header{border-bottom:1px solid #3b3d40;padding-bottom:22px;margin-bottom:26px}h1
 <label class="check"><input type="checkbox" id="covers">Exportar portadas</label>
 <label for="segment">Duración máxima de cada segmento final (s)</label><input id="segment" type="number" min="1" max="30" step="1" required>
 <p class="hint">Los planos y segmentos verificados se conservan automáticamente; reejecutar el mismo proyecto continúa desde el respaldo local.</p>
+</section>
+<section id="clock-review" hidden><h2>Reloj musical actualizado</h2>
+<p id="clock-summary"></p><label class="check"><input type="checkbox" id="clock-reviewed">Revisé el nuevo montaje y la sincronización de las actuaciones</label>
 </section>
 <section><h2>Letra y subtítulos</h2>
 <label for="captions">Modo</label><select id="captions"><option value="off">Desactivados</option><option value="phrase">Subtítulos por frase</option><option value="karaoke">Karaoke por palabra</option><option value="auto">Conservar temporización de la EDL</option></select>
@@ -67,6 +70,11 @@ el('segment').value=original.segment_seconds||15;el('captions').value=original.c
 el('alignment-file').value=original.lyrics_alignment?.file||'';el('reviewed').checked=original.lyrics_alignment?.reviewed===true;
 el('partial').checked=original.lyrics_alignment?.allow_partial===true;el('watermark').checked=original.watermark!==false;
 el('mark-size').value=style.size||'medium';el('opacity').value=Math.round((style.opacity??.94)*100);el('position').value=style.position||'top-right';el('shadow').checked=style.shadow!==false;
+if(original.music_revision){
+ el('clock-review').hidden=false;
+ el('clock-summary').textContent=(original.music_revision.old_frames/30).toFixed(3)+' s → '+(original.music_revision.target_frames/30).toFixed(3)+' s. Comprueba el ritmo y la sincronía antes de exportar.';
+ el('clock-reviewed').checked=original.music_revision.reviewed===true;
+}
 function update(){
  const mode=el('captions').value, fmt=el('preview-format').value,mark=el('mark'),enabled=el('watermark').checked;
  el('alignment').hidden=mode==='off';el('brand-settings').hidden=!enabled;mark.hidden=!enabled;
@@ -87,6 +95,11 @@ function configuration(){
  next.watermark_style={size:el('mark-size').value,opacity:Number(el('opacity').value)/100,position:el('position').value,shadow:el('shadow').checked};
  const file=el('alignment-file').value.trim();
  if(file)next.lyrics_alignment={file,reviewed:el('reviewed').checked,allow_partial:el('partial').checked};else delete next.lyrics_alignment;
+ if(next.music_revision){
+  next.music_revision.reviewed=el('clock-reviewed').checked;
+  if(!next.music_revision.reviewed)throw new Error('Revisa el nuevo reloj musical antes de exportar.');
+  if(next.caption_mode==='phrase'&&!file&&!next.captions?.length)throw new Error('Añade frases temporizadas del nuevo audio.');
+ }
  if(!next.formats.length)throw new Error('Selecciona al menos un formato.');
  if(!Number.isFinite(next.segment_seconds)||next.segment_seconds<1||next.segment_seconds>30)throw new Error('Duración de segmento fuera de rango.');
  if(next.caption_mode!=='off'&&file&&!next.lyrics_alignment.reviewed)throw new Error('Revisa las marcas de tiempo antes de habilitar la letra.');

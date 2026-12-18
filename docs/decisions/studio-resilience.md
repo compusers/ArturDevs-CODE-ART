@@ -8,3 +8,6 @@ Mantener Python/FFmpeg, EDL schema 1 y rama candidata; evitar servicios remotos 
 
 ## Reversión y criterios
 Revertir commits candidatos secuencialmente; no reusar checkpoints de código anterior si sus huellas difieren. Validar duración, fotogramas, audio, interrupción real, corrupción, reanudación y regresión Direct. El canal beta no constituye estabilidad ni certificación perceptual de canto.
+
+## Reloj y caché
+La nueva pista invalida las marcas observadas anteriores. La propuesta de retiming cuantiza por acumulación y bloquea render hasta revisión; no sustituye una edición semántica ni sincronía de actuaciones. El índice de dependencias privado conserva solo referencias a bytes verificados de una revisión del mismo motor; una modificación de audio sin cambios visuales no debe recodificar video. El montaje que altera duraciones puede obligar a regenerar visuales. El índice se considera una optimización, no una fuente de autoridad.

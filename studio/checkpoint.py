@@ -15,11 +15,14 @@ from studio.media import run
 def digest(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
 
-def signature(plan,inventory,brand):
+def engine_fingerprint(brand):
     # Changes to renderer, configuration, assets or FFmpeg cannot reuse stale pixels.
     engine={p.name:sha256(p) for p in sorted(Path(__file__).parent.glob("*.py"))}
-    return digest({"version":VERSION,"plan":plan,"sources":inventory,"brand":sha256(brand),
-                   "engine":engine,"ffmpeg":run(["ffmpeg","-version"]).decode()})
+    return digest({"version":VERSION,"brand":sha256(brand),"engine":engine,
+                   "ffmpeg":run(["ffmpeg","-version"]).decode()})
+
+def signature(plan,inventory,brand):
+    return digest({"engine":engine_fingerprint(brand),"plan":plan,"sources":inventory})
 
 def atomic_json(path,obj):
     tmp=path.with_name(path.name+"."+uuid.uuid4().hex+".part")
@@ -66,6 +69,8 @@ class Checkpoints:
         self.deadline=time.monotonic()+budget_seconds if budget_seconds else None
         if not 1<=attempts<=3:raise ValueError("attempts outside 1–3")
         self.attempts=attempts
+        from studio.reuse import ReuseIndex
+        self.index=ReuseIndex(root);self.dependency_reused=0
         self.state={"schema":1,"signature":key,"state":"in_progress","artifacts":{}}
         if self.path.exists():
             try:
@@ -77,7 +82,7 @@ class Checkpoints:
 
     def save(self):atomic_json(self.path,self.state)
 
-    def get(self,name,build,validate):
+    def get(self,name,build,validate,dependency=None):
         if not re.fullmatch(r"[A-Za-z0-9_.-]+",name) or name in (".",".."):
             raise ValueError("unsafe checkpoint name")
         path=self.work/name; old=self.state["artifacts"].get(name,{})
@@ -97,20 +102,27 @@ class Checkpoints:
         tmp=path.with_name(path.stem+"."+uuid.uuid4().hex+".part"+path.suffix)
         tmp.unlink(missing_ok=True)
         try:
-            for attempt in range(1,self.attempts+1):
-                try:
-                    build(tmp)
-                    report=validate(tmp)
-                    break
-                except CommandTimeout:
-                    if attempt==self.attempts:raise
-                    tmp.unlink(missing_ok=True)
-                    emit("retry",artifact=name,attempt=attempt+1)
+            report=self.index.lookup(dependency,tmp) if dependency else None
+            reused=report is not None
+            if not reused:
+                for attempt in range(1,self.attempts+1):
+                    try:
+                        build(tmp)
+                        report=validate(tmp)
+                        break
+                    except CommandTimeout:
+                        if attempt==self.attempts:raise
+                        tmp.unlink(missing_ok=True)
+                        emit("retry",artifact=name,attempt=attempt+1)
             if not tmp.is_file() or tmp.stat().st_size<=0:raise ValueError("empty checkpoint")
             os.replace(tmp,path)
             self.state["artifacts"][name]={"sha256":sha256(path),"bytes":path.stat().st_size,"validation":report}
-            self.built+=1;self.state["active"]=None;self.save()
-            emit("artifact_verified",artifact=name,built=self.built,reused=self.reused)
+            if reused:
+                self.reused+=1;self.dependency_reused+=1
+            else:self.built+=1
+            self.state["active"]=None;self.save()
+            if dependency:self.index.remember(dependency,self.key,name,self.state["artifacts"][name])
+            emit("artifact_verified",artifact=name,built=self.built,reused=self.reused,dependency_reused=self.dependency_reused)
             print(f"Studio: guardado {name}",file=sys.stderr,flush=True)
             return path,report
         except BaseException as exc:

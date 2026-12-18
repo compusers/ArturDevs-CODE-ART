@@ -7,11 +7,15 @@ def eligible(clip, source):
             and not clip["overlays"] and source.get("fps") == source.get("nominal_fps") == "30/1"
             and abs(clip["in"]*FPS-round(clip["in"]*FPS)) < .0001)
 
-def normalize_recoverable(ck, clip, root, work, name, size, index, limit, inventory, normalize):
+def normalize_recoverable(ck, clip, root, work, name, size, index, limit, inventory, normalize,engine):
+    from studio.checkpoint import digest
+    source_names=[clip["file"]]+([clip["lut"]] if clip["lut"] else [])+[o["file"] for o in clip["overlays"]]
+    dep=digest({"engine":engine,"stage":"normalize","clip":clip,"size":size,"format":name,
+                "sources":{k:inventory[k] for k in source_names},"chunk":limit})
     prefix = f"{name}-source-{index:03}"
     if clip["frames"] <= limit or not eligible(clip, inventory[clip["file"]]):
         return ck.get(prefix+".mp4", lambda p: normalize(clip,root,work,name,size,index,p),
-                      lambda p: verify(p,size,clip["frames"],False))[0]
+                      lambda p: verify(p,size,clip["frames"],False),dependency=dep)[0]
     parts = []
     for start in range(0, clip["frames"], limit):
         count = min(limit,clip["frames"]-start)
@@ -19,10 +23,10 @@ def normalize_recoverable(ck, clip, root, work, name, size, index, limit, invent
         part["out"] = part["in"]+count/FPS
         path,_ = ck.get(f"{prefix}-part-{start:06}.mp4",
                         lambda p: normalize(part,root,work,name,size,index,p),
-                        lambda p: verify(p,size,count,False))
+                        lambda p: verify(p,size,count,False),dependency=digest({"parent":dep,"start":start,"count":count}))
         parts.append((path,count))
     def join(dest):
         listing=work/(prefix+".txt")
         listing.write_text("".join(f"file '{p.name}'\nduration {n/FPS:.9f}\n" for p,n in parts),encoding="utf-8")
         ff("-f","concat","-safe","1","-i",listing,"-map","0:v:0","-c","copy",dest,cwd=work)
-    return ck.get(prefix+".mp4",join,lambda p:verify(p,size,clip["frames"],False))[0]
+    return ck.get(prefix+".mp4",join,lambda p:verify(p,size,clip["frames"],False),dependency=dep)[0]

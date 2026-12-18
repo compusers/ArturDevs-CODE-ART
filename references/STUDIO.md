@@ -1,4 +1,4 @@
-# CODE ART STUDIO — 0.5.1-alpha.1
+# CODE ART STUDIO — 0.5.2-alpha.1
 
 Modalidad candidata de edición y posproducción híbrida. Direct conserva su contrato, versión y gates. STUDIO trabaja sobre material nuevo aportado o autorizado para el proyecto; no obliga a generar ilustraciones ni reemplazar personas grabadas. El motor no adquiere derechos de uso ni verifica identidades.
 
@@ -103,3 +103,15 @@ python -m studio render proyecto.json --assets assets --output output --budget-s
 ```
 
 El código 75 indica pausa deliberada, no fallo. Reejecutar con los mismos archivos y directorios; los artefactos verificados se conservan. El presupuesto se revisa entre artefactos; un comando en curso puede completar o llegar a su timeout. stdout contiene JSON; stderr emite `STUDIO_EVENT` con actividad, tiempos, artefactos y progreso FFmpeg cuando esté disponible. Los errores de validación no se reintentan. SIGTERM y Ctrl+C cierran el subproceso y dejan el último checkpoint confirmado. La normalización se divide cuando la fuente declara 30 FPS y el corte está alineado, sin velocidad modificada, fade, estabilización ni overlays; otras tomas mantienen normalización por toma para preservar semántica. La detección de CFR por metadatos no sustituye revisar continuidad de fuentes VFR.
+
+## Sustitución de audio maestro (0.5.2)
+
+```sh
+python -m studio reclock proyecto.json --assets assets --master nuevo.mp3 --caption-mode karaoke --output borrador.json
+python -m studio align assets/nuevo.mp3 letra.txt --transcript palabras.json --output assets/alignment.json
+python -m studio menu borrador.json --output revision.html
+```
+
+El nuevo reloj redondea duración al fotograma más próximo (30 FPS); conserva intervalos fuente y asigna duraciones por proporción, manteniendo las transiciones. Esta propuesta cambia la velocidad visual (0.5–2), no cambia la velocidad ni procesa el audio maestro. Si esos límites no permiten el reloj, seleccionar tomas adicionales o revisar el montaje. No garantiza sincronía labial entre actuaciones diferentes. La EDL se marca no revisada y elimina tiempos anteriores; requiere revisión explícita del nuevo montaje y nuevas marcas del audio exacto para frase/karaoke. No repartir letra uniformemente ni simular ASR. Si se omiten subtítulos, seleccionar off expresamente.
+
+Usar el mismo `--checkpoint-dir` privado para distintas revisiones del proyecto. El índice de dependencias referencia artefactos con huella de motor, fuentes, configuración de cada etapa, reloj visual, subtítulos y marca. Un cambio exclusivamente musical con reloj y subtítulos idénticos reutiliza los visuales verificados y reconstruye la pista y mux; cambiar el reloj invalida los cortes afectados. Cada reutilización comprueba tamaño y SHA-256. No compartir el caché entre proyectos ni confiar en índices de procedencia desconocida.

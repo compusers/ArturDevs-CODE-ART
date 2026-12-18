@@ -1,0 +1,21 @@
+{
+  "version": "0.5.2-alpha.1",
+  "test_command": "python -m unittest discover -s tests -p test_studio_music_clock.py -v",
+  "passed": 3,
+  "failed": 0,
+  "seconds": 4.82,
+  "dependency_reuse": 5,
+  "menu_dom_checks": 13,
+  "real_audio_clock_preflight": {
+    "passed": true,
+    "visual_source": "synthetic",
+    "real_performance_review": false,
+    "karaoke_alignment": false
+  },
+  "pending": [
+    "full real music pilot",
+    "observed sung word timing",
+    "real browser",
+    "full accumulated suite"
+  ]
+}

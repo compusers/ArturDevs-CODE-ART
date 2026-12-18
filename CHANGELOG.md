@@ -1,3 +1,7 @@
+# Studio 0.5.2-alpha.1
+
+- Reconstrucción del reloj cuantizada a fotogramas con proporciones de clips, conservación del maestro nuevo, borrado de cues obsoletos y revisión explícita del montaje. Caché por dependencias y hashes validada al sustituir exclusivamente el audio.
+
 # Studio 0.5.1-alpha.1
 
 - Ejecución acotada con actividad estructurada, timeout y reintentos exclusivos de timeout; pausa reanudable entre artefactos. Normalización recuperable para cortes 30 FPS elegibles; conserva el método original para efectos dependientes del tiempo.

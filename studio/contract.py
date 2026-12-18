@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-VERSION = "0.5.1-alpha.1"
+VERSION = "0.5.2-alpha.1"
 FORMATS = {"horizontal": (1920, 1080), "vertical": (1080, 1920), "square": (1080, 1080)}
 PROFILES = ("music", "academy", "commercial", "documentary", "real-estate", "social")
 COLORS = ("natural", "teal-orange", "golden", "noir", "vintage", "cyberpunk", "dark", "cold", "dreamy")
@@ -143,7 +143,7 @@ def clip(item, root):
 
 
 def resolve(obj, root):
-    fields(obj, ("schema","profile","formats","quality","clips","audio","captions","caption_mode","lyrics_alignment","watermark","watermark_style","segment_seconds","covers","academy"), ("schema","profile","clips"))
+    fields(obj, ("schema","profile","formats","quality","clips","audio","captions","caption_mode","lyrics_alignment","watermark","watermark_style","segment_seconds","covers","academy","music_revision"), ("schema","profile","clips"))
     if obj["schema"] != 1 or type(obj["schema"]) is not int or obj["profile"] not in PROFILES:
         raise ValueError("unsupported schema/profile")
     if not isinstance(obj["clips"],list) or not 1 <= len(obj["clips"]) <= MAX_CLIPS:
@@ -183,6 +183,9 @@ def resolve(obj, root):
     result = {"schema":1,"profile":obj["profile"],"formats":fmts,"quality":quality,"clips":clips,"audio":audio,
               "frames":total,"fps":FPS,"duration":total/FPS,"captions":cues(obj.get("captions",[]),total/FPS) if obj.get("caption_mode")!="off" else [],
               "watermark":boolean(obj.get("watermark",True)),"covers":boolean(obj.get("covers",True))}
+    if "music_revision" in obj:
+        from studio.music_clock import validate_revision
+        result["music_revision"]=validate_revision(obj["music_revision"],root,audio,total)
     # Compatible default: legacy timed words keep karaoke, plain cues stay plain.
     # Explicit karaoke never manufactures timings, and off disables burn-in/sidecars.
     mode=obj.get("caption_mode","auto")
@@ -203,6 +206,7 @@ def resolve(obj, root):
         result["captions"]=approved_cues(p,Path(root)/audio["file"],total/FPS,allow)
         result["lyrics_alignment"]={"file":str(p.relative_to(Path(root).resolve())),"reviewed":True,"allow_partial":allow}
     if mode=="phrase":
+        if "music_revision" in result and not result["captions"]:raise ValueError("fresh phrase cues required after music reclock")
         for cue in result["captions"]:cue.pop("words",None)
     elif mode=="karaoke" and (not result["captions"] or any(not c.get("words") for c in result["captions"])):
         raise ValueError("karaoke requires reviewed word timings for every visible cue")
