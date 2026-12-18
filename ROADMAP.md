@@ -35,7 +35,7 @@ Ejecutar `python tools/release_gate.py`: código 1 mientras haya bloqueos y cód
 | Studio 0.5.0-alpha.1 | Render segmentado, recuperación, alineación a tiempos observados, karaoke opcional y marca visible | Candidato; piloto musical y navegador pendientes |
 | Studio 0.5.1-alpha.1 | Resiliencia, actividad, timeout, pausa y normalización elegible por bloques | Candidato |
 | Studio 0.5.2-alpha.1 | Reloj musical y reutilización por dependencia | Candidato |
-| Studio 0.5.3-alpha.1 | Gestión de producción y transferencia privada | Pendiente |
+| Studio 0.5.3-alpha.1 | Gestión de producción y transferencia privada | Candidato |
 | Studio 0.6.0-beta.1 | Validación integral y gates | Pendiente |
 | Studio 0.6 | Seguimiento de objetos, máscaras móviles, estabilización y mezcla avanzada | Pendiente |
 | Studio 0.7 | Piloto con canción y grabaciones autorizadas, ajuste perceptual | Pendiente del material |

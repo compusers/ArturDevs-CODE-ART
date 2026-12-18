@@ -1,6 +1,6 @@
 {
   "name": "CODE ART STUDIO",
-  "version": "0.5.2-alpha.1",
+  "version": "0.5.3-alpha.1",
   "channel": "alpha",
   "base_direct": "1.0.0-rc.2",
   "stable_approved": false,
@@ -33,6 +33,10 @@
     "normalization-chunks",
     "music-reclock",
     "review-gate",
-    "dependency-reuse"
+    "dependency-reuse",
+    "project-lifecycle",
+    "portable-checkpoint-bundles",
+    "partial-delivery",
+    "status-monitor"
   ]
 }

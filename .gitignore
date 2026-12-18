@@ -15,3 +15,7 @@ node_modules/
 # Render cache: private production data and partial files
 *.studio-work/
 *.part.mp4
+
+# Private portable Studio projects and bundles
+/studio-projects/
+*.studio-bundle.zip

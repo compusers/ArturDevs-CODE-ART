@@ -1,5 +1,5 @@
 {
-  "version": "0.5.2-alpha.1",
+  "version": "0.5.3-alpha.1",
   "stable_approved": false,
   "criteria": {
     "regression": {
@@ -81,6 +81,18 @@
     "dependency_reuse": {
       "status": "passed",
       "evidence": "Verified five reused visual artifacts when master changed without timing change; output audio hash differed."
+    },
+    "portable_recovery": {
+      "status": "passed",
+      "evidence": "Restored a full ZIP and a checkpoint-only ZIP into separate directories; original project deleted; nine verified artifacts reused and horizontal MP4 matched hash. Tampered source and archive traversal rejected."
+    },
+    "cross_chat_host": {
+      "status": "pending",
+      "evidence": "Durable Library handoff requires host integration; local archive restore verified."
+    },
+    "partial_delivery": {
+      "status": "passed",
+      "evidence": "Exported verified horizontal format before vertical completed; complete idempotent publication afterwards."
     }
   }
 }

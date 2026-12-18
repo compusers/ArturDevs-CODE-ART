@@ -1,0 +1,21 @@
+{
+  "version": "0.5.3-alpha.1",
+  "test_command": "python -m unittest discover -s tests -p test_studio_project.py -v",
+  "passed": 2,
+  "failed": 0,
+  "seconds": 6.324,
+  "portable_recovery": {
+    "original_deleted": true,
+    "full_and_checkpoint_bundle": true,
+    "checkpoints_reused": 9,
+    "partial_mp4_sha_equal": true,
+    "mismatched_asset_rejected": true,
+    "traversal_rejected": true
+  },
+  "pending": [
+    "durable Library handoff in independent chat",
+    "full suite",
+    "real song review and observed word timing",
+    "real browser"
+  ]
+}

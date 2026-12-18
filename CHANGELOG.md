@@ -1,3 +1,7 @@
+# Studio 0.5.3-alpha.1
+
+- Gestor de proyectos privados, respaldo portable completo o solo checkpoints, restauración con hashes, publicación parcial por formato validado, ejecución idempotente y estado exportable HTML. El anfitrión conserva el ZIP fuera del entorno efímero.
+
 # Studio 0.5.2-alpha.1
 
 - Reconstrucción del reloj cuantizada a fotogramas con proporciones de clips, conservación del maestro nuevo, borrado de cues obsoletos y revisión explícita del montaje. Caché por dependencias y hashes validada al sustituir exclusivamente el audio.

@@ -135,7 +135,7 @@ class Checkpoints:
     def completed(self):
         self.state.update(state="complete",active=None);self.state.pop("error",None);self.save()
 
-def status(root,key):
+def status(root,key,verify_bytes=True):
     path=Path(root)/key/"state.json"
     if not path.is_file():return {"signature":key,"state":"not_started","artifacts":0,"valid":0}
     try:
@@ -148,6 +148,6 @@ def status(root,key):
         if not re.fullmatch(r"[A-Za-z0-9_.-]+",name) or name in (".",".."):continue
         p=path.parent/name
         if not isinstance(record,dict):continue
-        if p.is_file() and not p.is_symlink() and p.stat().st_size==record.get("bytes") and sha256(p)==record.get("sha256"):
+        if p.is_file() and not p.is_symlink() and p.stat().st_size==record.get("bytes") and (not verify_bytes or sha256(p)==record.get("sha256")):
             valid+=1
-    return {"signature":key,"state":state["state"],"artifacts":len(items),"valid":valid,"active":state.get("active"),"error":state.get("error"),"timeline_segments":len(state.get("timeline",[]))}
+    return {"signature":key,"state":state["state"],"artifacts":len(items),"valid":valid,"active":state.get("active"),"error":state.get("error"),"timeline_segments":len(state.get("timeline",[])),"byte_verification":verify_bytes}

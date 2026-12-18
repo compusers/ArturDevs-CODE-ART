@@ -31,9 +31,46 @@ def main():
     group=a.add_mutually_exclusive_group(required=True);group.add_argument("--transcript",type=Path);group.add_argument("--model-dir",type=Path)
     a.add_argument("--language",default="es");a.add_argument("--output",type=Path,required=True)
     m=sub.add_parser("menu");m.add_argument("manifest",type=Path);m.add_argument("--output",type=Path,required=True)
+    for name in ("project-init","project-revise","project-run","project-status","project-pack","project-restore","project-export"):
+        cmd=sub.add_parser(name);cmd.add_argument("--project",type=Path,required=True)
+        if name in ("project-init","project-revise"):cmd.add_argument("manifest",type=Path)
+        if name in ("project-init","project-restore"):cmd.add_argument("--assets",type=Path,required=name=="project-init")
+        if name in ("project-pack","project-export"):cmd.add_argument("--output",type=Path,required=True)
+        if name=="project-pack":cmd.add_argument("--mode",choices=("full","checkpoints"),default="full")
+        if name=="project-restore":cmd.add_argument("bundle",type=Path)
+        if name=="project-status":
+            cmd.add_argument("--verify",action="store_true");cmd.add_argument("--html",type=Path)
+        if name=="project-run":
+            cmd.add_argument("--budget-seconds",type=int);cmd.add_argument("--command-timeout",type=int,default=1800)
+            cmd.add_argument("--attempts",type=int,choices=(1,2,3),default=1)
     args=p.parse_args()
     try:
-        if args.command=="reclock":
+        if args.command.startswith("project-"):
+            from studio import project
+            if args.command=="project-init":result=project.initialize(args.manifest,args.assets,args.project)
+            elif args.command=="project-revise":result=project.revise(args.project,args.manifest)
+            elif args.command=="project-status":
+                result=project.project_status(args.project,args.verify)
+                if args.html:
+                    from studio.monitor import write_snapshot
+                    write_snapshot(result,args.html)
+            elif args.command=="project-pack":
+                from studio.bundle import pack
+                result=pack(args.project,args.output,args.mode)
+            elif args.command=="project-restore":
+                from studio.bundle import restore
+                result=restore(args.bundle,args.project,args.assets)
+            elif args.command=="project-export":result=project.export_verified(args.project,args.output)
+            else:
+                from studio.execution import policy,RenderPaused
+                if args.budget_seconds is not None and not 1<=args.budget_seconds<=86400:
+                    raise ValueError("budget seconds outside 1–86400")
+                try:
+                    with policy(args.command_timeout):
+                        result=project.run_project(args.project,budget_seconds=args.budget_seconds,attempts=args.attempts)
+                except RenderPaused as exc:
+                    print(json.dumps({"state":"paused","message":str(exc)}));return 75
+        elif args.command=="reclock":
             from studio.music_clock import reclock
             from studio.checkpoint import atomic_json
             draft,result=reclock(load(args.manifest),args.assets,args.master,args.caption_mode)

@@ -1,4 +1,4 @@
-# CODE ART STUDIO — 0.5.2-alpha.1
+# CODE ART STUDIO — 0.5.3-alpha.1
 
 Modalidad candidata de edición y posproducción híbrida. Direct conserva su contrato, versión y gates. STUDIO trabaja sobre material nuevo aportado o autorizado para el proyecto; no obliga a generar ilustraciones ni reemplazar personas grabadas. El motor no adquiere derechos de uso ni verifica identidades.
 
@@ -115,3 +115,25 @@ python -m studio menu borrador.json --output revision.html
 El nuevo reloj redondea duración al fotograma más próximo (30 FPS); conserva intervalos fuente y asigna duraciones por proporción, manteniendo las transiciones. Esta propuesta cambia la velocidad visual (0.5–2), no cambia la velocidad ni procesa el audio maestro. Si esos límites no permiten el reloj, seleccionar tomas adicionales o revisar el montaje. No garantiza sincronía labial entre actuaciones diferentes. La EDL se marca no revisada y elimina tiempos anteriores; requiere revisión explícita del nuevo montaje y nuevas marcas del audio exacto para frase/karaoke. No repartir letra uniformemente ni simular ASR. Si se omiten subtítulos, seleccionar off expresamente.
 
 Usar el mismo `--checkpoint-dir` privado para distintas revisiones del proyecto. El índice de dependencias referencia artefactos con huella de motor, fuentes, configuración de cada etapa, reloj visual, subtítulos y marca. Un cambio exclusivamente musical con reloj y subtítulos idénticos reutiliza los visuales verificados y reconstruye la pista y mux; cambiar el reloj invalida los cortes afectados. Cada reutilización comprueba tamaño y SHA-256. No compartir el caché entre proyectos ni confiar en índices de procedencia desconocida.
+
+## Gestor de producción privada (0.5.3)
+
+```sh
+python -m studio project-init proyecto.json --assets assets --project /ruta/privada/proyecto
+python -m studio project-run --project /ruta/privada/proyecto --budget-seconds 90 --command-timeout 120 --attempts 2
+python -m studio project-status --project /ruta/privada/proyecto --verify --html estado.html
+python -m studio project-export --project /ruta/privada/proyecto --output parcial
+python -m studio project-pack --project /ruta/privada/proyecto --mode full --output respaldo.zip
+python -m studio project-restore respaldo.zip --project /ruta/privada/restaurado
+python -m studio project-run --project /ruta/privada/restaurado --budget-seconds 90
+```
+
+`project-init` importa únicamente activos referenciados, acepta borradores que aún requieren revisión antes de render. Para una nueva EDL, incorporar las nuevas fuentes al directorio privado `assets` y usar `project-revise nueva.json --project RUTA`. Cada resultado se publica en `deliveries/<firma>`; reejecución de una entrega intacta verifica sus hashes y no la sobrescribe. `project-export` genera un directorio parcial nuevo con formatos ya decodificados, incluso si no se completaron los restantes. `project-status` muestra instantánea de diario y actividad; sin `--verify` solo comprueba presencia/tamaño; el HTML no ejecuta procesos ni es un monitor en vivo.
+
+El ZIP `full` contiene EDL, fuentes referenciadas, diario y checkpoints verificados; las entregas finales se regeneran desde checkpoints. El modo `checkpoints` no incluye fuentes y exige `--assets RUTA` al restaurar; compara hashes y rechaza diferencias. El restaurador verifica rutas, inventario, tamaños, presupuesto de disco y SHA-256, sin ejecutar archivos. No migrar cache a otro motor/FFmpeg sin nueva huella. El ZIP no cifra datos: conservarlo únicamente en almacenamiento privado autorizado.
+
+### Contrato del anfitrión conversacional
+1. Seleccionar rama candidata y recuperar revisión y proyecto existentes por nombre/ID exacto antes de considerar crear otro. No repetir menús confirmados.
+2. Ejecutar lotes con presupuesto ajustado al tiempo del entorno y comprobar los estados. Tras pausa o formato verificado, crear un ZIP privado con el mismo identificador de proyecto y revisión; guardar en almacenamiento durable autorizado (por ejemplo, Biblioteca mediante su conector) y verificar guardado, tamaño, hash e ID. Mantener fuentes originales; nunca subirlas a GitHub.
+3. Si el entorno termina, recuperar ese ZIP por ID y los activos originales si se usó modo checkpoints. Restaurar en directorio privado nuevo, verificar bytes y reanudar. No regenerar recursos por un fallo de transferencia.
+4. Si el conector de almacenamiento no está disponible o el ZIP excede la cuota, detener con estado explícito y facilitar el checkpoint local; no prometer continuidad entre conversaciones. El CLI no sincroniza Library por sí mismo ni ejecuta trabajos tras finalizar el chat.
