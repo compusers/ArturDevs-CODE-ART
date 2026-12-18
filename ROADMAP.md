@@ -32,7 +32,8 @@ Ejecutar `python tools/release_gate.py`: código 1 mientras haya bloqueos y cód
 | Studio 0.2 | Presets color, LUT, corrección, transiciones, overlays y desenfoque manual | Laboratorio implementado |
 | Studio 0.3 | Audio maestro, audio fuente, candidatos de onsets/escenas/silencio, subtítulos y karaoke con tiempos aportados | Implementación inicial |
 | Studio 0.4-alpha.1 | Reproductor Academy, capítulos y cuestionarios, salidas y QA | Candidato; navegador pendiente |
-| Studio 0.5 | Beat tracking y alineación real de letra, edición semántica, highlights y multicámara | Pendiente |
+| Studio 0.5.0-alpha.1 | Render segmentado, recuperación, alineación a tiempos observados, karaoke opcional y marca visible | Candidato; piloto musical y navegador pendientes |
+| Studio 0.5.1+ | Beat tracking fiable, ASR cantado validado, edición semántica, highlights y multicámara | Pendiente |
 | Studio 0.6 | Seguimiento de objetos, máscaras móviles, estabilización y mezcla avanzada | Pendiente |
 | Studio 0.7 | Piloto con canción y grabaciones autorizadas, ajuste perceptual | Pendiente del material |
 | Studio 0.8 | Piloto Academy y contrato de integración LMS | Pendiente |

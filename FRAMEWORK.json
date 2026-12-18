@@ -19,5 +19,13 @@
     "independent activation, menu/approval recovery and artifact retrieval",
     "maintainer stable acceptance"
   ],
-  "stable_approved": false
+  "stable_approved": false,
+  "studio": {
+    "version": "0.5.0-alpha.1",
+    "base": "177b8cc850432d3b67c5c234cdfa9a571a8df302",
+    "branch": "studio/pilot",
+    "decision": "docs/decisions/studio-005-recovery.md",
+    "evidence": "tests/reports/studio-0.5.0-alpha.1.json",
+    "stable_approved": false
+  }
 }

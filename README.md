@@ -1,7 +1,7 @@
 # ArturDevs CODE ART Direct
 
 ## CODE ART STUDIO — modalidad candidata
-Para solicitudes de edición o posproducción sobre grabaciones aportadas activar [STUDIO](references/STUDIO.md) antes de aplicar el flujo Direct. Usar su EDL y módulos locales; no sustituir grabaciones por ilustraciones ni exigir reparto generado. Studio y Direct conservan contratos separados; las reglas de integridad, costos, revisión y marca siguen aplicando. Versión Studio 0.4.0-alpha.1, no estable.
+Para solicitudes de edición o posproducción sobre grabaciones aportadas activar [STUDIO](references/STUDIO.md) antes de aplicar el flujo Direct. Usar su EDL y módulos locales; no sustituir grabaciones por ilustraciones ni exigir reparto generado. Studio y Direct conservan contratos separados; las reglas de integridad, costos, revisión y marca siguen aplicando. Versión Studio 0.5.0-alpha.1, no estable.
 
 
 **Una instrucción, configuración adaptativa, ilustraciones originales y video.**
@@ -50,3 +50,7 @@ Aplicar [references/SEAMLESS-LOOP.md](references/SEAMLESS-LOOP.md) desde el guio
 ## Candidato 1.0.0-rc.2
 
 La matriz [release/acceptance.json](release/acceptance.json) y el comando `python tools/release_gate.py` mantienen bloqueada la promoción estable mientras existan criterios pendientes. El código comprueba estado y presencia de evidencia, no certifica autenticidad ni reemplaza revisión humana. La evidencia sintética Full HD de 0.9.5 no sustituye una producción narrada integral.
+
+## Studio 0.5 — producción musical y recuperación
+
+En la rama candidata `studio/pilot`, el render conserva fuentes normalizadas, audio común, segmentos finales y salidas verificadas mediante checkpoints SHA-256. Repetir el mismo comando después de una interrupción. `python -m studio menu` exporta un menú HTML local para configurar subtítulos, karaoke, marca y segmentos. `python -m studio align` alinea letra a palabras observadas en una transcripción temporizada; el ASR offline es opcional y no se instala automáticamente. Consultar [STUDIO](references/STUDIO.md). Direct main conserva su versión.

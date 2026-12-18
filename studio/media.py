@@ -66,6 +66,9 @@ def preflight(plan,root):
         if abs(d-plan["duration"])>0.06:
             raise ValueError(f"master audio/timeline mismatch: {d:.3f}s vs {plan['duration']:.3f}s")
         inventory[name]={"sha256":sha256(p),"duration":d,"audio":True}
+    if plan.get("lyrics_alignment"):
+        name=plan["lyrics_alignment"]["file"]
+        inventory[name]={"sha256":sha256(source(root,name,(".json",))),"kind":"lyric_alignment"}
     return inventory
 
 def verify(path, size, count, audio):
@@ -85,3 +88,10 @@ def verify(path, size, count, audio):
     ff("-xerror","-i",path,"-map","0:v:0","-map","0:a:0?","-f","null","-")
     pcm=ff("-i",path,"-map","0:a:0","-f","hash","-hash","sha256","-") if a else b""
     return {"frames":count,"size":size,"duration":expected,"sha256":sha256(path),"audio_hash":pcm.decode().strip(),"decoded":True}
+
+def verify_audio(path,count):
+    m=probe(path); a=stream(m,"audio")
+    if not a or a["codec_name"]!="aac" or stream(m,"video") or abs(duration(m,"audio")-count/FPS)>.05:
+        raise ValueError("audio checkpoint mismatch")
+    ff("-xerror","-i",path,"-map","0:a:0","-f","null","-")
+    return {"duration":duration(m,"audio"),"sha256":sha256(path)}

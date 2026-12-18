@@ -1,3 +1,11 @@
+# Studio 0.5.0-alpha.1 — recuperación y letra musical
+
+- Checkpoints persistentes por toma, segmento, audio común y salida validada; huella de fuentes/motor, escritura atómica, candado y comando status. Reanudación tras cierre sin volver a evaluar bytes intactos.
+- Composición por intervalos de fotogramas y transiciones entre pares; reloj absoluto de subtítulos y normalización de rango de color.
+- Alineación de letra a transcripción con tiempo por palabra y adaptador ASR local opcional (sin proveedor ni descarga); informe de faltantes, revisión antes de quemar karaoke.
+- Menú HTML con apagado, frase, karaoke, tamaño, posición, opacidad y contraste de marca. Compatibilidad EDL schema 1.
+- Gates candidatos mantienen pendiente la validación perceptual de una canción real y navegador. No promoción de Direct ni canal estable.
+
 # Changelog
 
 ## 1.0.0-rc.2 — Configuración adaptativa

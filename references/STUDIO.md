@@ -1,4 +1,4 @@
-# CODE ART STUDIO — 0.4.0-alpha.1
+# CODE ART STUDIO — 0.5.0-alpha.1
 
 Modalidad candidata de edición y posproducción híbrida. Direct conserva su contrato, versión y gates. STUDIO trabaja sobre material nuevo aportado o autorizado para el proyecto; no obliga a generar ilustraciones ni reemplazar personas grabadas. El motor no adquiere derechos de uso ni verifica identidades.
 
@@ -14,11 +14,11 @@ Conservar una configuración privada y única por proyecto. Resolver decisiones 
 - Formatos 16:9, 9:16, 1:1; preview o Full HD; objetivo musical con canción completa.
 - Color e intensidad, ajustes manuales, LUT opcional, reencuadres por formato.
 - Efectos de transición, velocidad, viñeta, estabilización básica, overlays PNG y regiones de desenfoque manuales.
-- Audio maestro original, audio de tomas procesado o silencio; subtítulos por frase o karaoke con tiempos verificados.
-- Marca de agua, fotogramas de portada exportables y, para cursos, lección HTML5.
+- Audio maestro original, audio de tomas procesado o silencio; menú de subtítulos desactivados, por frase, karaoke o automático (conserva EDL). Cuando haya letra y audio, intentar alineación con transcripción temporizada disponible o ASR local explícito; si no hay tiempos fiables, no habilitar karaoke automáticamente.
+- Marca de agua independiente: activación, tamaño, opacidad, posición y sombra; fotogramas de portada y lección HTML5 para cursos.
 - Modalidad directa o revisión previa. No inferir aprobación ni autorización de gasto.
 
-El coordinador conversacional convierte el brief resuelto en una lista de decisiones de edición (EDL); el CLI no interpreta conversaciones ni instala una interfaz dentro de ChatGPT. No duplicar el coordinador Direct. Al usar análisis de audio o video, distinguir candidatos heurísticos de marcas verificadas. No presentar alineación automática, selección semántica o tracking como resultados existentes.
+El coordinador conversacional convierte el brief resuelto en una lista de decisiones de edición (EDL); el CLI no interpreta conversaciones ni instala una interfaz dentro de ChatGPT. No duplicar el coordinador Direct. Al usar análisis de audio o video, distinguir candidatos heurísticos de marcas verificadas. No presentar alineación no revisada, selección semántica o tracking como resultados verificados.
 
 ## Requisitos y uso local
 
@@ -33,7 +33,7 @@ python -m studio render examples/studio-music.json --assets assets-project --out
 python -m unittest discover -s tests -v
 ```
 
-Los nombres de ejemplo requieren reemplazar o aportar los archivos indicados; no son material real. La carpeta de salida debe ser inexistente. El render utiliza un directorio temporal, verifica fuentes, relojes, formato, pistas y decodificación, y publica la carpeta final solo al completar todas las salidas. El informe incluye EDL resuelta, hashes de fuentes y salida, fotogramas, formato y hash PCM. No equivale a aprobación perceptual. Conservar archivos originales privados; no versionar recursos audiovisuales de clientes ni informes que contengan sus letras o nombres.
+Los nombres de ejemplo requieren reemplazar o aportar los archivos indicados; no son material real. La carpeta de salida debe ser inexistente. El render utiliza un directorio de checkpoints persistente (ver recuperación), verifica fuentes, relojes, formato, pistas y decodificación, y publica la carpeta final solo al completar todas las salidas. El informe incluye EDL resuelta, hashes de fuentes y salida, fotogramas, formato y hash PCM. No equivale a aprobación perceptual. Conservar archivos originales privados; no versionar recursos audiovisuales de clientes ni informes que contengan sus letras o nombres.
 
 ## Contrato schema 1
 
@@ -41,8 +41,8 @@ Los nombres de ejemplo requieren reemplazar o aportar los archivos indicados; no
 - clips: file relativo a assets, in/out en segundos de la fuente, speed 0.5–2, color/intensity 0–1, adjust brightness/contrast/saturation/gamma, focus por formato [x,y] 0–1, transition en segundos desde el clip previo, transition_kind fade/wipeleft/wiperight/slideleft/dissolve, vignette, stabilize, gain, fade en segundos. Reencuadre mediante crop sin estirar, posición manual revisable. No habilitar enfoque inteligente por defecto.
 - lut: ruta .cube dentro de assets; aplicación a intensidad completa separada del preset. overlays: hasta cuatro PNG por clip con file, start/end en segundos relativos al clip editado, width como fracción del ancho, x/y normalizados. blur: regiones estáticas por formato [x,y,w,h] normalizados. No sustituye seguimiento de privacidad; revisar escena a escena, preferir ocultamiento opaco si el riesgo lo exige.
 - audio.mode master: archivo MP3/WAV/M4A/AAC/FLAC/OGG con duración equivalente al reloj ±60 ms por padding; no normaliza, no cambia velocidad ni añade SFX. AAC a 48 kHz estéreo con una codificación compartida. Source: conservar audio de tomas, crossfade conforme al video, silencio si una toma no tiene audio, gain/denoise/normalize opcionales. La normalización es de una pasada y no certifica sonoridad de entrega. Silent: no pista.
-- captions: grupos start/end/text sin solapamientos. Para karaoke agregar words: lista time/text coherente y ordenada con la frase, comenzando en start. Se admiten tiempos comprobados, no se deducen de la letra. Se generan SRT y ASS adaptado a cada salida.
-- watermark y covers booleanos; la marca oficial se superpone si está activa; covers extrae primer fotograma real como imagen separada, no genera teaser independiente. No exigir apertura negra ni afirmar portada editorial creada.
+- captions: grupos start/end/text sin solapamientos. Para karaoke agregar words: lista time/text coherente y ordenada con la frase, comenzando en start. caption_mode: auto (compatible con EDL anteriores), off (suprime render y sidecars), phrase (descarta marcas por palabra), karaoke (exige tiempos por palabra). lyrics_alignment: {file,reviewed,allow_partial}; solo con audio maestro, sin duplicar captions manuales. Se generan SRT y ASS por formato. La revisión explícita del archivo es obligatoria; no inventar tiempos.
+- watermark y covers booleanos. watermark_style: size small/medium/large; opacity 0.3–1; position top-right/top-left/bottom-right/bottom-left; shadow true/false. El isotipo se recorta al área alfa visible antes de escalar; valores medios de ancho visible: 14% horizontal, 20% vertical y 17% square, 94% de opacidad y sombra por defecto; esquina superior derecha, márgenes seguros. covers extrae primer fotograma real. segment_seconds: 1–30, defecto 15; clips se normalizan por toma y los cuerpos finales se parten por reloj de frames.
 - academy opcional: title; chapters [{time,title}]; questions [{time,prompt,options,correct,feedback}]. Índice correcto base cero. Exporta HTML/CSS/JS, VTT opcional y referencia MP4. Abrir preferentemente desde servidor HTTP local (sin Internet):
 
 ```sh
@@ -62,4 +62,34 @@ Verificar:
 
 ## Pendientes explícitos
 
-Alineación automática de canto/letra y beat tracking fiable; selección editorial y highlights semánticos; multicámara sincronizada automática; reencuadre/seguimiento de objetos y máscaras móviles; chroma key/segmentación de fondos, ducking multicapa, estabilización avanzada, supresión de ruido compleja y mezcla musical espacial; generación de portadas compositivas; validación 4K/duración larga; integración API de ArturDevs Academy, accesibilidad real y persistencia segura. No declarar perfiles completos hasta pilotos. El análisis devuelve candidatos locales de silencio, escena, onset y tempo por autocorrelación (pueden aparecer múltiplos del ritmo); no estima letra ni garantiza BPM fiable.
+Reconocimiento vocal cantado confiable sin modelo/transcripción local, validación perceptual de alineación sobre una canción completa y beat tracking fiable; selección editorial y highlights semánticos; multicámara sincronizada automática; reencuadre/seguimiento de objetos y máscaras móviles; chroma key/segmentación de fondos, ducking multicapa, estabilización avanzada, supresión de ruido compleja y mezcla musical espacial; generación de portadas compositivas; validación 4K/duración larga; integración API de ArturDevs Academy, accesibilidad real y persistencia segura. No declarar perfiles completos hasta pilotos. El análisis devuelve candidatos locales de silencio, escena, onset y tempo por autocorrelación (pueden aparecer múltiplos del ritmo); no estima letra ni garantiza BPM fiable.
+
+## Recuperación segmentada — 0.5
+
+```sh
+python -m studio render proyecto.json --assets assets-project --output output/music-delivery
+python -m studio status proyecto.json --assets assets-project --output output/music-delivery
+# Tras cierre o fallo, ejecutar exactamente el primer comando con la misma EDL y archivos.
+```
+
+El directorio hermano oculto `.music-delivery.studio-work/` (o `--checkpoint-dir RUTA_PRIVADA`) contiene un estado versionado por huella de EDL resuelta, hashes de fuentes, marca, código y FFmpeg. Cada artefacto se escribe a un temporal único, se valida y se renombra; el diario se actualiza atómicamente. El candado de sistema operativo evita dos renders concurrentes sobre el mismo cache y se libera al terminar el proceso. Se reutilizan únicamente bytes coincidentes. Los archivos incompletos, corruptos o sin registro se recalculan. El progreso se emite por stderr; stdout contiene el JSON de resultados.
+
+El video final se compone por cuerpos acotados y transiciones entre pares, con marcas de tiempo de subtítulos absolutas. Cada formato puede recuperar incluso el MP4 final ya verificado. El audio maestro se codifica una sola vez. Los originales no se modifican. Tras completar, la carpeta final se publica en una operación local; no se sobrescribe un directorio existente.
+
+Guardar la EDL, assets, carpeta de checkpoints completa y revisión del motor en almacenamiento privado durable si el trabajo puede perder su entorno. El motor **no sincroniza automáticamente con Biblioteca, GitHub o nube**, no garantiza espacio ilimitado, recuperación tras pérdida física del disco ni reinicia procesos por sí mismo: el coordinador reejecuta el mismo comando. La normalización inicial se recupera por toma, incluso si una toma es larga; los segmentos finales tienen duración acotada salvo transición individual (máximo 2 s). El cache aumenta consumo de disco y conserva artefactos tras éxito; el mantenedor puede eliminarlo cuando ya no necesite recuperar o respaldar. No versionar contenido privado.
+
+## Alineación de letra y menú
+
+```sh
+# Fuente: el mismo audio maestro ya recortado al reloj de la EDL.
+python -m studio align assets-project/song.wav letra.txt --transcript words.json --output assets-project/alignment.json
+# Alternativa opcional: faster-whisper instalado y pesos/tokenizador locales autorizados.
+python -m studio align assets-project/song.wav letra.txt --model-dir /ruta/modelo-local --language es --output assets-project/alignment.json
+python -m studio menu proyecto.json --output configuracion.html
+```
+
+El archivo de letra TXT UTF-8 contiene únicamente frases cantadas, una por línea (sin título, notas o créditos). El JSON de transcripción contiene `audio_sha256` del maestro exacto y `words: [{text,start,end}]`; tiempos en segundos monotónicos, fuente observada. Cambios de audio obligan a alinear de nuevo. El adaptador ASR opcional no descarga modelos ni realiza llamadas de proveedores; puede fallar con voz cantada o mezcla instrumental. No incluye pesos ni dependencia por defecto.
+
+El alineador compara texto normalizado (acentos/puntuación) en orden con las palabras observadas, mantiene las palabras originales de la letra y sus inicios observados, y omite frases no coincidentes. El reporte contiene cues, huellas, líneas sin resolver y `review_required:true`. Revisar los candidatos escuchando el audio, corregir tiempos o transcripción y marcar reviewed en el menú/EDL. No usar coincidencia textual como garantía de alineación perceptual, especialmente en estribillos repetidos; ninguna duración se reparte artificialmente. Si se habilita allow_partial, las frases pendientes permanecen omitidas.
+
+El menú HTML se abre localmente, carga la configuración existente incrustada y exporta un JSON que mantiene clips y audio; no accede a medios ni inicia render. Una instrucción completa utiliza directamente la EDL sin pedir confirmaciones redundantes. El anfitrión conserva el estado de configuración y realiza las acciones de recuperación.

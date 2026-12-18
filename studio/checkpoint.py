@@ -1,0 +1,117 @@
+"""Persistent, content-addressed, atomic render checkpoints (local workspace only)."""
+import hashlib
+import json
+import os
+import re
+import sys
+import uuid
+from contextlib import contextmanager
+from pathlib import Path
+from studio.contract import VERSION, sha256
+from studio.media import run
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
+
+def signature(plan,inventory,brand):
+    # Changes to renderer, configuration, assets or FFmpeg cannot reuse stale pixels.
+    engine={p.name:sha256(p) for p in sorted(Path(__file__).parent.glob("*.py"))}
+    return digest({"version":VERSION,"plan":plan,"sources":inventory,"brand":sha256(brand),
+                   "engine":engine,"ffmpeg":run(["ffmpeg","-version"]).decode()})
+
+def atomic_json(path,obj):
+    tmp=path.with_name(path.name+"."+uuid.uuid4().hex+".part")
+    with tmp.open("w",encoding="utf-8") as f:
+        json.dump(obj,f,ensure_ascii=False,indent=2,sort_keys=True)
+        f.flush();os.fsync(f.fileno())
+    os.replace(tmp,path)
+
+def cache_root(output,explicit=None):
+    output=Path(output).resolve()
+    root=Path(explicit).resolve() if explicit else output.parent/("."+output.name+".studio-work")
+    if root==output or root.is_relative_to(output) or output.is_relative_to(root):
+        raise ValueError("checkpoint directory and output must be disjoint")
+    return root
+
+@contextmanager
+def lock(root):
+    """OS advisory lock releases on crash; never steal a running owner's lock."""
+    root.mkdir(parents=True,exist_ok=True)
+    with (root/"render.lock").open("a+b") as f:
+        if os.name=="nt":
+            import msvcrt
+            f.seek(0,2)
+            if not f.tell(): f.write(b"0");f.flush()
+            f.seek(0)
+            try:msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)
+            except OSError as exc:raise ValueError("render already active") from exc
+        else:
+            import fcntl
+            try:fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            except BlockingIOError as exc:raise ValueError("render already active") from exc
+        try:yield
+        finally:
+            if os.name=="nt":
+                f.seek(0);msvcrt.locking(f.fileno(),msvcrt.LK_UNLCK,1)
+            else:fcntl.flock(f,fcntl.LOCK_UN)
+
+class Checkpoints:
+    def __init__(self,root,key):
+        if not re.fullmatch("[a-f0-9]{64}",key):raise ValueError("invalid checkpoint signature")
+        self.work=Path(root)/key
+        self.work.mkdir(parents=True,exist_ok=True)
+        self.path=self.work/"state.json";self.key=key;self.reused=0;self.built=0
+        self.state={"schema":1,"signature":key,"state":"in_progress","artifacts":{}}
+        if self.path.exists():
+            try:
+                obj=json.loads(self.path.read_text(encoding="utf-8"))
+                if obj["signature"]==key and isinstance(obj["artifacts"],dict):
+                    self.state=obj
+            except (ValueError,KeyError,TypeError):pass
+        self.state["state"]="in_progress";self.save()
+
+    def save(self):atomic_json(self.path,self.state)
+
+    def get(self,name,build,validate):
+        if not re.fullmatch(r"[A-Za-z0-9_.-]+",name) or name in (".",".."):
+            raise ValueError("unsafe checkpoint name")
+        path=self.work/name; old=self.state["artifacts"].get(name,{})
+        if not isinstance(old,dict):old={}
+        if (path.is_file() and not path.is_symlink() and old.get("sha256") and "validation" in old and
+                path.stat().st_size==old.get("bytes") and sha256(path)==old["sha256"]):
+            self.reused+=1
+            print(f"Studio: reutilizado {name}",file=sys.stderr,flush=True)
+            return path,old["validation"]
+        self.state["artifacts"].pop(name,None);self.save()
+        tmp=path.with_name(path.stem+"."+uuid.uuid4().hex+".part"+path.suffix)
+        tmp.unlink(missing_ok=True)
+        try:
+            build(tmp)
+            report=validate(tmp)
+            if not tmp.is_file() or tmp.stat().st_size<=0:raise ValueError("empty checkpoint")
+            os.replace(tmp,path)
+            self.state["artifacts"][name]={"sha256":sha256(path),"bytes":path.stat().st_size,"validation":report}
+            self.built+=1;self.save()
+            print(f"Studio: guardado {name}",file=sys.stderr,flush=True)
+            return path,report
+        finally:tmp.unlink(missing_ok=True)
+
+    def completed(self):
+        self.state["state"]="complete";self.save()
+
+def status(root,key):
+    path=Path(root)/key/"state.json"
+    if not path.is_file():return {"signature":key,"state":"not_started","artifacts":0,"valid":0}
+    try:
+        state=json.loads(path.read_text(encoding="utf-8"));items=state["artifacts"]
+        if state["signature"]!=key or not isinstance(items,dict):raise ValueError()
+    except (ValueError,KeyError,TypeError):
+        return {"signature":key,"state":"invalid_journal","artifacts":0,"valid":0}
+    valid=0
+    for name,record in items.items():
+        if not re.fullmatch(r"[A-Za-z0-9_.-]+",name) or name in (".",".."):continue
+        p=path.parent/name
+        if not isinstance(record,dict):continue
+        if p.is_file() and not p.is_symlink() and p.stat().st_size==record.get("bytes") and sha256(p)==record.get("sha256"):
+            valid+=1
+    return {"signature":key,"state":state["state"],"artifacts":len(items),"valid":valid}

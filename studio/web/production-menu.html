@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CODE ART STUDIO · Producción</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;color:#f5f5f4;background:#171819;line-height:1.5}*{box-sizing:border-box}
+body{margin:0}main{max-width:1130px;margin:auto;padding:clamp(18px,4vw,48px)}
+header{border-bottom:1px solid #3b3d40;padding-bottom:22px;margin-bottom:26px}h1{font-size:clamp(1.7rem,4vw,3rem);margin:0;letter-spacing:-.055em}h2{font-size:1.12rem;margin:0 0 16px}p{color:#b9babc;margin:6px 0 12px}small{color:#b9babc}section{padding:20px 0;border-bottom:1px solid #3b3d40}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}label{display:block;margin:14px 0 5px}input,select,button{font:inherit}select,input[type=text],input[type=number]{width:100%;padding:10px 12px;border:1px solid #515359;border-radius:7px;background:#26282b;color:#fff}input[type=checkbox],input[type=range]{accent-color:#eec477}input[type=range]{width:100%}button{background:#eec477;color:#181818;padding:13px 22px;border:0;border-radius:8px;font-weight:650;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffe4a6;outline-offset:3px}.check{display:flex;align-items:center;gap:10px}.formats{display:flex;gap:18px;flex-wrap:wrap}.formats label{margin:0}
+.preview{position:sticky;top:20px}.frame{position:relative;background:linear-gradient(145deg,#684627,#191d28 55%,#52625c);border:1px solid #53565a;border-radius:10px;overflow:hidden;margin:20px auto;width:100%;aspect-ratio:16/9}.frame.vertical{aspect-ratio:9/16;max-width:265px}.frame.square{aspect-ratio:1}
+.mark{position:absolute;object-fit:contain;filter:drop-shadow(0 1px 3px #000a);width:14%;top:6%;right:4%}.caption-sample{position:absolute;inset:auto 7% 10%;margin:0;text-align:center;font-weight:750;color:white;text-shadow:0 2px 3px #000,1px 0 #000,-1px 0 #000;font-size:clamp(14px,2vw,22px)}.vertical .caption-sample{bottom:19%;font-size:15px}.highlight{color:#ffe283}#status{min-height:2em;font-size:.95rem}button:disabled{opacity:.5;cursor:not-allowed}.hint{font-size:.9rem}.preview label{margin-top:0}[hidden]{display:none!important}
+@media(max-width:720px){.layout{grid-template-columns:1fr;gap:15px}.preview{position:static;order:-1}.frame{max-width:400px}.frame.vertical{max-width:200px}}
+</style>
+</head>
+<body><main>
+<header><h1>CODE ART <span style="color:#eec477">STUDIO</span></h1><p>Configuración del montaje · 0.5.0-alpha.1</p></header>
+<div class="layout"><form id="config">
+<section><h2>Exportación</h2>
+<div class="formats">
+<label class="check"><input type="checkbox" name="format" value="horizontal">16:9</label>
+<label class="check"><input type="checkbox" name="format" value="vertical">9:16</label>
+<label class="check"><input type="checkbox" name="format" value="square">1:1</label>
+</div>
+<label for="quality">Resolución</label><select id="quality"><option value="full-hd">Full HD</option><option value="preview">Vista previa</option></select>
+<label class="check"><input type="checkbox" id="covers">Exportar portadas</label>
+<label for="segment">Duración máxima de cada segmento final (s)</label><input id="segment" type="number" min="1" max="30" step="1" required>
+<p class="hint">Los planos y segmentos verificados se conservan automáticamente; reejecutar el mismo proyecto continúa desde el respaldo local.</p>
+</section>
+<section><h2>Letra y subtítulos</h2>
+<label for="captions">Modo</label><select id="captions"><option value="off">Desactivados</option><option value="phrase">Subtítulos por frase</option><option value="karaoke">Karaoke por palabra</option><option value="auto">Conservar temporización de la EDL</option></select>
+<div id="alignment">
+<label for="alignment-file">Archivo de alineación (opcional, relativo a assets)</label><input id="alignment-file" type="text" maxlength="250" placeholder="lyric-alignment.json">
+<label class="check"><input id="reviewed" type="checkbox">Revisé las palabras y tiempos del archivo</label>
+<label class="check"><input id="partial" type="checkbox">Permitir líneas pendientes omitidas</label>
+<p class="hint">El karaoke requiere tiempos observados de cada palabra. Si no existen, generar y revisar la alineación antes del render.</p>
+</div>
+</section>
+<section><h2>Marca de agua</h2>
+<label class="check"><input id="watermark" type="checkbox">Mostrar isotipo oficial</label>
+<div id="brand-settings">
+<label for="mark-size">Tamaño visible</label><select id="mark-size"><option value="small">Pequeña</option><option value="medium">Mediana (recomendada)</option><option value="large">Grande</option></select>
+<label for="opacity">Opacidad <output id="opacity-value"></output></label><input type="range" id="opacity" min="30" max="100" step="1">
+<label for="position">Ubicación</label><select id="position"><option value="top-right">Superior derecha</option><option value="top-left">Superior izquierda</option><option value="bottom-right">Inferior derecha</option><option value="bottom-left">Inferior izquierda</option></select>
+<label class="check"><input id="shadow" type="checkbox">Sombra de contraste</label>
+</div>
+</section>
+<section><button type="submit">Exportar configuración JSON</button><p id="status" role="status" aria-live="polite"></p></section>
+</form>
+<aside class="preview"><h2>Vista de composición</h2>
+<label for="preview-format">Formato de vista previa</label><select id="preview-format"><option value="horizontal">Horizontal</option><option value="vertical">Vertical</option><option value="square">Cuadrado</option></select>
+<div id="frame" class="frame">
+<img id="mark" class="mark" alt="Isotipo ArturDevs CODE ART" src="data:image/svg+xml;base64,{{BRAND_BASE64}}">
+<p id="sample" class="caption-sample">La letra <span id="highlight" class="highlight">se ilumina</span></p>
+</div><small>Ejemplo de posición y legibilidad; la exportación utiliza el video y los tiempos reales.</small></aside>
+</div></main>
+<script type="application/json" id="manifest">{{MANIFEST_JSON}}</script>
+<script>
+'use strict';
+const original=JSON.parse(document.getElementById('manifest').textContent);
+const el=id=>document.getElementById(id);
+const formats=()=>Array.from(document.querySelectorAll('[name=format]:checked'),v=>v.value);
+const style=original.watermark_style||{};
+for(const input of document.querySelectorAll('[name=format]'))input.checked=(original.formats||['horizontal','vertical']).includes(input.value);
+el('quality').value=original.quality||'full-hd';el('covers').checked=original.covers!==false;
+el('segment').value=original.segment_seconds||15;el('captions').value=original.caption_mode||'auto';
+el('alignment-file').value=original.lyrics_alignment?.file||'';el('reviewed').checked=original.lyrics_alignment?.reviewed===true;
+el('partial').checked=original.lyrics_alignment?.allow_partial===true;el('watermark').checked=original.watermark!==false;
+el('mark-size').value=style.size||'medium';el('opacity').value=Math.round((style.opacity??.94)*100);el('position').value=style.position||'top-right';el('shadow').checked=style.shadow!==false;
+function update(){
+ const mode=el('captions').value, fmt=el('preview-format').value,mark=el('mark'),enabled=el('watermark').checked;
+ el('alignment').hidden=mode==='off';el('brand-settings').hidden=!enabled;mark.hidden=!enabled;
+ el('sample').hidden=mode==='off';el('highlight').classList.toggle('highlight',mode==='karaoke'||mode==='auto');
+ el('opacity-value').textContent=el('opacity').value+'%';
+ el('frame').className='frame '+fmt;
+ const scale={small:.75,medium:1,large:1.25}[el('mark-size').value],ratio={horizontal:14,vertical:20,square:17}[fmt];
+ // The official SVG has transparent margins; this preview compensates approximately.
+ mark.style.width=(ratio*scale*1.18)+'%';mark.style.opacity=Number(el('opacity').value)/100;
+ mark.style.filter=el('shadow').checked?'drop-shadow(0 2px 4px #000c)':'none';
+ const pos=el('position').value,margin=fmt==='vertical'?'9%':'4%';
+ mark.style.left=pos.endsWith('left')?margin:'auto';mark.style.right=pos.endsWith('right')?margin:'auto';
+ mark.style.top=pos.startsWith('top')?'6%':'auto';mark.style.bottom=pos.startsWith('bottom')?(fmt==='vertical'?'24%':'15%'):'auto';
+}
+function configuration(){
+ const next=JSON.parse(JSON.stringify(original));next.formats=formats();next.quality=el('quality').value;next.covers=el('covers').checked;
+ next.segment_seconds=Number(el('segment').value);next.caption_mode=el('captions').value;next.watermark=el('watermark').checked;
+ next.watermark_style={size:el('mark-size').value,opacity:Number(el('opacity').value)/100,position:el('position').value,shadow:el('shadow').checked};
+ const file=el('alignment-file').value.trim();
+ if(file)next.lyrics_alignment={file,reviewed:el('reviewed').checked,allow_partial:el('partial').checked};else delete next.lyrics_alignment;
+ if(!next.formats.length)throw new Error('Selecciona al menos un formato.');
+ if(!Number.isFinite(next.segment_seconds)||next.segment_seconds<1||next.segment_seconds>30)throw new Error('Duración de segmento fuera de rango.');
+ if(next.caption_mode!=='off'&&file&&!next.lyrics_alignment.reviewed)throw new Error('Revisa las marcas de tiempo antes de habilitar la letra.');
+ if(next.caption_mode==='karaoke'&&!file&&(!next.captions?.length||next.captions.some(c=>!c.words?.length)))throw new Error('Karaoke requiere un archivo de alineación revisado o tiempos por palabra.');
+ if(file&&next.caption_mode!=='off'&&next.captions?.length)throw new Error('El archivo de alineación y los subtítulos manuales no pueden coexistir; edita la EDL.');
+ return next;
+}
+el('config').addEventListener('input',update);el('preview-format').addEventListener('change',update);update();
+el('config').addEventListener('submit',event=>{event.preventDefault();try{
+ const next=configuration();const url=URL.createObjectURL(new Blob([JSON.stringify(next,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='studio-config.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ el('status').textContent='Configuración exportada. Utiliza el JSON con el comando render.';
+}catch(error){el('status').textContent=error.message;}});
+</script>
+</body></html>

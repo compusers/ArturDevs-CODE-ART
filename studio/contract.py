@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-VERSION = "0.4.0-alpha.1"
+VERSION = "0.5.0-alpha.1"
 FORMATS = {"horizontal": (1920, 1080), "vertical": (1080, 1920), "square": (1080, 1080)}
 PROFILES = ("music", "academy", "commercial", "documentary", "real-estate", "social")
 COLORS = ("natural", "teal-orange", "golden", "noir", "vintage", "cyberpunk", "dark", "cold", "dreamy")
@@ -143,7 +143,7 @@ def clip(item, root):
 
 
 def resolve(obj, root):
-    fields(obj, ("schema","profile","formats","quality","clips","audio","captions","watermark","covers","academy"), ("schema","profile","clips"))
+    fields(obj, ("schema","profile","formats","quality","clips","audio","captions","caption_mode","lyrics_alignment","watermark","watermark_style","segment_seconds","covers","academy"), ("schema","profile","clips"))
     if obj["schema"] != 1 or type(obj["schema"]) is not int or obj["profile"] not in PROFILES:
         raise ValueError("unsupported schema/profile")
     if not isinstance(obj["clips"],list) or not 1 <= len(obj["clips"]) <= MAX_CLIPS:
@@ -181,8 +181,31 @@ def resolve(obj, root):
     if mode=="silent" and (audio["denoise"] or audio["normalize"] or audio["gain"]!=1):
         raise ValueError("silent audio cannot be processed")
     result = {"schema":1,"profile":obj["profile"],"formats":fmts,"quality":quality,"clips":clips,"audio":audio,
-              "frames":total,"fps":FPS,"duration":total/FPS,"captions":cues(obj.get("captions",[]),total/FPS),
+              "frames":total,"fps":FPS,"duration":total/FPS,"captions":cues(obj.get("captions",[]),total/FPS) if obj.get("caption_mode")!="off" else [],
               "watermark":boolean(obj.get("watermark",True)),"covers":boolean(obj.get("covers",True))}
+    # Compatible default: legacy timed words keep karaoke, plain cues stay plain.
+    # Explicit karaoke never manufactures timings, and off disables burn-in/sidecars.
+    mode=obj.get("caption_mode","auto")
+    if mode not in ("auto","off","phrase","karaoke"):raise ValueError("invalid caption_mode")
+    result["caption_mode"]=mode
+    result["segment_frames"]=frames(number(obj.get("segment_seconds",15),1,30))
+    from studio.branding import settings
+    result["watermark_style"]=settings(obj.get("watermark_style",{}))
+    if mode=="off":
+        result["captions"]=[]
+    elif "lyrics_alignment" in obj:
+        al=fields(obj["lyrics_alignment"],("file","reviewed","allow_partial"),("file","reviewed"))
+        if audio["mode"]!="master" or result["captions"]:raise ValueError("lyric alignment needs one master and no duplicate captions")
+        if not boolean(al["reviewed"]):raise ValueError("lyric alignment must be reviewed before burn-in")
+        allow=boolean(al.get("allow_partial",False))
+        from studio.lyrics import approved_cues
+        p=source(root,al["file"],(".json",))
+        result["captions"]=approved_cues(p,Path(root)/audio["file"],total/FPS,allow)
+        result["lyrics_alignment"]={"file":str(p.relative_to(Path(root).resolve())),"reviewed":True,"allow_partial":allow}
+    if mode=="phrase":
+        for cue in result["captions"]:cue.pop("words",None)
+    elif mode=="karaoke" and (not result["captions"] or any(not c.get("words") for c in result["captions"])):
+        raise ValueError("karaoke requires reviewed word timings for every visible cue")
     if "academy" in obj:
         from studio.academy import validate
         result["academy"] = validate(obj["academy"],result["duration"])

@@ -106,3 +106,12 @@ Suite local acumulada: 29/29 pruebas (9 de 0.9.0 y 20 nuevas). Se ejecutaron dos
 - Ejecución real de script del menú generado mediante Node y DOM simulado: cambios de preset, controles condicionales, campos fijos, JSON de respuesta y copia; CLI de inicio, reanudación, respuesta y repetición idempotente. No es validación de UX en navegador. Chromium no pudo arrancar (binario inexistente), y no se instalaron dependencias. Validación visual responsive y modales reales del anfitrión pendientes.
 - Producción promocional rc.1: 10 imágenes neuronales originales, ocho escenas y dos videos de 1342 fotogramas, 44.733 s, 30 FPS, con una voz Esteban de ElevenLabs descargada directamente, 93 palabras con tiempos del proveedor. Revisión y aceptación de ambas versiones por mantenedor, 2026-12-16. Se revalidaron bytes de voz (44.72163 s) y los MP4 reales con los nuevos validadores; Full HD dual, decodificación íntegra y mezcla PCM idéntica. Tres ciclos de cada formato decodificados sin errores y muestreo visual de empalmes previamente revisado; no se afirma escucha perceptual continua de los tres ciclos.
 - Evidencia resumida sin medios privados: tests/reports/1.0.0-rc.2.json. Marco de aceptación actualizado para arte y narración reales; puerta estable aún bloqueada por revisión perceptual completa, activación/recuperación independiente y aceptación de publicación estable. No se realizaron nuevas generaciones pagadas en rc.2.
+
+## Studio 0.5.0-alpha.1 — recuperación y karaoke
+
+- Suite acumulada: `python -m unittest discover -s tests -v`.
+- Interrupción real de proceso POSIX y reanudación: `PYTHONPATH=. python tests/studio_interrupt.py`.
+- Menú: `node tests/studio_menu_smoke.mjs` (DOM simulado); `PYTHONPATH=. python tests/studio_menu_browser.py` (navegador real requerido).
+- Fixtures sintéticos con audio común y video Full HD en ambas orientaciones, fotogramas de karaoke muestreados, área visible de marca, desactivación, corrupción y firma de cache.
+- Alineación a letra con palabras temporizadas observadas: verificar repeticiones, acentos, ausencia de interpolación, huella de audio ajeno y puerta de revisión. El adaptador ASR opcional necesita instalación/pesos locales; su precisión cantada no está certificada.
+- Informe: `tests/reports/studio-0.5.0-alpha.1.json`; la matriz `studio/acceptance.json` conserva bloqueos de estabilidad.

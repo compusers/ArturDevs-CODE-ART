@@ -11,3 +11,7 @@ node_modules/
 /engine/qa/
 
 /project-state/
+
+# Render cache: private production data and partial files
+*.studio-work/
+*.part.mp4

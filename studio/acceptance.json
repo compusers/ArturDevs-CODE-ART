@@ -1,10 +1,10 @@
 {
-  "version": "0.4.0-alpha.1",
+  "version": "0.5.0-alpha.1",
   "stable_approved": false,
   "criteria": {
     "regression": {
       "status": "passed",
-      "evidence": "142/142 unittest checks, including 121 Direct baseline"
+      "evidence": "153/153 accumulated unittest checks (Direct, Studio and 11 new regression checks)"
     },
     "ingest_edl": {
       "status": "passed",
@@ -12,7 +12,7 @@
     },
     "dual_full_hd": {
       "status": "passed",
-      "evidence": "tests/reports/studio-0.4.0-alpha.1.json: 105 frames, 1920x1080 and 1080x1920, same audio hash"
+      "evidence": "114 frames at 1920x1080 and 1080x1920, PCM equal, complete decode"
     },
     "color_lut_overlay": {
       "status": "passed",
@@ -20,7 +20,7 @@
     },
     "karaoke": {
       "status": "passed",
-      "evidence": "word-time contract and full-HD render, not perceptual validation"
+      "evidence": "fixture observed-word alignment and rendered subtitle color at three times across segment boundaries; no real sung-word accuracy certification"
     },
     "tempo_candidate": {
       "status": "passed",
@@ -36,7 +36,7 @@
     },
     "real_music_pilot": {
       "status": "pending",
-      "evidence": null
+      "evidence": "new 0.5 candidate has only synthetic fixture evidence; prior real music pilot used 0.4 with custom staged renderer"
     },
     "learner_pilot": {
       "status": "pending",
@@ -45,6 +45,30 @@
     "maintainer_stable_acceptance": {
       "status": "pending",
       "evidence": null
+    },
+    "segment_recovery": {
+      "status": "passed",
+      "evidence": "real subprocess terminated and resumed with 2 verified artifacts reused; fabricated corruption test regenerates only corrupted checkpoint"
+    },
+    "watermark_visibility": {
+      "status": "passed",
+      "evidence": "cropped alpha; actual Full HD samples, 269 px horizontal and 216 px vertical default"
+    },
+    "lyric_alignment_contract": {
+      "status": "passed",
+      "evidence": "monotone text matching to observed word timestamps, unmatched lines and audio hash verified"
+    },
+    "studio_menu_dom": {
+      "status": "passed",
+      "evidence": "13 simulated checks, menu exports valid options while retaining EDL"
+    },
+    "studio_menu_browser": {
+      "status": "pending",
+      "evidence": "Chromium executable unavailable; browser test not completed"
+    },
+    "sung_lyrics_asr": {
+      "status": "pending",
+      "evidence": "local model not installed; perceptual song alignment not verified"
     }
   }
 }

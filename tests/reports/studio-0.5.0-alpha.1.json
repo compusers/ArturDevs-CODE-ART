@@ -1,0 +1,72 @@
+{
+  "version": "0.5.0-alpha.1",
+  "date": "2026-12-17",
+  "branch": "studio/pilot",
+  "base": "177b8cc850432d3b67c5c234cdfa9a571a8df302",
+  "framework": "ad130151ec4add73a7d6f0ff8ec10ddd81941229",
+  "python": "3.12.16",
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "source_type": "synthetic color/test patterns, tones, observed-word timestamp fixtures; no client media",
+  "unittest": {
+    "command": "python -m unittest discover -s tests -v",
+    "passed": 153,
+    "failed": 0,
+    "seconds": 58.617
+  },
+  "real_process_interrupt": {
+    "terminated_process": true,
+    "before": 2,
+    "reused": 2,
+    "final_formats": [
+      "horizontal",
+      "vertical"
+    ],
+    "decoded": true
+  },
+  "checkpoint_corruption": "test_render_interrupted_corrupt_and_resumed: detected corrupted second segment and reused intact first segment, normalized clips, logo and audio",
+  "full_hd": {
+    "horizontal": {
+      "frames": 114,
+      "size": [
+        1920,
+        1080
+      ],
+      "duration": 3.8,
+      "sha256": "d41a689ab90b3bbc5f720dc7b4ce1d274d6a141a1b465ef1d34c65e41b624656",
+      "audio_hash": "SHA256=66f37718d6bcd80cf02ed962e0bb13f28f39d3a329b49430e768149ca1fae04b",
+      "decoded": true
+    },
+    "vertical": {
+      "frames": 114,
+      "size": [
+        1080,
+        1920
+      ],
+      "duration": 3.8,
+      "sha256": "9f2955d62eabafc743e7001880cd0036bc3617060dc732299d21b2714a054a09",
+      "audio_hash": "SHA256=66f37718d6bcd80cf02ed962e0bb13f28f39d3a329b49430e768149ca1fae04b",
+      "decoded": true
+    }
+  },
+  "segmented_output": {
+    "signature": "d99825a15ee2425e8a6a1c5634e2c980b9fd6e56f2f5440e6a3f5aef404e2b8b",
+    "segments_per_format": 5,
+    "reused": 0,
+    "built": 19
+  },
+  "visual": "six frame samples (0.6, 1.5, 2.75 seconds in two formats) yellow subtitle pixels; horizontal and vertical sample manually reviewed; logo visible width 269/216 px",
+  "lyrics_alignment": "tests for repetition, accents, missing words, wrong audio hash, review gate; synthetic timed words, not recognizer accuracy",
+  "menu": {
+    "simulated_dom_checks": 13,
+    "passed": true,
+    "real_browser": "blocked: /usr/bin/chromium wrapper existed but /usr/lib/chromium/chromium was absent"
+  },
+  "pending": [
+    "real browser menu",
+    "real song perceptual alignment and local offline ASR model test",
+    "real musical production with 0.5",
+    "Academy browser and learner pilot",
+    "maintainer stable acceptance"
+  ],
+  "stable_approved": false
+}

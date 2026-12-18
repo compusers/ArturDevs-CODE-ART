@@ -15,7 +15,7 @@ def ass_stamp(t):
     return f"{h}:{m:02}:{s:02}.{cs:02}"
 
 def ass(items,size=(640,360)):
-    w,h=size; font=max(12,round(min(w,h)*.052)); margin=round(w*.07); bottom=round(h*.075); outline=max(1,round(font*.10))
+    w,h=size; font=max(12,round(min(w,h)*.052)); margin=round(w*.07); bottom=round(h*(.19 if h>w else .10)); outline=max(1,round(font*.10))
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {w}
