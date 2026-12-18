@@ -11,6 +11,7 @@ from studio.render import BRAND, render
 
 MANIFEST="project.json"
 STATE="project-state.json"
+INPUTS="project-inputs.json"
 
 def asset_names(spec):
     """Enumerate only explicitly referenced inputs, never an entire user directory."""
@@ -49,10 +50,15 @@ def require(root):
         raise ValueError("Studio project not initialized")
     return root
 
-def initialize(manifest, assets, root):
+def initialize(manifest, assets, root, extras=()):
     root=Path(root).resolve()
     if root.exists():raise ValueError("project destination exists")
     spec=load(manifest);files=spec_assets(spec,assets)
+    if len(extras)>20:raise ValueError("too many support files")
+    for name in extras:
+        p=source(assets,str(relative(name)),(".txt",".json",".srt",".vtt"))
+        if p.stat().st_size>2*1024**2:raise ValueError("support file too large")
+        files[name]=p
     root.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="studio-init-",dir=root.parent) as temp:
         stage=Path(temp)/"project";stage.mkdir(mode=0o700)
@@ -62,9 +68,23 @@ def initialize(manifest, assets, root):
             shutil.copyfile(src,dest)
             if sha256(src)!=sha256(dest):raise ValueError("asset changed during import")
         atomic_json(stage/MANIFEST,spec)
+        atomic_json(stage/INPUTS,{"schema":1,"files":sorted(set(extras))})
         atomic_json(stage/STATE,{"schema":1,"version":VERSION,"state":"ready","manifest_sha256":sha256(stage/MANIFEST)})
         stage.rename(root)
     return {"state":"ready","assets":len(files),"project":str(root)}
+
+def support_assets(root):
+    path=root/INPUTS
+    if not path.is_file():return {}
+    obj=load(path)
+    if obj.get("schema")!=1 or not isinstance(obj.get("files"),list) or len(obj["files"])>20:
+        raise ValueError("invalid supporting asset inventory")
+    result={}
+    for name in obj["files"]:
+        p=source(root/"assets",str(relative(name)),(".txt",".json",".srt",".vtt"))
+        if p.stat().st_size>2*1024**2:raise ValueError("support file too large")
+        result[name]=p
+    return result
 
 def revise(root,manifest):
     root=require(root)

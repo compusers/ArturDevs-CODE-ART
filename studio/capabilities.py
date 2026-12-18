@@ -1,0 +1,21 @@
+"""Local readiness report; no installation, network or claims of perceptual quality."""
+import importlib.util
+import shutil
+import sys
+from studio.execution import command
+from studio.contract import VERSION
+
+def doctor():
+    tools={}
+    for program in ("ffmpeg","ffprobe"):
+        if not shutil.which(program):tools[program]={"available":False};continue
+        try:tools[program]={"available":True,"version":command([program,"-version"],timeout=10).decode(errors="replace").splitlines()[0]}
+        except (RuntimeError,OSError):tools[program]={"available":False}
+    if tools.get("ffmpeg",{}).get("available"):
+        filters=command(["ffmpeg","-hide_banner","-filters"],timeout=10).decode(errors="replace")
+        encoders=command(["ffmpeg","-hide_banner","-encoders"],timeout=10).decode(errors="replace")
+        tools["ffmpeg"]["required_filters"]=all(f" {name} " in filters for name in ("ass","xfade","scale","overlay","lut3d"))
+        tools["ffmpeg"]["required_encoders"]=all(f" {name} " in encoders for name in ("libx264","aac"))
+    dependencies={name:importlib.util.find_spec(name) is not None for name in ("PIL","numpy","faster_whisper","playwright")}
+    return {"version":VERSION,"python":sys.version.split()[0],"tools":tools,"dependencies":dependencies,
+            "local_asr_ready":False,"note":"ASR additionally requires supplied verified local weights and song accuracy review."}

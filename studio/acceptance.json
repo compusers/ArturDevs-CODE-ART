@@ -1,10 +1,10 @@
 {
-  "version": "0.5.3-alpha.1",
+  "version": "0.6.0-beta.1",
   "stable_approved": false,
   "criteria": {
     "regression": {
       "status": "passed",
-      "evidence": "36/36 Studio tests; accumulated Direct suite pending at this revision."
+      "evidence": "162/162 accumulated Python unittest checks (Direct and Studio) at 0.6.0-beta.1; 78.843 s."
     },
     "ingest_edl": {
       "status": "passed",
@@ -12,7 +12,7 @@
     },
     "dual_full_hd": {
       "status": "passed",
-      "evidence": "114 frames at 1920x1080 and 1080x1920, PCM equal, complete decode"
+      "evidence": "Synthetic 114-frame horizontal and vertical Full HD outputs, identical decoded audio, full decode and actual subtitle color test."
     },
     "color_lut_overlay": {
       "status": "passed",
@@ -36,7 +36,7 @@
     },
     "real_music_pilot": {
       "status": "pending",
-      "evidence": "new 0.5 candidate has only synthetic fixture evidence; prior real music pilot used 0.4 with custom staged renderer"
+      "evidence": "pending: actual source bytes recovered; two 32-cut EDL drafts pass new clock and source preflight. Retiming/performance review and observed word timings remain mandatory. No real finished MP4 claimed."
     },
     "learner_pilot": {
       "status": "pending",
@@ -48,7 +48,7 @@
     },
     "segment_recovery": {
       "status": "passed",
-      "evidence": "real subprocess terminated and resumed with 2 verified artifacts reused; fabricated corruption test regenerates only corrupted checkpoint"
+      "evidence": "Real process SIGTERM then resume: eight verified checkpoints reused; horizontal and vertical complete decode."
     },
     "watermark_visibility": {
       "status": "passed",
@@ -64,19 +64,19 @@
     },
     "studio_menu_browser": {
       "status": "pending",
-      "evidence": "Chromium executable unavailable; browser test not completed"
+      "evidence": "pending: Playwright launched Chromium wrapper, executable missing, exit 127; DOM tests passed."
     },
     "sung_lyrics_asr": {
       "status": "pending",
-      "evidence": "local model not installed; perceptual song alignment not verified"
+      "evidence": "pending: optional faster-whisper and local weights not installed; observed timestamps required; no paid/remote ASR invoked."
     },
     "resilience": {
       "status": "passed",
-      "evidence": "36/36 Studio tests; real interruption reused 8 checkpoints including normalized blocks; timeout, pause and retry tests."
+      "evidence": "Timeout, bounded retry, pause, corrupted checkpoint and SIGTERM tests within accumulated suite."
     },
     "music_reclock": {
       "status": "passed",
-      "evidence": "Synthetic frame-exact reclock; authorized real audio duration verified against synthetic montage; review/hash and fresh lyrics gates. Real performance edit pending."
+      "evidence": "Exact frame clock, reviewed/hash gate, real authorized full-duration master and both actual EDLs preflighted; artwork/performance review remains pending."
     },
     "dependency_reuse": {
       "status": "passed",
@@ -88,11 +88,23 @@
     },
     "cross_chat_host": {
       "status": "pending",
-      "evidence": "Durable Library handoff requires host integration; local archive restore verified."
+      "evidence": "pending: private portable project archived, durably saved and read back byte-identically in this execution; independent conversation activation/recovery has not been tested."
     },
     "partial_delivery": {
       "status": "passed",
       "evidence": "Exported verified horizontal format before vertical completed; complete idempotent publication afterwards."
+    },
+    "private_storage_roundtrip": {
+      "status": "passed",
+      "evidence": "Portable real-project draft archive saved to private durable storage and retrieved; exact byte count and SHA-256 matched. No client media or IDs in Git."
+    },
+    "pilot_real_clock_preflight": {
+      "status": "passed",
+      "evidence": "Both real 32-cut montage drafts preflighted on actual original assets with exact replacement master; restored portable drafts with review gate closed."
+    },
+    "capability_preflight": {
+      "status": "passed",
+      "evidence": "Python 3.12.16, FFmpeg/FFprobe 7.1.6, required filters and encoders, Pillow and NumPy detected; optional ASR unavailable."
     }
   }
 }

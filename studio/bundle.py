@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path
 from studio.checkpoint import lock
 from studio.contract import load, sha256, VERSION
-from studio.project import MANIFEST, STATE, require, relative, spec_assets
+from studio.project import MANIFEST, STATE, INPUTS, require, relative, spec_assets, support_assets
 
 MAX_FILES=20000
 MAX_BYTES=20*1024**3
@@ -31,7 +31,8 @@ def checkpoint_files(root):
 
 def files_for(root,mode):
     files={MANIFEST:root/MANIFEST,STATE:root/STATE}
-    sources=spec_assets(load(root/MANIFEST),root/"assets")
+    if (root/INPUTS).is_file():files[INPUTS]=root/INPUTS
+    sources={**spec_assets(load(root/MANIFEST),root/"assets"),**support_assets(root)}
     asset_records={f"assets/{name}":{"bytes":p.stat().st_size,"sha256":sha256(p)} for name,p in sources.items()}
     if mode=="full":files.update({f"assets/{name}":p for name,p in sources.items()})
     files.update({p.relative_to(root).as_posix():p for p in checkpoint_files(root)})
@@ -65,7 +66,7 @@ def pack(root, output, mode):
 
 def allowed(name):
     p=relative(name)
-    if name in (MANIFEST,STATE,INDEX):return p
+    if name in (MANIFEST,STATE,INPUTS,INDEX):return p
     if p.parts[0]=="assets" and len(p.parts)>1:return p
     if p.parts[0]=="checkpoints" and len(p.parts)==3 and len(p.parts[1])==64 and all(c in "0123456789abcdef" for c in p.parts[1]):return p
     raise ValueError("unexpected bundle member")
@@ -118,6 +119,6 @@ def restore(bundle, root, assets=None):
                 shutil.copyfile(src,dest)
                 if sha256(dest)!=record["sha256"]:raise ValueError("original asset changed")
         (stage/"assets").mkdir(exist_ok=True)
-        spec_assets(load(stage/MANIFEST),stage/"assets")
+        spec_assets(load(stage/MANIFEST),stage/"assets");support_assets(stage)
         stage.rename(root)
     return {"project":str(root),"restored":True,"source_version":index["version"],"files":len(index["files"])}

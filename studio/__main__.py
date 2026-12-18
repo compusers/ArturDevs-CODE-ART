@@ -26,14 +26,16 @@ def main():
     r.add_argument("--assets",type=Path,required=True);r.add_argument("--master",required=True)
     r.add_argument("--caption-mode",choices=("off","phrase","karaoke"),required=True)
     r.add_argument("--output",type=Path,required=True)
+    sub.add_parser("doctor");sub.add_parser("gate")
     d=sub.add_parser("analyze");d.add_argument("file",type=Path)
     a=sub.add_parser("align");a.add_argument("audio",type=Path);a.add_argument("lyrics",type=Path)
     group=a.add_mutually_exclusive_group(required=True);group.add_argument("--transcript",type=Path);group.add_argument("--model-dir",type=Path)
-    a.add_argument("--language",default="es");a.add_argument("--output",type=Path,required=True)
+    a.add_argument("--command-timeout",type=int,default=1200);a.add_argument("--language",default="es");a.add_argument("--output",type=Path,required=True)
     m=sub.add_parser("menu");m.add_argument("manifest",type=Path);m.add_argument("--output",type=Path,required=True)
     for name in ("project-init","project-revise","project-run","project-status","project-pack","project-restore","project-export"):
         cmd=sub.add_parser(name);cmd.add_argument("--project",type=Path,required=True)
         if name in ("project-init","project-revise"):cmd.add_argument("manifest",type=Path)
+        if name=="project-init":cmd.add_argument("--extra",action="append",default=[])
         if name in ("project-init","project-restore"):cmd.add_argument("--assets",type=Path,required=name=="project-init")
         if name in ("project-pack","project-export"):cmd.add_argument("--output",type=Path,required=True)
         if name=="project-pack":cmd.add_argument("--mode",choices=("full","checkpoints"),default="full")
@@ -45,9 +47,15 @@ def main():
             cmd.add_argument("--attempts",type=int,choices=(1,2,3),default=1)
     args=p.parse_args()
     try:
-        if args.command.startswith("project-"):
+        if args.command=="gate":
+            from studio.gate import evaluate
+            result=evaluate();print(json.dumps(result,indent=2));return 0 if result["stable_approved"] else 1
+        elif args.command=="doctor":
+            from studio.capabilities import doctor
+            result=doctor()
+        elif args.command.startswith("project-"):
             from studio import project
-            if args.command=="project-init":result=project.initialize(args.manifest,args.assets,args.project)
+            if args.command=="project-init":result=project.initialize(args.manifest,args.assets,args.project,args.extra)
             elif args.command=="project-revise":result=project.revise(args.project,args.manifest)
             elif args.command=="project-status":
                 result=project.project_status(args.project,args.verify)
@@ -82,9 +90,14 @@ def main():
             from studio.analysis import diagnostics
             result=diagnostics(args.file)
         elif args.command=="align":
-            from studio.lyrics import align,local_transcript,read_json
+            from studio.lyrics import align,read_json
             from studio.checkpoint import atomic_json
-            transcript=read_json(args.transcript) if args.transcript else local_transcript(args.audio,args.model_dir,args.language)
+            if args.transcript:transcript=read_json(args.transcript)
+            else:
+                import sys
+                from studio.execution import command,policy
+                with policy(args.command_timeout):
+                    transcript=json.loads(command([sys.executable,"-m","studio.asr_worker",args.audio,args.model_dir,args.language]))
             result=align(args.audio,args.lyrics,transcript)
             if args.output.exists():raise ValueError("alignment output already exists")
             args.output.parent.mkdir(parents=True,exist_ok=True);atomic_json(args.output,result)

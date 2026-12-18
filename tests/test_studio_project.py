@@ -16,7 +16,8 @@ class ProjectTests(unittest.TestCase):
                   "clips":[{"file":"clip.mp4","in":0,"out":2}],"audio":{"mode":"silent"},"segment_seconds":1,
                   "watermark":False,"covers":False}
             manifest=base/"edl.json";manifest.write_text(json.dumps(spec))
-            project=base/"project";initialize(manifest,assets,project)
+            (assets/"lyrics.txt").write_text("Test lyric")
+            project=base/"project";initialize(manifest,assets,project,["lyrics.txt"])
             from studio.segments import render_piece
             def interrupt(piece,paths,dest,work,size,*args,**kwargs):
                 if size[1]>size[0]:raise KeyboardInterrupt("fixture")
@@ -33,6 +34,7 @@ class ProjectTests(unittest.TestCase):
             with self.assertRaises(ValueError):restore(lean,base/"no-assets")
             restore(full,base/"restored-full")
             self.assertEqual(sha256(base/"restored-full/assets/clip.mp4"),sha256(assets/"clip.mp4"))
+            self.assertEqual((base/"restored-full/assets/lyrics.txt").read_text(),"Test lyric")
             # Remove original project: continue only from transferred bytes and original input.
             shutil.rmtree(project)
             restored=base/"new-project";restore(lean,restored,assets)

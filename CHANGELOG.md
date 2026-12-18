@@ -1,3 +1,7 @@
+# Studio 0.6.0-beta.1
+
+- Candidato beta de validación: preflight del entorno, ASR local aislado y acotado, número esperado de artefactos, conservación de letra/transcripción y limpieza de temporales interrumpidos. Gate de estabilidad explícito; producción real y navegador requieren evidencia perceptual.
+
 # Studio 0.5.3-alpha.1
 
 - Gestor de proyectos privados, respaldo portable completo o solo checkpoints, restauración con hashes, publicación parcial por formato validado, ejecución idempotente y estado exportable HTML. El anfitrión conserva el ZIP fuera del entorno efímero.

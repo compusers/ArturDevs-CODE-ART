@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-VERSION = "0.5.3-alpha.1"
+VERSION = "0.6.0-beta.1"
 FORMATS = {"horizontal": (1920, 1080), "vertical": (1080, 1920), "square": (1080, 1080)}
 PROFILES = ("music", "academy", "commercial", "documentary", "real-estate", "social")
 COLORS = ("natural", "teal-orange", "golden", "noir", "vintage", "cyberpunk", "dark", "cold", "dreamy")

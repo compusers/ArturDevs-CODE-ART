@@ -79,6 +79,10 @@ class Checkpoints:
                     self.state=obj
             except (ValueError,KeyError,TypeError):pass
         self.state["state"]="in_progress";self.state.pop("error",None);self.save()
+        # A prior SIGKILL may leave temp bytes; this work directory is locked by render().
+        for path in self.work.iterdir():
+            if path.is_file() and not path.is_symlink() and re.search(r"\.[0-9a-f]{32}\.part(?:\.[A-Za-z0-9]+)?$",path.name):
+                path.unlink(missing_ok=True)
 
     def save(self):atomic_json(self.path,self.state)
 
@@ -143,11 +147,13 @@ def status(root,key,verify_bytes=True):
         if state["signature"]!=key or not isinstance(items,dict):raise ValueError()
     except (ValueError,KeyError,TypeError):
         return {"signature":key,"state":"invalid_journal","artifacts":0,"valid":0}
-    valid=0
+    valid=0;verified_formats=[]
     for name,record in items.items():
         if not re.fullmatch(r"[A-Za-z0-9_.-]+",name) or name in (".",".."):continue
         p=path.parent/name
         if not isinstance(record,dict):continue
         if p.is_file() and not p.is_symlink() and p.stat().st_size==record.get("bytes") and (not verify_bytes or sha256(p)==record.get("sha256")):
             valid+=1
-    return {"signature":key,"state":state["state"],"artifacts":len(items),"valid":valid,"active":state.get("active"),"error":state.get("error"),"timeline_segments":len(state.get("timeline",[])),"byte_verification":verify_bytes}
+            if name.endswith("-verified.mp4"):
+                verified_formats.append(name.removesuffix("-verified.mp4"))
+    return {"signature":key,"state":state["state"],"artifacts":len(items),"valid":valid,"active":state.get("active"),"error":state.get("error"),"timeline_segments":len(state.get("timeline",[])),"byte_verification":verify_bytes,"expected_artifacts":state.get("expected_artifacts"),"verified_formats":verified_formats,"pending_formats":[x for x in state.get("expected_formats",[]) if x not in verified_formats]}

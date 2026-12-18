@@ -1,0 +1,72 @@
+{
+  "version": "0.6.0-beta.1",
+  "base": "0d85035fdba115ce618f5759ee38a743a0ccc701",
+  "branch": "studio/pilot",
+  "framework": "ad130151ec4add73a7d6f0ff8ec10ddd81941229",
+  "environment": {
+    "python": "3.12.16",
+    "ffmpeg": "7.1.6",
+    "pillow": true,
+    "numpy": true,
+    "local_asr": false,
+    "browser_executable": false
+  },
+  "unittest": {
+    "command": "python -m unittest discover -s tests -v",
+    "passed": 162,
+    "failed": 0,
+    "seconds": 78.843
+  },
+  "interrupt": {
+    "command": "PYTHONPATH=. python tests/studio_interrupt.py",
+    "terminated_process": true,
+    "before": 8,
+    "reused": 8,
+    "decoded": true,
+    "formats": [
+      "horizontal",
+      "vertical"
+    ]
+  },
+  "project_recovery": {
+    "verified_checkpoints_reused": 9,
+    "deleted_original": true,
+    "partial_output_sha_match": true,
+    "full_and_lean_zip": true
+  },
+  "music_revision": {
+    "verified_dependency_reuse": 5,
+    "actual_source_preflight": {
+      "formats": [
+        "horizontal",
+        "vertical"
+      ],
+      "cuts_each": 32,
+      "clock_exact": true,
+      "review_gate": true,
+      "lyrics_timestamps": false,
+      "final_real_render": false
+    }
+  },
+  "private_storage": {
+    "archive_roundtrip_byte_match": true,
+    "independent_chat": false
+  },
+  "dom": {
+    "studio_menu_checks": 13,
+    "academy_checks": 11,
+    "direct_menu": "passed DOM harness"
+  },
+  "browser": {
+    "status": "blocked",
+    "reason": "Chromium wrapper exits 127: executable missing"
+  },
+  "limitations": [
+    "normalization split only eligible frame aligned 30fps cuts; other takes whole",
+    "project backup requires host connector/space; no autonomous remote process",
+    "ASR local optional; real sung words not certified",
+    "real music final render and editorial review pending",
+    "independent chat and Academy browser/learner pilot pending"
+  ],
+  "stable_approved": false
+}

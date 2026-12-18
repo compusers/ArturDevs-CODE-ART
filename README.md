@@ -1,7 +1,7 @@
 # ArturDevs CODE ART Direct
 
 ## CODE ART STUDIO — modalidad candidata
-Para solicitudes de edición o posproducción sobre grabaciones aportadas activar [STUDIO](references/STUDIO.md) antes de aplicar el flujo Direct. Usar su EDL y módulos locales; no sustituir grabaciones por ilustraciones ni exigir reparto generado. Studio y Direct conservan contratos separados; las reglas de integridad, costos, revisión y marca siguen aplicando. Versión Studio 0.5.3-alpha.1, no estable.
+Para solicitudes de edición o posproducción sobre grabaciones aportadas activar [STUDIO](references/STUDIO.md) antes de aplicar el flujo Direct. Usar su EDL y módulos locales; no sustituir grabaciones por ilustraciones ni exigir reparto generado. Studio y Direct conservan contratos separados; las reglas de integridad, costos, revisión y marca siguen aplicando. Versión Studio 0.6.0-beta.1, no estable.
 
 
 **Una instrucción, configuración adaptativa, ilustraciones originales y video.**
@@ -54,3 +54,7 @@ La matriz [release/acceptance.json](release/acceptance.json) y el comando `pytho
 ## Studio 0.5 — producción musical y recuperación
 
 En la rama candidata `studio/pilot`, el render conserva fuentes normalizadas, audio común, segmentos finales y salidas verificadas mediante checkpoints SHA-256. Repetir el mismo comando después de una interrupción. `python -m studio menu` exporta un menú HTML local para configurar subtítulos, karaoke, marca y segmentos. `python -m studio align` alinea letra a palabras observadas en una transcripción temporizada; el ASR offline es opcional y no se instala automáticamente. Consultar [STUDIO](references/STUDIO.md). Direct main conserva su versión.
+
+## Studio 0.6.0-beta.1 — gestión de producción
+
+La rama `studio/pilot` ofrece el candidato beta con `reclock`, `project-init`, `project-revise`, `project-run`, `project-status`, `project-pack`, `project-restore` y `project-export`. Consultar [contrato Studio](references/STUDIO.md). Usar `doctor` para comprobar capacidades y `gate` para distinguir evidencia de pendientes. El anfitrión debe guardar y recuperar el ZIP en almacenamiento privado durable; el CLI no modifica ChatGPT ni sube medios. Direct main permanece inalterado. El candidato no es una publicación estable.

@@ -1,4 +1,4 @@
-# CODE ART STUDIO — 0.5.3-alpha.1
+# CODE ART STUDIO — 0.6.0-beta.1
 
 Modalidad candidata de edición y posproducción híbrida. Direct conserva su contrato, versión y gates. STUDIO trabaja sobre material nuevo aportado o autorizado para el proyecto; no obliga a generar ilustraciones ni reemplazar personas grabadas. El motor no adquiere derechos de uso ni verifica identidades.
 
@@ -137,3 +137,9 @@ El ZIP `full` contiene EDL, fuentes referenciadas, diario y checkpoints verifica
 2. Ejecutar lotes con presupuesto ajustado al tiempo del entorno y comprobar los estados. Tras pausa o formato verificado, crear un ZIP privado con el mismo identificador de proyecto y revisión; guardar en almacenamiento durable autorizado (por ejemplo, Biblioteca mediante su conector) y verificar guardado, tamaño, hash e ID. Mantener fuentes originales; nunca subirlas a GitHub.
 3. Si el entorno termina, recuperar ese ZIP por ID y los activos originales si se usó modo checkpoints. Restaurar en directorio privado nuevo, verificar bytes y reanudar. No regenerar recursos por un fallo de transferencia.
 4. Si el conector de almacenamiento no está disponible o el ZIP excede la cuota, detener con estado explícito y facilitar el checkpoint local; no prometer continuidad entre conversaciones. El CLI no sincroniza Library por sí mismo ni ejecuta trabajos tras finalizar el chat.
+
+## Validación beta (0.6.0-beta.1)
+
+`python -m studio doctor` descubre FFmpeg, FFprobe, filtros, codificadores y dependencias locales. El reconocimiento local opcional se ejecuta en proceso aislado con heartbeat y `align --command-timeout N`, sin descargar pesos. Un modelo instalado no demuestra precisión cantada. Importar marcas observadas si no está disponible. `project-init --extra letra.txt --extra transcripcion.json` conserva archivos de apoyo explícitos con el respaldo; no se ejecutan ni se asignan tiempos inventados.
+
+`project-status` informa artefactos esperados, formatos verificados/pendientes y estado del diario. El porcentaje de artefactos no equivale al tiempo de render restante. La salida final exige bytes verificados, reloj común, decodificación y revisión editorial. `python -m studio gate` devuelve 1 mientras existan criterios no aprobados; no promociona el canal por sí mismo. Consultar matriz de aceptación y reportes de QA. Beta significa candidato para pruebas, no producción estable.

@@ -115,3 +115,13 @@ Suite local acumulada: 29/29 pruebas (9 de 0.9.0 y 20 nuevas). Se ejecutaron dos
 - Fixtures sintéticos con audio común y video Full HD en ambas orientaciones, fotogramas de karaoke muestreados, área visible de marca, desactivación, corrupción y firma de cache.
 - Alineación a letra con palabras temporizadas observadas: verificar repeticiones, acentos, ausencia de interpolación, huella de audio ajeno y puerta de revisión. El adaptador ASR opcional necesita instalación/pesos locales; su precisión cantada no está certificada.
 - Informe: `tests/reports/studio-0.5.0-alpha.1.json`; la matriz `studio/acceptance.json` conserva bloqueos de estabilidad.
+
+## Studio 0.6.0-beta.1
+
+- Suite acumulada Python: 162/162 aprobadas (78.843 s) con Python 3.12.16 y FFmpeg 7.1.6. Direct preservado.
+- Interrupción de proceso real y reanudación: 8 artefactos verificados reutilizados; ambos formatos decodificados. Tras eliminación de una carpeta de proyecto de laboratorio, restauración en directorio nuevo con 9 checkpoints reutilizados y MP4 parcial con hash idéntico.
+- Cambio de audio con reloj idéntico: 5 dependencias visuales recuperadas, pista final distinta; reclock exacto al fotograma y bloqueo de revisión.
+- Dos EDL reales de 32 cortes cada una: inventario, intervalos y reloj del maestro de reemplazo verificados; borradores portables reimportados. Respaldo privado guardado y recuperado byte por byte. No contiene render final real ni marcas de palabra verificadas. No incluir identificadores de clientes o medios privados en el repositorio.
+- Validaciones DOM: Studio 13, Academy 11 y menú Direct. Navegador real bloqueado por ausencia del ejecutable Chromium (wrapper termina 127).
+- ASR local sin dependencia/pesos en el entorno; no simular canto ni consumir proveedor. Gate estable continúa bloqueado por revisión audiovisual real, activación/reanudación en conversación independiente, navegador, piloto Academy y aceptación.
+- Informe reproducible: `tests/reports/studio-0.6.0-beta.1.json`. Ejecutar `python -m studio doctor` y `python -m studio gate`; el segundo retorna 1 con bloqueos.

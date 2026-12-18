@@ -53,7 +53,7 @@ def _progress(stderr):
             result[k] = v.strip()
     return result
 
-def command(args, cwd=None, timeout=None):
+def command(args, cwd=None, timeout=None, *, capture_stderr=False):
     args = [str(x) for x in args]
     program = os.path.basename(args[0])
     limit = min(timeout or _timeout.get(), _timeout.get())
@@ -74,7 +74,7 @@ def command(args, cwd=None, timeout=None):
                      **_progress(exc.stderr))
         if process.returncode:
             raise RuntimeError(f"{program} failed: {err.decode(errors='replace')[-1800:]}")
-        return out
+        return err if capture_stderr else out
     except BaseException:
         _stop(process)
         raise

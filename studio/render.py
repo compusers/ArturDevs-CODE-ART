@@ -109,12 +109,17 @@ def render(plan,root,output,checkpoint_dir=None,*,budget_seconds=None,attempts=1
             stage=Path(tmp)/"deliverables";stage.mkdir()
             if plan["captions"]:
                 (stage/"captions.srt").write_text(srt(plan["captions"]),encoding="utf-8")
+            pieces=timeline(plan["clips"],plan["segment_frames"])
+            from studio.normalization import eligible
+            limit=plan["segment_frames"]
+            normalization_count=sum(1+((c["frames"]+limit-1)//limit if c["frames"]>limit and eligible(c,inventory[c["file"]]) else 0) for c in plan["clips"])
+            ck.state.update(timeline=pieces,expected_artifacts=(plan["audio"]["mode"]!="silent")+len(plan["formats"])*(normalization_count+len(pieces)+1+plan["watermark"]),
+                            expected_formats=plan["formats"])
+            ck.save()
             audio=None;reports={}
             if plan["audio"]["mode"]!="silent":
                 audio,_=ck.get("common.m4a",lambda p:audio_track(plan,root,work,inventory,p),
                     lambda p:verify_audio(p,plan["frames"]))
-            pieces=timeline(plan["clips"],plan["segment_frames"])
-            ck.state["timeline"]=pieces;ck.save()
             for name in plan["formats"]:
                 size=size_for(name,plan["quality"])
                 captions=None;logo=None;pos=None

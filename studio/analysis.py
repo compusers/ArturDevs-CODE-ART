@@ -45,14 +45,13 @@ def diagnostics(path):
     if stream(meta,"audio"):
         result.update(rhythm(path))
         # silencedetect writes diagnostic messages to stderr; run explicitly.
-        import subprocess
-        p=subprocess.run(["ffmpeg","-nostdin","-hide_banner",*LOCAL_INPUT,"-i",str(path),"-vn","-af","silencedetect=n=-35dB:d=0.5","-f","null","-"],capture_output=True,timeout=600,check=True)
-        lines=p.stderr.decode(errors="replace")
+        from studio.execution import command
+        lines=command(["ffmpeg","-nostdin","-hide_banner",*LOCAL_INPUT,"-i",str(path),"-vn","-af","silencedetect=n=-35dB:d=0.5","-f","null","-"],timeout=600,capture_stderr=True).decode(errors="replace")
         result["silence_starts"]=[float(x) for x in re.findall(r"silence_start: ([\d.]+)",lines)]
         result["silence_ends"]=[float(x) for x in re.findall(r"silence_end: ([\d.]+)",lines)]
     if stream(meta,"video"):
-        import subprocess
-        p=subprocess.run(["ffmpeg","-nostdin","-hide_banner",*LOCAL_INPUT,"-i",str(path),"-an","-vf","scale=320:-2,select=gt(scene\\,0.35),showinfo","-f","null","-"],capture_output=True,timeout=600,check=True)
-        result["scene_candidates"]=[float(x) for x in re.findall(r"pts_time:([\d.]+)",p.stderr.decode(errors="replace"))]
+        from studio.execution import command
+        logs=command(["ffmpeg","-nostdin","-hide_banner",*LOCAL_INPUT,"-i",str(path),"-an","-vf","scale=320:-2,select=gt(scene\\,0.35),showinfo","-f","null","-"],timeout=600,capture_stderr=True)
+        result["scene_candidates"]=[float(x) for x in re.findall(r"pts_time:([\d.]+)",logs.decode(errors="replace"))]
     result["review_required"]=True
     return result
