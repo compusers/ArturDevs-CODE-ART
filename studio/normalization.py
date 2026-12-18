@@ -1,6 +1,7 @@
 """Recoverable normalization for stateless, frame-aligned 30fps source cuts."""
 from studio.contract import FPS
 from studio.media import ff, verify
+from studio.concat_clock import write_listing
 
 def eligible(clip, source):
     return (clip["speed"] == 1 and not clip["stabilize"] and not clip["fade"]
@@ -27,6 +28,7 @@ def normalize_recoverable(ck, clip, root, work, name, size, index, limit, invent
         parts.append((path,count))
     def join(dest):
         listing=work/(prefix+".txt")
-        listing.write_text("".join(f"file '{p.name}'\nduration {n/FPS:.9f}\n" for p,n in parts),encoding="utf-8")
-        ff("-f","concat","-safe","1","-i",listing,"-map","0:v:0","-c","copy",dest,cwd=work)
+        if write_listing(listing, parts) != clip["frames"]:
+            raise ValueError("normalization concat frame count mismatch")
+        ff("-f","concat","-safe","1","-i",listing,"-map","0:v:0","-c","copy","-video_track_timescale","90000",dest,cwd=work)
     return ck.get(prefix+".mp4",join,lambda p:verify(p,size,clip["frames"],False),dependency=dep)[0]

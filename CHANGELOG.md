@@ -1,3 +1,8 @@
+# Studio 0.6.3-beta.1
+
+- Preparación de karaoke offline automatizada: selección del backend fonético verificado o guía acústica multibanda sin pesos; eventos medidos sin asignación de palabras, caché recuperable, editor con navegación acústica y bloqueo intacto de subtítulos no revisados.
+- Concatenación exacta por fronteras acumuladas; composición de base musical simple en una pasada H.264 por corte, manteniendo color, orientación y marca. Los montajes complejos conservan el flujo de dos etapas.
+
 # Studio 0.6.2-beta.1
 
 - Motor de pronunciación española, alineación forzada CTC y adaptador Wav2Vec2 local con pesos seguros verificados, retícula 20 ms, bloques recuperables y confidencia heurística. Preflight del maestro, diccionarios IPA, progreso y revisión humana por frase. Inferencia con pesos reales pendiente.

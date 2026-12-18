@@ -57,6 +57,12 @@ def main():
     phon.add_argument("--budget-seconds",type=int)
     phon.add_argument("--command-timeout",type=int,default=1200)
     phon.add_argument("--output",type=Path,required=True)
+    local=sub.add_parser("karaoke-local")
+    local.add_argument("audio",type=Path);local.add_argument("lyrics",type=Path)
+    local.add_argument("--model-dir",type=Path);local.add_argument("--pronunciations",type=Path)
+    local.add_argument("--checkpoint-dir",type=Path);local.add_argument("--threads",type=int,choices=range(1,9),default=4)
+    local.add_argument("--budget-seconds",type=int);local.add_argument("--command-timeout",type=int,default=1200)
+    local.add_argument("--output",type=Path,required=True);local.add_argument("--editor",type=Path)
     m=sub.add_parser("menu");m.add_argument("manifest",type=Path);m.add_argument("--output",type=Path,required=True)
     for name in ("project-init","project-revise","project-run","project-status","project-pack","project-restore","project-export"):
         cmd=sub.add_parser(name);cmd.add_argument("--project",type=Path,required=True)
@@ -153,6 +159,27 @@ def main():
             result={"output":str(args.output),"total_words":draft["total_words"],
                     "phonetic_matches":draft["phonetic_matches"],"review_required":True,
                     "checkpoint_dir":str(cache)}
+        elif args.command=="karaoke-local":
+            from studio.local_karaoke import prepare
+            from studio.karaoke import editor_html
+            from studio.checkpoint import atomic_json,cache_root
+            from studio.execution import RenderPaused
+            if args.output.exists() or (args.editor and (args.editor.exists() or args.editor.resolve()==args.output.resolve())):
+                raise ValueError("local karaoke output already exists or overlaps editor")
+            cache=cache_root(args.output,args.checkpoint_dir)
+            if args.editor and (args.editor.resolve().is_relative_to(cache) or cache.is_relative_to(args.editor.resolve())):
+                raise ValueError("editor and checkpoint directory must be disjoint")
+            try:
+                draft=prepare(args.audio,args.lyrics,cache,model_dir=args.model_dir,pronunciations=args.pronunciations,
+                    threads=args.threads,budget_seconds=args.budget_seconds,command_timeout=args.command_timeout)
+            except RenderPaused as exc:
+                print(json.dumps({"state":"paused","message":str(exc),"checkpoint_dir":str(cache)}));return 75
+            args.output.parent.mkdir(parents=True,exist_ok=True);atomic_json(args.output,draft)
+            if args.editor:editor_html(args.audio,args.lyrics,draft,args.editor)
+            result={"output":str(args.output),"editor":str(args.editor) if args.editor else None,
+                    "total_words":draft["total_words"],"phonetic_matches":draft.get("phonetic_matches",0),
+                    "acoustic_events":len(draft["acoustic_guide"]["events"]),
+                    "local_preparation":draft["local_preparation"],"checkpoint_dir":str(cache)}
         elif args.command.startswith("karaoke-"):
             from studio import karaoke
             from studio.lyrics import read_json

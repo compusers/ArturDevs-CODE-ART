@@ -119,6 +119,9 @@ def editor_html(audio,lyrics,draft,output):
     for line,base_line in zip(draft["lines"],expected["lines"]):
         if not isinstance(line,dict) or type(line.get("reviewed")) is not bool or not isinstance(line.get("words"),list) or any(not isinstance(w,dict) for w in line["words"]) or [w.get("text") for w in line["words"]]!=[w["text"] for w in base_line["words"]]:
             raise ValueError("editor draft text differs from canonical lyrics")
+    if "acoustic_guide" in draft:
+        from studio.acoustic_guide import validate_guide
+        validate_guide(draft["acoustic_guide"],expected["audio_sha256"],expected["audio_duration"])
     draft={**draft,"total_words":expected["total_words"],"audio_duration":expected["audio_duration"]}
     clean=json.dumps(draft,ensure_ascii=False).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
     base=Path(__file__).parent/"web"

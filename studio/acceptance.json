@@ -1,10 +1,10 @@
 {
-  "version": "0.6.2-beta.1",
+  "version": "0.6.3-beta.1",
   "stable_approved": false,
   "criteria": {
     "regression": {
       "status": "passed",
-      "evidence": "189/189 accumulated Python unittest checks (Direct and Studio) at 0.6.2-beta.1; 79.467 s."
+      "evidence": "200/200 accumulated Python unittest checks (including 11 native local/clock tests), 88.029 seconds. Studio simulated karaoke, menu and lesson DOM passed."
     },
     "ingest_edl": {
       "status": "passed",
@@ -36,7 +36,7 @@
     },
     "real_music_pilot": {
       "status": "pending",
-      "evidence": "pending: actual source bytes recovered; two 32-cut EDL drafts pass new clock and source preflight. Retiming/performance review and observed word timings remain mandatory. No real finished MP4 claimed."
+      "evidence": "Dos MP4 base Full HD de 6 667 fotogramas, 30 FPS exactos, decodificación íntegra y audio PCM idéntico producidos con optimización específica fuera del motor. Pendientes revisión perceptual de canto y marcas reales; no certifica sincronía labial."
     },
     "learner_pilot": {
       "status": "pending",
@@ -128,7 +128,7 @@
     },
     "phonetic_pilot_preflight": {
       "status": "passed",
-      "evidence": "Authorized real master decoded as 222.216 s, 196 canonical words, 924 candidate phones with three explicit provisional pronunciation overrides; 12 expected chunks. No acoustic inference or real timestamps."
+      "evidence": "Revalidación del texto cantado depurado: 167 palabras, 36 líneas, 739 fonemas léxicos, duración PCM 222.216 s y 12 bloques esperados; sin inferencia acústica de fonemas."
     },
     "phonetic_neural_inference": {
       "status": "pending",
@@ -137,6 +137,22 @@
     "phonetic_sung_accuracy": {
       "status": "pending",
       "evidence": "Requires real neural inference and independent listening review per phrase; score heuristic is not calibrated and cannot certify singing accuracy."
+    },
+    "local_acoustic_guide": {
+      "status": "passed",
+      "evidence": "Native DSP pulses, silence, invalid input, missing model, no guessed word times, wrong hash, cache reuse/corruption, lexical error, explicit model failure; synthetic checkpoint-only archive restored guide and reused exact data. Simulated editor navigation passed."
+    },
+    "local_acoustic_pilot": {
+      "status": "passed",
+      "evidence": "Real authorized master: 222.216 s decoded, 167 canonical words, 739 lexical phones, 1,069 spectral onset events, 1,112 RMS envelope points; reuse reproduced guide exactly; 167 words unmarked, no neural inference or listening certification."
+    },
+    "native_concat_clock": {
+      "status": "passed",
+      "evidence": "Actual FFmpeg stream-copy concat of 32 seven-frame cuts at 90 kHz returned 224 decodable frames, exact 30 FPS; cumulative microsecond arithmetic and normalized joins regression passed."
+    },
+    "single_pass_music_base": {
+      "status": "passed",
+      "evidence": "Synthetic dual preview with rotation, brand, shared audio and no source encode; real bounded one-second dual Full HD samples from two authorized rotated sources decoded 30 frames each, same PCM, visual samples inspected. Not a new full music render."
     }
   }
 }

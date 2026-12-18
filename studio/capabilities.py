@@ -18,5 +18,7 @@ def doctor(phonetic_model=None):
         tools["ffmpeg"]["required_encoders"]=all(f" {name} " in encoders for name in ("libx264","aac"))
     dependencies={name:importlib.util.find_spec(name) is not None for name in ("PIL","numpy","faster_whisper","playwright")}
     from studio.phonetic_model import readiness
-    return {"phonetic":readiness(phonetic_model),"version":VERSION,"python":sys.version.split()[0],"tools":tools,"dependencies":dependencies,
+    return {"acoustic_guide":{"available":bool(dependencies["numpy"] and all(tools.get(x,{}).get("available") for x in ("ffmpeg","ffprobe"))),
+                              "requires_weights":False,"word_alignment":False,"provider_calls":False},
+            "phonetic":readiness(phonetic_model),"version":VERSION,"python":sys.version.split()[0],"tools":tools,"dependencies":dependencies,
             "local_asr_ready":False,"note":"ASR additionally requires supplied verified local weights and song accuracy review."}

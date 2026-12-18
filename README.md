@@ -1,7 +1,7 @@
 # ArturDevs CODE ART Direct
 
 ## CODE ART STUDIO — modalidad candidata
-Para solicitudes de edición o posproducción sobre grabaciones aportadas activar [STUDIO](references/STUDIO.md) antes de aplicar el flujo Direct. Usar su EDL y módulos locales; no sustituir grabaciones por ilustraciones ni exigir reparto generado. Studio y Direct conservan contratos separados; las reglas de integridad, costos, revisión y marca siguen aplicando. Versión Studio 0.6.2-beta.1, no estable.
+Para solicitudes de edición o posproducción sobre grabaciones aportadas activar [STUDIO](references/STUDIO.md) antes de aplicar el flujo Direct. Usar su EDL y módulos locales; no sustituir grabaciones por ilustraciones ni exigir reparto generado. Studio y Direct conservan contratos separados; las reglas de integridad, costos, revisión y marca siguen aplicando. Versión Studio 0.6.3-beta.1, no estable.
 
 
 **Una instrucción, configuración adaptativa, ilustraciones originales y video.**
@@ -66,3 +66,7 @@ Importación de tiempos observados, borrador editable sin conexión, revisión p
 ### Motor fonético local
 
 Alineación CTC español, modelo Wav2Vec2 SafeTensors fijado por SHA-256, inferencia segmentada offline y revisión karaoke. Usar `python -m studio doctor --phonetic-model RUTA` y `karaoke-phonetic-preflight`. Consultar [STUDIO](references/STUDIO.md) para preparar pesos, reanudar bloques y revisar candidatos.
+
+## Studio 0.6.3-beta.1 — preparación local autónoma
+
+`python -m studio karaoke-local maestro.mp3 letra.txt --output borrador.json --editor editor.html` selecciona el backend acústico disponible sin instalar ni llamar proveedores. Sin modelo neuronal verificado, produce una guía de eventos espectrales y actividad de señal; conserva las palabras sin marcar. Ver [STUDIO](references/STUDIO.md) para el uso, caché y límites. La ruta nativa de render simple evita una generación H.264 intermedia y usa concatenación con reloj exacto.

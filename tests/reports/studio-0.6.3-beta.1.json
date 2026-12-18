@@ -1,0 +1,75 @@
+{
+  "version": "0.6.3-beta.1",
+  "channel": "beta",
+  "base_remote_commit": "058ec8116da5e15607c386d6896a6bde19b2ae65",
+  "framework_revision": "ad130151ec4add73a7d6f0ff8ec10ddd81941229",
+  "environment": {
+    "python": "3.12.16",
+    "ffmpeg": "7.1.6",
+    "numpy": "2.3.5",
+    "provider_calls": false,
+    "dependencies_installed": false
+  },
+  "regression": {
+    "command": "python -m unittest discover -s tests -v",
+    "passed": 200,
+    "failed": 0,
+    "seconds": 88.029,
+    "new_checks": 11
+  },
+  "dom": {
+    "karaoke": "passed; simulated event navigation and marking; real browser pending",
+    "studio_menu": 13,
+    "lesson": 11
+  },
+  "acoustic_pilot": {
+    "decoded_seconds": 222.216,
+    "canonical_words": 167,
+    "lexical_phones": 739,
+    "events": 1069,
+    "rms_points": 1112,
+    "signal_activity_regions": 2,
+    "word_timings": 0,
+    "backend": "acoustic-guide-only",
+    "guide_reused": true,
+    "guide_identity_equal": true,
+    "guide_reuse_seconds_measured": 0.353,
+    "user_interventions": 0
+  },
+  "portable_guide": {
+    "scope": "synthetic checkpoint-only archive and restore",
+    "reused": true,
+    "identity_equal": true
+  },
+  "concat": {
+    "scope": "actual synthetic 32 x 7 frames FFmpeg concat",
+    "decoded": true,
+    "fps": 30,
+    "frames": 224
+  },
+  "single_pass": {
+    "scope": "synthetic preview plus real bounded 1-second Full HD smoke",
+    "formats": {
+      "horizontal": [
+        1920,
+        1080
+      ],
+      "vertical": [
+        1080,
+        1920
+      ]
+    },
+    "frames_per_format": 30,
+    "identical_decoded_audio": true,
+    "visual_samples_inspected": true,
+    "full_real_render_this_release": false
+  },
+  "limits": [
+    "Neural weights/runtime absent; no acoustic phoneme recognition or word alignment performed on actual song.",
+    "Measured signal events may be voice or instruments.",
+    "No new complete pilot videos in this release; existing deliveries preserved.",
+    "Browser real interaction and listening review remain pending.",
+    "No comparative performance benchmark; structural reduction from two video encodes to one on eligible cuts."
+  ],
+  "stable_approved": false
+}

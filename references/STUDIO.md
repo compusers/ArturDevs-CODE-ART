@@ -1,4 +1,4 @@
-# CODE ART STUDIO — 0.6.2-beta.1
+# CODE ART STUDIO — 0.6.3-beta.1
 
 Modalidad candidata de edición y posproducción híbrida. Direct conserva su contrato, versión y gates. STUDIO trabaja sobre material nuevo aportado o autorizado para el proyecto; no obliga a generar ilustraciones ni reemplazar personas grabadas. El motor no adquiere derechos de uso ni verifica identidades.
 
@@ -205,3 +205,24 @@ Para un proyecto gestionado usar su directorio `checkpoints`, que ya está inclu
 Una palabra sólo obtiene candidato con cobertura fonética y evidencia mínima de los límites; el score es una heurística de evidencia, no confianza calibrada. Palabras sin soporte se dejan sin marcas. El editor distingue candidatos dorados y confirmación por frase; corregir cualquier candidato dudoso escuchando el maestro. No convertir una ruta CTC forzada en certificación, especialmente ante coros repetidos, melismas, voces simultáneas o ruido. No habilitar automáticamente subtítulos finales sin revisión. El render mantiene la elección off/frase/karaoke y el audio maestro inalterado.
 
 Las pruebas de alineación sintética y recuperación prueban el motor matemático, no el desempeño del modelo neuronal. Sin pesos y runtime local, el preflight no declara inferencia ni tiempos reales y el gate del piloto permanece pendiente.
+
+## Preparación autónoma local — 0.6.3-beta.1
+
+`karaoke-local` no solicita intervención, no instala dependencias ni intenta conectarse a proveedores; prepara un borrador privado asociado al SHA-256 de audio y letra. Selecciona el backend CTC únicamente cuando `--model-dir` identifica los pesos fijados, el runtime está presente y la pronunciación es válida. Si no está listo, conserva la letra sin marcas y calcula una guía acústica que no requiere pesos. Si una inferencia CTC iniciada falla o agota el tiempo, devuelve fallo o pausa con checkpoints; no sustituye silenciosamente ese resultado.
+
+```sh
+python -m studio doctor
+python -m studio karaoke-local maestro.mp3 letra.txt --pronunciations pronunciaciones.json --checkpoint-dir /proyecto/privado/checkpoints --output borrador-local.json --editor editor-local.html
+# Si ya están presentes el runtime compatible y los pesos verificados:
+python -m studio karaoke-local maestro.mp3 letra.txt --model-dir /ruta/modelo --checkpoint-dir /proyecto/privado/checkpoints --output borrador-ctc.json
+```
+
+El argumento `--pronunciations` es opcional. La guía mide RMS en dBFS, actividad de señal (no detección de voz) y máximos locales de flujo espectral multibanda en audio mono de 16 kHz. Retícula 20 ms, ventana centrada 40 ms y procesamiento FFT por lotes; envolvente con resolución 200 ms. Los eventos son cambios de energía/espectro de voz **o instrumentos**, no sílabas, pulsos musicales certificados ni palabras. El borrador conserva el texto exacto, las marcas vacías, el backend seleccionado, el estado del modelo y el resumen de pronunciación. El editor permite navegar al evento anterior/siguiente después de verificar el maestro. Las marcas siguen sujetas al gate de revisión; la guía nunca entra como procedencia válida de palabras.
+
+La guía cacheada se asocia al hash del maestro, algoritmo, versión NumPy y FFmpeg; el archivo JSON se valida y se reconstruye si faltan bytes o cambian sus huellas. El directorio de checkpoints tiene la misma estructura que el de render/CTC, compatible con el respaldo gestionado. Si cambia la letra y se conserva el maestro, se puede reutilizar la guía; no se reutilizan marcas de otra letra. Los límites siguen siendo 600 segundos y presupuestos de comandos; la guía de señal se calcula como un artefacto acotado y recuperable, no como bloques fonéticos.
+
+### Render base en una pasada
+
+El perfil musical sin subtítulos, transiciones ni efectos complejos, con tomas que caben completas en el límite de segmento, compone encuadre, corrección cromática y marca de agua directamente en el segmento final con H.264 CRF 19. Autodetección de orientación de FFmpeg. El resto conserva la ruta de normalización y composición segmentada. Ambas usan fronteras acumuladas en microsegundos para evitar deriva de redondeo al concatenar, pista AAC compartida y verificación estricta de 30 FPS, fotogramas, duración, hashes y decodificación. El informe de render identifica la ruta elegida. No supone validación perceptual ni garantía de velocidad en todos los equipos.
+
+Los cambios de versión invalidan firmas del motor para evitar mezclar renderizaciones incompatibles. Los MP4 ya entregados no se sobrescriben; los proyectos pueden recuperarse y volver a renderizar desde sus decisiones editoriales.

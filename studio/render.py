@@ -7,6 +7,7 @@ from studio.contract import FPS, FORMATS, sha256
 from studio.media import ff, preflight, verify, LOCAL_INPUT
 from studio.color import filters
 from studio.captions import srt, ass
+from studio.concat_clock import write_listing
 
 BRAND=Path(__file__).resolve().parents[1]/"assets/branding/ArturDevs-CodeArt-Blanco-Plata.svg"
 
@@ -19,7 +20,7 @@ def size_for(name,quality):
 def codec():
     return ["-c:v","libx264","-threads","2","-preset","veryfast","-crf","19","-pix_fmt","yuv420p","-color_range","tv","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-video_track_timescale","90000"]
 
-def normalize(c, root, work, name, size, i, out=None):
+def normalize(c, root, work, name, size, i, out=None, *, logo=None, position=None):
     w,h=size
     x,y=c["focus"].get(name,[.5,.5])
     vf=[f"setpts=(PTS-STARTPTS)/{c['speed']}",f"fps={FPS}"]
@@ -52,6 +53,12 @@ def normalize(c, root, work, name, size, i, out=None):
         bx,by=min(w-bw,int(bx*w)//2*2),min(h-bh,int(by*h)//2*2)
         graph.append(f"[{current}]split[copy][part];[part]crop={bw}:{bh}:{bx}:{by},boxblur=luma_radius=min(h\\,w)/6:luma_power=2:chroma_radius=min(ch\\,cw)/6:chroma_power=2[blur];[copy][blur]overlay={bx}:{by}[v]")
         current="v"
+    if logo:
+        args += ["-i",logo]
+        x,y=position
+        graph.append(f"[{len(c['overlays'])+1}:v]format=rgba[brand];[{current}][brand]overlay={x}:{y}[marked]")
+        graph.append("[marked]setsar=1,format=yuv420p,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709[out]")
+        current="out"
     args+=["-filter_complex",";".join(graph),"-map",f"[{current}]"]
     ff(*args,"-t",sec(c["frames"]),"-frames:v",c["frames"],"-an",*codec(),out,cwd=work)
     return out
@@ -90,6 +97,14 @@ def audio_track(plan,root,work,inventory,out=None):
     shutil.rmtree(audio_work)
     return out
 
+def single_pass_eligible(plan):
+    # A simple music base has one whole-source piece per cut. Complex
+    # timelines keep the recoverable two-pass path; do not weaken its gates.
+    return (plan["profile"]=="music" and not plan["captions"] and
+            all(not (c["transition"] or c["stabilize"] or c["fade"] or c["overlays"] or c["blur"] or c["lut"] or c["vignette"])
+                and c["frames"]<=plan["segment_frames"] for c in plan["clips"]))
+
+
 def render(plan,root,output,checkpoint_dir=None,*,budget_seconds=None,attempts=1):
     from studio.checkpoint import Checkpoints,cache_root,signature,lock,digest,engine_fingerprint
     from studio.segments import timeline,render_piece
@@ -112,8 +127,9 @@ def render(plan,root,output,checkpoint_dir=None,*,budget_seconds=None,attempts=1
             pieces=timeline(plan["clips"],plan["segment_frames"])
             from studio.normalization import eligible
             limit=plan["segment_frames"]
-            normalization_count=sum(1+((c["frames"]+limit-1)//limit if c["frames"]>limit and eligible(c,inventory[c["file"]]) else 0) for c in plan["clips"])
-            ck.state.update(timeline=pieces,expected_artifacts=(plan["audio"]["mode"]!="silent")+len(plan["formats"])*(normalization_count+len(pieces)+1+plan["watermark"]),
+            single_pass=single_pass_eligible(plan)
+            normalization_count=0 if single_pass else sum(1+((c["frames"]+limit-1)//limit if c["frames"]>limit and eligible(c,inventory[c["file"]]) else 0) for c in plan["clips"])
+            ck.state.update(timeline=pieces,render_path="single-pass" if single_pass else "two-pass",expected_artifacts=(plan["audio"]["mode"]!="silent")+len(plan["formats"])*(normalization_count+len(pieces)+1+plan["watermark"]),
                             expected_formats=plan["formats"])
             ck.save()
             audio=None;reports={}
@@ -132,29 +148,45 @@ def render(plan,root,output,checkpoint_dir=None,*,budget_seconds=None,attempts=1
                         lambda p:build(BRAND,work,name,size,plan["watermark_style"],p),
                         verify_logo)
                     pos=position(size,brand_meta["pixel_size"],plan["watermark_style"],name)
-                paths=[]
-                for i,c in enumerate(plan["clips"]):
-                    paths.append(normalize_recoverable(ck,c,root,work,name,size,i,
-                                                      plan["segment_frames"],inventory,normalize,engine))
                 done=[]
-                for i,piece in enumerate(pieces):
-                    used=[piece["clip"]] if piece["kind"]=="body" else [piece["clip"]-1,piece["clip"]]
-                    dependency=digest({"engine":engine,"stage":"visual","format":name,"size":size,"piece":piece,
-                        "sources":[ck.state["artifacts"][paths[j].name]["sha256"] for j in used],
-                        "logo":sha256(logo) if logo else None,"position":pos,
-                        "captions":sha256(captions) if captions else None})
-                    path,_=ck.get(f"{name}-segment-{i:04}.mp4",
-                        lambda p:render_piece(piece,paths,p,work,size,codec,logo,captions,pos),
-                        lambda p:verify(p,size,piece["frames"],False),dependency=dependency)
-                    done.append(path)
+                if single_pass:
+                    # Keep deterministic source orientation and native filter order.
+                    # Grade, frame crop and final watermark are composed before
+                    # the only H.264 generation, with one checkpoint per cut.
+                    for i,c in enumerate(plan["clips"]):
+                        source_names=[c["file"]]+([c["lut"]] if c["lut"] else [])+[o["file"] for o in c["overlays"]]
+                        dependency=digest({"engine":engine,"stage":"single-pass","format":name,"size":size,
+                            "clip":c,"sources":{k:inventory[k] for k in source_names},
+                            "logo":sha256(logo) if logo else None,"position":pos})
+                        path,_=ck.get(f"{name}-segment-{i:04}.mp4",
+                            lambda p:normalize(c,root,work,name,size,i,p,logo=logo,position=pos),
+                            lambda p:verify(p,size,c["frames"],False),dependency=dependency)
+                        done.append(path)
+                else:
+                    paths=[]
+                    for i,c in enumerate(plan["clips"]):
+                        paths.append(normalize_recoverable(ck,c,root,work,name,size,i,
+                                                          plan["segment_frames"],inventory,normalize,engine))
+                    done=[]
+                    for i,piece in enumerate(pieces):
+                        used=[piece["clip"]] if piece["kind"]=="body" else [piece["clip"]-1,piece["clip"]]
+                        dependency=digest({"engine":engine,"stage":"visual","format":name,"size":size,"piece":piece,
+                            "sources":[ck.state["artifacts"][paths[j].name]["sha256"] for j in used],
+                            "logo":sha256(logo) if logo else None,"position":pos,
+                            "captions":sha256(captions) if captions else None})
+                        path,_=ck.get(f"{name}-segment-{i:04}.mp4",
+                            lambda p:render_piece(piece,paths,p,work,size,codec,logo,captions,pos),
+                            lambda p:verify(p,size,piece["frames"],False),dependency=dependency)
+                        done.append(path)
                 listed=work/f"join-{name}.txt"
-                # Explicit duration prevents concat's microsecond rounding from accumulating at cuts.
-                listed.write_text("".join(f"file '{p.name}'\nduration {sec(piece['frames'])}\n" for p,piece in zip(done,pieces)))
+                # Round cumulative boundaries; individual rounding drifts over long montages.
+                if write_listing(listed, ((p, piece["frames"]) for p, piece in zip(done, pieces))) != plan["frames"]:
+                    raise ValueError("concat timeline frame count mismatch")
                 def mux(p):
                     args=["-f","concat","-safe","1","-i",listed]
                     if audio:args += ["-i",audio]
                     args += ["-map","0:v:0"]+(["-map","1:a:0"] if audio else ["-an"])
-                    ff(*args,"-c","copy","-t",sec(plan["frames"]),"-movflags","+faststart",p,cwd=work)
+                    ff(*args,"-c","copy","-t",sec(plan["frames"]),"-movflags","+faststart","-video_track_timescale","90000",p,cwd=work)
                 result,report=ck.get(f"{name}-verified.mp4",mux,
                     lambda p:verify(p,size,plan["frames"],audio is not None))
                 reports[name]=report
@@ -166,7 +198,7 @@ def render(plan,root,output,checkpoint_dir=None,*,budget_seconds=None,attempts=1
                 from studio.academy import export
                 export(plan["academy"],stage,plan["formats"][0])
             (stage/"render-report.json").write_text(json.dumps({"plan":plan,"sources":inventory,"outputs":reports,
-                    "checkpoint":{"signature":key,"segments_per_format":len(pieces),"reused":ck.reused,"built":ck.built,"dependency_reused":ck.dependency_reused}},indent=2,ensure_ascii=False))
+                    "checkpoint":{"signature":key,"render_path":"single-pass" if single_pass else "two-pass","segments_per_format":len(pieces),"reused":ck.reused,"built":ck.built,"dependency_reused":ck.dependency_reused}},indent=2,ensure_ascii=False))
             stage.rename(output)
             ck.completed()
     return reports

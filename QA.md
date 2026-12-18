@@ -145,3 +145,13 @@ Suite local acumulada: 29/29 pruebas (9 de 0.9.0 y 20 nuevas). Se ejecutaron dos
 - Preflight de audio autorizado: 222.216 s decodificados (222.2192 s metadatos), 42 frases, 196 palabras, 924 fonemas candidatos, 12 bloques previstos. Diccionario privado de tres pronunciaciones provisionales; no se publican sus contenidos ni los medios.
 - Modelo Wav2Vec2 español fijado por revisión y SHA-256 (SafeTensors); runtime y pesos no disponibles en ejecución. La inferencia real y exactitud del canto siguen pendientes. No se generaron tiempos reales ni video final; no se transmitió audio externamente.
 - Evidencia: `tests/reports/studio-0.6.2-beta.1.json`. Mantener gate estable cerrado.
+
+## Studio 0.6.3-beta.1 — operación local autónoma
+
+- Regresión acumulada: 200/200 pruebas Python (88,029 s), 11 nuevas de guía acústica, gates, reloj y render simple. DOM simulado de karaoke (navegación por eventos), menú (13) y lección (11) exitosos; navegador real pendiente.
+- Piloto real privado: 222,216 s PCM, 167 palabras y 739 fonemas léxicos; 1 069 eventos espectrales y 1 112 puntos RMS; reutilización exacta de guía, sin palabras con marcas. El análisis no reconoce voces ni determina fonemas del canto.
+- Respaldo: guía sintética empaquetada en ZIP de checkpoints y restaurada con reutilización exacta. El análisis de señal usa un solo artefacto acotado, no afirma inferencia neuronal.
+- Reloj: concatenación real de 32 segmentos sintéticos de siete fotogramas, 224 fotogramas decodificables y 30 FPS exactos.
+- Ruta de una pasada: prueba dual preview con metadatos de rotación, marca y pista común; prueba acotada real de 1 s, Full HD horizontal y vertical, 30 fotogramas cada una, audio PCM idéntico y muestras visuales inspeccionadas. No se generaron nuevos montajes completos ni se pretende medir una aceleración determinada.
+- Sin instalación de dependencias, descarga de pesos, proveedores ni cargos adicionales. La precisión de canto y aceptación estable siguen bloqueadas.
+- Evidencia: `tests/reports/studio-0.6.3-beta.1.json`.

@@ -3,6 +3,8 @@ const el=id=>document.getElementById(id);
 const original=JSON.parse(el("draft").textContent);
 let draft=JSON.parse(JSON.stringify(original)), selectedLine=0,selectedWord=0,verified=false,objectUrl=null,loadedFile=null;
 const player=el("audio"), audioHash=original.audio_sha256, duration=original.audio_duration;
+const guide=original.acoustic_guide;
+const events=guide?.audio_sha256===audioHash&&guide.word_alignment===false&&Array.isArray(guide.events)?guide.events.filter(e=>e?.kind==="spectral_onset"&&typeof e.time==="number"&&Number.isFinite(e.time)&&e.time>=0&&e.time<=duration).map(e=>e.time):[];
 const finite=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<=duration;
 const validWord=w=>finite(w.start)&&finite(w.end)&&w.end-w.start>=.01-1e-9&&["observed","manual","phonetic"].includes(w.source);
 const round=t=>Math.round(t*1000)/1000;
@@ -22,6 +24,11 @@ function render(){
  row.append(words);root.append(row);});root.scrollTop=scroll;
  el("selected").textContent="Frase "+(selectedLine+1)+" · "+current().text+(current().source==="phonetic"?" · candidato fonético, requiere escucha":"");
  ["mark-start","mark-end","play-line","back","forward","review","apply"].forEach(k=>el(k).disabled=!verified);
+ if(el("acoustic-guide")){
+  el("acoustic-guide").hidden=!guide;
+  el("acoustic-summary").textContent=events.length+" eventos acústicos detectados · navegación orientativa";
+  ["acoustic-prev","acoustic-next"].forEach(k=>el(k).disabled=!verified||!events.length);
+ }
  preview();
 }
 function preview(){
@@ -64,6 +71,16 @@ player.onpause=()=>{cancelAnimationFrame(animation);preview();};
 player.ontimeupdate=()=>{if(player.paused)preview();};
 el("back").onclick=()=>{if(verified)player.currentTime=Math.max(0,player.currentTime-.1);};
 el("forward").onclick=()=>{if(verified)player.currentTime=Math.min(duration,player.currentTime+.1);};
+function seekEvent(direction){
+ if(!verified||!events.length)return;
+ const t=player.currentTime||0;
+ const next=direction>0?events.find(x=>x>t+.025):events.slice().reverse().find(x=>x<t-.025);
+ if(next!==undefined){player.currentTime=next;preview();}
+}
+if(el("acoustic-guide")){
+ el("acoustic-prev").onclick=()=>seekEvent(-1);
+ el("acoustic-next").onclick=()=>seekEvent(1);
+}
 el("mark-start").onclick=()=>setTime("start");el("mark-end").onclick=()=>setTime("end");
 el("apply").onclick=apply;el("previous").onclick=()=>move(-1);el("next").onclick=()=>move(1);
 el("clear").onclick=()=>{Object.assign(current(),{start:null,end:null,source:"unmarked"});delete current().confidence;delete current().phone_coverage;delete current().reason;draft.lines[selectedLine].reviewed=false;select(selectedLine,selectedWord);};

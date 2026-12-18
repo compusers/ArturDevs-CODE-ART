@@ -1,6 +1,6 @@
 {
   "name": "CODE ART STUDIO",
-  "version": "0.6.2-beta.1",
+  "version": "0.6.3-beta.1",
   "channel": "beta",
   "base_direct": "1.0.0-rc.2",
   "stable_approved": false,
@@ -52,6 +52,10 @@
     "spanish-ipa-lexicon",
     "safe-pinned-acoustic-model",
     "phonetic-checkpoints",
-    "phonetic-review"
+    "phonetic-review",
+    "automatic-offline-karaoke-preparation",
+    "measured-acoustic-guide",
+    "exact-concat-clock",
+    "single-pass-music-base"
   ]
 }
