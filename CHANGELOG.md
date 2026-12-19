@@ -1,5 +1,10 @@
 # Studio 0.9.0-rc.1
 
+## Studio 0.10.0-alpha.2
+
+- Adaptadores opt-in Pixabay/Pexels; caché, límites y validación CDN
+- Evidencia: 8/8 pruebas acumuladas de Stock; respuestas API y transporte simulados, importación MP4 real, caché y rechazo de permisos/URL. Sin claves configuradas.
+
 ## Studio 0.10.0-alpha.1
 
 - Catálogo, licencias, orientación y créditos visibles

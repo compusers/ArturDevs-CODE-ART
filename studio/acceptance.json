@@ -1,5 +1,5 @@
 {
-  "version": "0.10.0-alpha.1",
+  "version": "0.10.0-alpha.2",
   "stable_approved": false,
   "criteria": {
     "regression": {
@@ -237,6 +237,10 @@
     "geo_real_dataset_pilot": {
       "status": "pending",
       "evidence": "Requiere conjunto geográfico real autorizado y revisión perceptual."
+    },
+    "stock_providers": {
+      "status": "passed",
+      "evidence": "8/8 pruebas acumuladas de Stock; respuestas API y transporte simulados, importación MP4 real, caché y rechazo de permisos/URL. Sin claves configuradas."
     }
   }
 }

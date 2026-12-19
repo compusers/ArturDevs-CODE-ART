@@ -1,6 +1,6 @@
 {
   "name": "CODE ART STUDIO",
-  "version": "0.10.0-alpha.1",
+  "version": "0.10.0-alpha.2",
   "channel": "alpha",
   "base_direct": "1.0.0-rc.2",
   "stable_approved": false,
@@ -83,6 +83,7 @@
     "moving-blur-mask",
     "local-batch-queue",
     "academy-e2e-smoke",
-    "media_catalogue"
+    "media_catalogue",
+    "stock_providers"
   ]
 }

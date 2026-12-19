@@ -92,11 +92,21 @@ def main():
             cmd.add_argument("--budget-seconds",type=int);cmd.add_argument("--command-timeout",type=int,default=1800)
             cmd.add_argument("--attempts",type=int,choices=(1,2,3),default=1)
     imp=sub.add_parser("stock-import");imp.add_argument("file",type=Path);imp.add_argument("--assets",type=Path,required=True);imp.add_argument("--catalog",type=Path,required=True);imp.add_argument("--metadata",type=Path,required=True)
+    ss=sub.add_parser("stock-search");ss.add_argument("provider",choices=("pixabay","pexels"));ss.add_argument("query");ss.add_argument("--cache",type=Path,required=True);ss.add_argument("--output",type=Path,required=True);ss.add_argument("--allow-network",action="store_true")
+    sd=sub.add_parser("stock-download");sd.add_argument("candidates",type=Path);sd.add_argument("--id",required=True);sd.add_argument("--format",choices=("horizontal","vertical","square"),required=True);sd.add_argument("--metadata",type=Path,required=True);sd.add_argument("--assets",type=Path,required=True);sd.add_argument("--catalog",type=Path,required=True);sd.add_argument("--allow-network",action="store_true")
     args=p.parse_args()
     try:
         if args.command=="stock-import":
             from studio.stock_catalog import register
             result=register(args.file,args.assets,args.catalog,load(args.metadata))
+        elif args.command=="stock-search":
+            from studio.stock_providers import search
+            from studio.checkpoint import atomic_json
+            if args.output.exists():raise ValueError("candidate output exists")
+            doc=search(args.provider,args.query,args.cache,args.allow_network);args.output.parent.mkdir(parents=True,exist_ok=True);atomic_json(args.output,doc);result={"output":str(args.output),"count":len(doc["candidates"]),"cached":doc["cached"],"review_required":True}
+        elif args.command=="stock-download":
+            from studio.stock_providers import download
+            result=download(load(args.candidates),args.id,args.format,load(args.metadata),args.assets,args.catalog,args.allow_network)
         elif args.command=="gate":
             from studio.gate import evaluate
             result=evaluate();print(json.dumps(result,indent=2));return 0 if result["stable_approved"] else 1

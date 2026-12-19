@@ -1,0 +1,10 @@
+{
+  "version": "0.10.0-alpha.2",
+  "release_channel": "candidate",
+  "scope": "Adaptadores opt-in Pixabay/Pexels; caché, límites y validación CDN",
+  "evidence": "8/8 pruebas acumuladas de Stock; respuestas API y transporte simulados, importación MP4 real, caché y rechazo de permisos/URL. Sin claves configuradas.",
+  "stable_approved": false,
+  "base_revision": "55b18d0a9298f96053a21194f0db4fed8596ed02",
+  "external_live_download": false,
+  "cost_additional": 0
+}

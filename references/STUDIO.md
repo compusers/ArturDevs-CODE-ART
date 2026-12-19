@@ -1,4 +1,4 @@
-# CODE ART STUDIO — 0.10.0-alpha.1
+# CODE ART STUDIO — 0.10.0-alpha.2
 
 Modalidad candidata de edición y posproducción híbrida. Direct conserva su contrato, versión y gates. STUDIO trabaja sobre material nuevo aportado o autorizado para el proyecto; no obliga a generar ilustraciones ni reemplazar personas grabadas. El motor no adquiere derechos de uso ni verifica identidades.
 
@@ -263,7 +263,7 @@ Las capas PNG de un clip admiten `"motion":{"x":0.8,"y":0.2,"ease":"smooth"}` co
 
 Desde el reproductor se exporta progreso JSON. `python -m studio academy-xapi progreso.json --account alumno-prueba --account-homepage https://example.org --activity https://example.org/curso --output declaracion.json` genera una declaración local; sustituir identificadores por los autorizados. No incluye envío al LRS. Los flujos LMS reales requieren prueba y validación independiente.
 
-## Producción local avanzada — 0.10.0-alpha.1
+## Producción local avanzada — 0.10.0-alpha.2
 
 Modo nuevo `audio.mode="mix"` con `tracks` de 1–12 entradas: file, role (voice/music/sfx), start, in, out, gain (opcional), fade_in y fade_out (opcional), en segundos. `audio.ducking=true` requiere voz y música; mixtura y limitador producen una única pista compartida por formatos. `audio.mode="master"` sigue preservado. Filtrado de ruido es optativo en la voz; normalización final es optativa. No se estiman datos ausentes.
 
@@ -276,3 +276,11 @@ Prueba reproducible sin activos privados: `python -m examples.studio_academy_smo
 ### Stock Media Engine: importación local
 `python -m studio stock-import clip.mp4 --assets assets --catalog assets/catalog.json --metadata metadata.json`
 importa un vídeo revisado, valida decodificación, SHA-256 y registra una copia deduplicada. Añadir `"media_policy":{"catalog":"catalog.json","external":true,"geo":true,"native_orientation":true,"purpose":"commercial","budget":"free"}` a la EDL. Todos los clips requieren una entrada; el catálogo se incluye en project-init/pack/restore. Las EDL independientes permiten preservar el aspecto nativo de todos los planos. La atribución visible nunca depende de la marca de agua.
+
+### Adaptadores oficiales opcionales
+```sh
+python -m studio stock-search pixabay "café urbano" --cache /ruta/privada/cache --output /ruta/privada/candidatos.json --allow-network
+python -m studio stock-download /ruta/privada/candidatos.json --id ID --format horizontal --metadata /ruta/privada/revisado.json --assets assets --catalog assets/catalog.json --allow-network
+```
+Configurar `PIXABAY_API_KEY` o `PEXELS_API_KEY` por variables de entorno privadas solo con acceso gratuito autorizado. Sin `--allow-network`, la búsqueda se limita al caché válido y la descarga se bloquea. El comando de búsqueda no prueba la licencia del recurso. Seleccionar y revisar una ficha específica antes del comando de descarga. La edición, render y recuperación no necesitan red; no se incluyen claves, archivos descargados ni cachés en el repositorio.
+- Documentación: https://pixabay.com/api/docs/ y https://www.pexels.com/api/documentation/
