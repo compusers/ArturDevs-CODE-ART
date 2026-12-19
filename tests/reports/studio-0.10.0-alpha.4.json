@@ -1,0 +1,10 @@
+{
+  "version": "0.10.0-alpha.4",
+  "release_channel": "candidate",
+  "scope": "GeoJSON local, cámara 2D, rutas, etiquetas y créditos; render recuperable",
+  "evidence": "2/2 pruebas Geo; MP4 de 15 fotogramas en ambas orientaciones, ingestión de salida y 4 checkpoints reutilizados con hash idéntico; datos sintéticos.",
+  "stable_approved": false,
+  "base_revision": "55b18d0a9298f96053a21194f0db4fed8596ed02",
+  "external_live_download": false,
+  "cost_additional": 0
+}

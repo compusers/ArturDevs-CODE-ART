@@ -96,6 +96,7 @@ def main():
     sd=sub.add_parser("stock-download");sd.add_argument("candidates",type=Path);sd.add_argument("--id",required=True);sd.add_argument("--format",choices=("horizontal","vertical","square"),required=True);sd.add_argument("--metadata",type=Path,required=True);sd.add_argument("--assets",type=Path,required=True);sd.add_argument("--catalog",type=Path,required=True);sd.add_argument("--allow-network",action="store_true")
     sg=sub.add_parser("stock-suggest");sg.add_argument("brief",type=Path);sg.add_argument("--assets",type=Path,required=True);sg.add_argument("--catalog",required=True);sg.add_argument("--master");sg.add_argument("--output",type=Path,required=True);sg.add_argument("--skip-scene-detection",action="store_true")
     sa=sub.add_parser("stock-approve");sa.add_argument("draft",type=Path);sa.add_argument("--assets",type=Path,required=True);sa.add_argument("--format",choices=("horizontal","vertical","square"),required=True);sa.add_argument("--confirm-review",action="store_true");sa.add_argument("--output",type=Path,required=True)
+    geo=sub.add_parser("geo-render");geo.add_argument("manifest",type=Path);geo.add_argument("--assets",type=Path,required=True);geo.add_argument("--output",type=Path,required=True);geo.add_argument("--checkpoint-dir",type=Path);geo.add_argument("--budget-seconds",type=int)
     args=p.parse_args()
     try:
         if args.command=="stock-import":
@@ -115,6 +116,12 @@ def main():
             if args.output.exists():raise ValueError("output exists")
             obj=suggest(load(args.brief),args.assets,args.catalog,args.master,not args.skip_scene_detection) if args.command=="stock-suggest" else approve(load(args.draft),args.format,args.assets,args.confirm_review)
             args.output.parent.mkdir(parents=True,exist_ok=True);atomic_json(args.output,obj);result={"output":str(args.output),"review_required":args.command=="stock-suggest"}
+        elif args.command=="geo-render":
+            from studio.geo_render import generate
+            from studio.execution import RenderPaused
+            if args.budget_seconds is not None and not 1<=args.budget_seconds<=86400:raise ValueError("invalid geo budget")
+            try:result=generate(load(args.manifest),args.assets,args.output,args.checkpoint_dir,args.budget_seconds)
+            except RenderPaused as exc:print(json.dumps({"state":"paused","message":str(exc)}));return 75
         elif args.command=="gate":
             from studio.gate import evaluate
             result=evaluate();print(json.dumps(result,indent=2));return 0 if result["stable_approved"] else 1

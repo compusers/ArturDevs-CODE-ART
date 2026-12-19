@@ -9,6 +9,7 @@ VIDEO_EXTENSIONS=(".mp4",".mov",".mkv",".webm",".m4v")
 # Explicitly supported grants only. A licence name is not proof of rights.
 GRANTS={
  ("local","owned"): (True,False,"original"),
+ ("local","owned-geo"): (True,False,"geo"),
  ("pixabay","pixabay-content"): (True,False,"stock"),
  ("pexels","pexels"): (True,False,"stock"),
  ("videezy","videezy-standard"): (True,True,"stock"),

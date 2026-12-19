@@ -1,4 +1,4 @@
-# CODE ART STUDIO — 0.10.0-alpha.3
+# CODE ART STUDIO — 0.10.0-alpha.4
 
 Modalidad candidata de edición y posproducción híbrida. Direct conserva su contrato, versión y gates. STUDIO trabaja sobre material nuevo aportado o autorizado para el proyecto; no obliga a generar ilustraciones ni reemplazar personas grabadas. El motor no adquiere derechos de uso ni verifica identidades.
 
@@ -263,7 +263,7 @@ Las capas PNG de un clip admiten `"motion":{"x":0.8,"y":0.2,"ease":"smooth"}` co
 
 Desde el reproductor se exporta progreso JSON. `python -m studio academy-xapi progreso.json --account alumno-prueba --account-homepage https://example.org --activity https://example.org/curso --output declaracion.json` genera una declaración local; sustituir identificadores por los autorizados. No incluye envío al LRS. Los flujos LMS reales requieren prueba y validación independiente.
 
-## Producción local avanzada — 0.10.0-alpha.3
+## Producción local avanzada — 0.10.0-alpha.4
 
 Modo nuevo `audio.mode="mix"` con `tracks` de 1–12 entradas: file, role (voice/music/sfx), start, in, out, gain (opcional), fade_in y fade_out (opcional), en segundos. `audio.ducking=true` requiere voz y música; mixtura y limitador producen una única pista compartida por formatos. `audio.mode="master"` sigue preservado. Filtrado de ruido es optativo en la voz; normalización final es optativa. No se estiman datos ausentes.
 
@@ -287,3 +287,7 @@ Configurar `PIXABAY_API_KEY` o `PEXELS_API_KEY` por variables de entorno privada
 
 ### Selección asistida y reloj musical
 `stock-suggest brief.json --assets assets --catalog catalog.json --master master.mp3 --output draft.json` produce una propuesta por formato. El brief declara duración, formatos independientes y escenas contiguas `{"end":segundos,"query":"palabras clave"}`. Opcionalmente `snap_seconds` (0–0.25) ajusta cortes cercanos a onsets medidos, y `transition` (0–0.5) define fundidos. Se buscan coincidencias léxicas en etiquetas, duración nativa y límites de escena candidatos obtenidos por FFmpeg; el resultado no es reconocimiento semántico del vídeo ni una certificación de ritmo o sincronización labial. No se rellenan huecos con recursos ajenos o repetidos. `stock-approve draft.json --assets assets --format horizontal --confirm-review --output edit.json` exige revisión humana expresa, comprueba huellas, duración y preflight, y exporta una EDL sin publicar ni renderizar.
+
+### Geo Motion 2D
+`python -m studio geo-render geo.json --assets assets --output /ruta/nueva --checkpoint-dir /ruta/privada/cache --budget-seconds 60`
+renderiza una animación de 0.5–30 s, 30 FPS, formatos nativos independientes. El manifiesto declara archivo GeoJSON, huella SHA-256, metadatos de licencia revisados, formatos, calidad y keyframes de cámara (`time, center:[lon,lat], span`). Las propiedades opcionales `role` (land, water, road, route, building, poi) y `name` dirigen el estilo. Usa geometría proporcionada; no scrapea Maps, Earth ni teselas OSM. Los puntos y rutas deben ser válidos y comprobados. La salida incluye un MP4 y metadatos por formato, listos para `stock-import`, y el informe de verificación. La atribución del mapa es independiente del isotipo. Dependencias actuales: Pillow y FFmpeg, sin servicios de pago.

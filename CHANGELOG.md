@@ -1,5 +1,10 @@
 # Studio 0.9.0-rc.1
 
+## Studio 0.10.0-alpha.4
+
+- GeoJSON local, cámara 2D, rutas, etiquetas y créditos; render recuperable
+- Evidencia: 2/2 pruebas Geo; MP4 de 15 fotogramas en ambas orientaciones, ingestión de salida y 4 checkpoints reutilizados con hash idéntico; datos sintéticos.
+
 ## Studio 0.10.0-alpha.3
 
 - Selección léxica, candidatos de escena, reloj y aprobación EDL

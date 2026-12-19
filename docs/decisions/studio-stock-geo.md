@@ -11,3 +11,6 @@ Los únicos destinos de búsqueda son los endpoints oficiales de Pixabay y Pexel
 
 ## Selección editorial (alpha.3)
 La selección es determinista y explicable (etiquetas, duración, aspecto, intervalos candidatos de cambio de plano). Un reloj compartido con cortes ajustables a onsets medidos mantiene la duración exacta entre las EDL independientes. Es deliberadamente conservador: si no hay coincidencias utilizables, retorna escenas sin resolver; no inventa marcas, no estira o repite vídeos, no autoriza su uso automáticamente. Una aprobación explícita recompone una EDL, valida SHA-256 del catálogo y maestro y ejecuta preflight.
+
+## Cartografía local (alpha.4)
+Se admite GeoJSON FeatureCollection revisado y vinculado por SHA-256: puntos, líneas, polígonos y sus variantes múltiples. Las rutas provienen de geometrías aportadas; no se calculan rutas de navegación ni se infieren coordenadas. La cámara 2D interpola centro y escala, renderiza cada aspecto de forma independiente, y conserva atribución visible. Los mapas son representaciones estilizadas, no capturas satelitales. Los segmentos de hasta 60 fotogramas se validan y se reanudan con el sistema de checkpoints de Studio. GeoJSON debe recortarse al área pertinente y separarse en el antimeridiano si procede; no se predescargan teselas públicas de OSM.

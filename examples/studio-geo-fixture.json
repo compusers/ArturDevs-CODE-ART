@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "dataset": "studio-geo-fixture.geojson",
+  "dataset_sha256": "de266e74d1777da03277d5f99685d4944055a439b43984ccd7ecc0b988f4010d",
+  "metadata": {
+    "provider": "local",
+    "license": "owned-geo",
+    "kind": "geo",
+    "asset_id": "synthetic-geo-fixture",
+    "author": "CODE ART Studio synthetic fixture",
+    "source_url": "",
+    "license_url": "",
+    "reviewed": true,
+    "review_date": "2026-12-19",
+    "credit": "Geometría ficticia de prueba",
+    "tags": [
+      "mapa",
+      "ruta"
+    ],
+    "rights_confirmed": true,
+    "cost": "free"
+  },
+  "title": "Demostración cartográfica",
+  "formats": [
+    "horizontal",
+    "vertical"
+  ],
+  "quality": "preview",
+  "duration": 3,
+  "camera": [
+    {
+      "time": 0,
+      "center": [
+        0,
+        0
+      ],
+      "span": 3
+    },
+    {
+      "time": 3,
+      "center": [
+        0.5,
+        0.4
+      ],
+      "span": 1.5
+    }
+  ],
+  "route_progress": true
+}
