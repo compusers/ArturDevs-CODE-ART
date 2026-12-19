@@ -1,6 +1,6 @@
 {
   "name": "CODE ART STUDIO",
-  "version": "0.10.0-alpha.4",
+  "version": "0.10.0-alpha.5",
   "channel": "alpha",
   "base_direct": "1.0.0-rc.2",
   "stable_approved": false,
@@ -86,6 +86,7 @@
     "media_catalogue",
     "stock_providers",
     "stock_editorial",
-    "geo_motion_2d"
+    "geo_motion_2d",
+    "geo_motion_3d"
   ]
 }

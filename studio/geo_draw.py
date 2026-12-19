@@ -8,7 +8,7 @@ def camera_at(keys,frame):
     for a,b in zip(keys,keys[1:]):
         if frame<=b["frame"]:
             t=max(0,min(1,(frame-a["frame"])/(b["frame"]-a["frame"])));t=t*t*(3-2*t)
-            return {"center":[x+(y-x)*t for x,y in zip(a["center"],b["center"])],"span":math.exp(math.log(a["span"])*(1-t)+math.log(b["span"])*t)}
+            return {"center":[x+(y-x)*t for x,y in zip(a["center"],b["center"])],"span":math.exp(math.log(a["span"])*(1-t)+math.log(b["span"])*t),"pitch":a.get("pitch",0)+(b.get("pitch",0)-a.get("pitch",0))*t,"heading":a.get("heading",0)+((b.get("heading",0)-a.get("heading",0)+180)%360-180)*t}
     return keys[-1]
 
 def projector(camera,size):
@@ -38,7 +38,7 @@ def overlay(image,title,credit):
         # Keep title legible regardless of map detail.
         text=title
         while d.textlength(text,font=f)>w-2*margin and len(text)>1:text=text[:-1]
-        d.rounded_rectangle((margin,margin,margin+d.textlength(text,font=f)+20,margin+f.size+16),radius=8,fill="#101d2d")
+        d.rounded_rectangle((margin,margin,margin+d.textlength(text,font=f)+20,margin+getattr(f,"size",12)+16),radius=8,fill="#101d2d")
         d.text((margin+10,margin+6),text,font=f,fill="white")
     if credit:
         words=credit.split();lines=[];current=""
@@ -55,12 +55,15 @@ def overlay(image,title,credit):
                 while cut>1 and d.textlength(line[:cut],font=small)>w-2*margin-20:cut-=1
                 wrapped.append(line[:cut]);line=line[cut:]
             wrapped.append(line)
-        line_h=max(14,round(small.size*1.35));top=h-margin-line_h*len(wrapped)-12
+        line_h=max(14,round(getattr(small,"size",11)*1.35));top=h-margin-line_h*len(wrapped)-12
         d.rectangle((margin,top,w-margin,h-margin),fill="#101d2d")
         for i,line in enumerate(wrapped):d.text((margin+10,top+6+i*line_h),line,font=small,fill="white")
     return image
 
 def paint(plan,size,frame):
+    if plan["mode"]=="3d":
+        from studio.geo_perspective import paint_perspective
+        return paint_perspective(plan,size,frame)
     im=Image.new("RGB",size,COLORS["background"]);d=ImageDraw.Draw(im);w,h=size
     cam=camera_at(plan["camera"],frame);project=projector(cam,size)
     unit=max(2,round(min(w,h)*.006))

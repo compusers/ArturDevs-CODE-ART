@@ -22,7 +22,7 @@ class Geo(unittest.TestCase):
             p=Path(t);s=fixture(p);plan=resolve_geo(s,p)
             self.assertNotEqual(paint(plan,(320,180),0).tobytes(),paint(plan,(320,180),14).tobytes())
             self.assertAlmostEqual(camera_at(plan["camera"],15)["span"],1.5)
-            for invalid in ({**s,"dataset_sha256":"0"*64},{**s,"camera":[{"time":0,"span":1,"center":[500,0]},s["camera"][1]]},{**s,"mode":"3d"}):
+            for invalid in ({**s,"dataset_sha256":"0"*64},{**s,"camera":[{"time":0,"span":1,"center":[500,0]},s["camera"][1]]},{**s,"mode":"4d"}):
                 with self.assertRaises(ValueError):resolve_geo(invalid,p)
     def test_real_dual_export_and_ingest(self):
         with tempfile.TemporaryDirectory() as t:

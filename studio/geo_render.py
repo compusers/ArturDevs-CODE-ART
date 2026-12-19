@@ -36,6 +36,7 @@ def generate(obj,assets,output,checkpoint=None,budget_seconds=None):
                 metadata={**plan["metadata"],"asset_id":f"geo-{key[:24]}-{fmt}"};atomic_json(stage/f"{fmt}-metadata.json",metadata)
                 reports[fmt]=r
             if sha256(Path(assets)/plan["dataset"])!=plan["dataset_sha256"]:raise ValueError("dataset changed during render")
-            report={"mode":plan["mode"],"source":plan["dataset"],"source_sha256":plan["dataset_sha256"],"frames":plan["frames"],"outputs":reports,"signature":key,"reused":ck.reused,"built":ck.built,"cartography":"stylized from supplied geometry; not satellite imagery"}
+            if plan.get("terrain") and sha256(Path(assets)/plan["terrain"]["file"])!=plan["terrain"]["sha256"]:raise ValueError("terrain changed during render")
+            report={"mode":plan["mode"],"source":plan["dataset"],"source_sha256":plan["dataset_sha256"],"frames":plan["frames"],"outputs":reports,"signature":key,"reused":ck.reused,"built":ck.built,"terrain":{k:plan["terrain"][k] for k in ("file","sha256","metadata")} if plan.get("terrain") else None,"cartography":"stylized from supplied geometry; not satellite imagery"}
             atomic_json(stage/"geo-report.json",report);stage.rename(output);ck.completed()
     return report

@@ -1,5 +1,10 @@
 # Studio 0.9.0-rc.1
 
+## Studio 0.10.0-alpha.5
+
+- Cámara perspectiva 3D, alturas explícitas y malla de relieve local con huella y licencias
+- Evidencia: 3/3 pruebas Geo acumuladas; render H.264 real de perspectiva y malla sintética, interpolación de elevación y rechazo de fuente alterada.
+
 ## Studio 0.10.0-alpha.4
 
 - GeoJSON local, cámara 2D, rutas, etiquetas y créditos; render recuperable

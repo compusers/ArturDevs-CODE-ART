@@ -14,3 +14,6 @@ La selección es determinista y explicable (etiquetas, duración, aspecto, inter
 
 ## Cartografía local (alpha.4)
 Se admite GeoJSON FeatureCollection revisado y vinculado por SHA-256: puntos, líneas, polígonos y sus variantes múltiples. Las rutas provienen de geometrías aportadas; no se calculan rutas de navegación ni se infieren coordenadas. La cámara 2D interpola centro y escala, renderiza cada aspecto de forma independiente, y conserva atribución visible. Los mapas son representaciones estilizadas, no capturas satelitales. Los segmentos de hasta 60 fotogramas se validan y se reanudan con el sistema de checkpoints de Studio. GeoJSON debe recortarse al área pertinente y separarse en el antimeridiano si procede; no se predescargan teselas públicas de OSM.
+
+## Perspectiva local (alpha.5)
+El modo 3D utiliza CPU/Pillow con proyección perspectiva, cámara inclinada y rumbo interpolado, malla de elevación regional y extrusiones con alturas explícitas. Orden de pintado aproximado; no fotorrealismo, oclusión física, texturas satelitales ni navegación. No se inventan datos topográficos: si no se proporciona malla, se renderiza plano. La atribución combinada de la cartografía y la elevación se integra en la imagen, y ambas huellas figuran en el informe. MapLibre, Blender y proveedores de DEM adicionales quedan como alternativas futuras, no dependencias requeridas.

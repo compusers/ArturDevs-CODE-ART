@@ -1,0 +1,10 @@
+{
+  "version": "0.10.0-alpha.5",
+  "release_channel": "candidate",
+  "scope": "Cámara perspectiva 3D, alturas explícitas y malla de relieve local con huella y licencias",
+  "evidence": "3/3 pruebas Geo acumuladas; render H.264 real de perspectiva y malla sintética, interpolación de elevación y rechazo de fuente alterada.",
+  "stable_approved": false,
+  "base_revision": "55b18d0a9298f96053a21194f0db4fed8596ed02",
+  "external_live_download": false,
+  "cost_additional": 0
+}
