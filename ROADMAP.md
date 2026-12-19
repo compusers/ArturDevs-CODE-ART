@@ -53,3 +53,14 @@ Los hitos iniciales forman un único candidato versionado; no se publican versio
 ## Fase posterior: Studio Windows
 
 Tras aceptar el núcleo estable, construir interfaz de escritorio separada con binarios de FFmpeg revisados, timeline multipista no destructiva, biblioteca, proxy media, keyframes, FX/filtros/transiciones, render en segundo plano, historial y recuperación. Validar primero en Windows; no declarar instalador sin compilación y prueba del entorno objetivo.
+
+## Ampliación candidata: Stock Media y Geo Motion (costo incremental cero)
+| Versión Studio | Entregable |
+|---|---|
+| 0.10.0-alpha.1 | Catálogo y licencias, importación local y orientación estricta |
+| 0.10.0-alpha.2 | Adaptadores oficiales Pixabay/Pexels con transporte y caché acotados |
+| 0.10.0-alpha.3 | Selección asistida de fragmentos y reloj musical |
+| 0.10.0-alpha.4 | Cartografía animada local 2D |
+| 0.10.0-alpha.5 | Cámara, relieve y extrusión local |
+| 0.10.0-beta.1 | Integración, recuperación, regresión y evidencia candidata |
+La aceptación estable mantiene todos los gates previos; sin fase Windows ni promoción automática.

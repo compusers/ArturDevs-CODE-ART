@@ -1,0 +1,7 @@
+# Stock Media y Geo Motion
+## Arquitectura
+El renderizador y los proyectos permanecen locales. La adquisición de recursos se separa del montaje; el catálogo vincula la declaración revisada de licencia, autor, URL pública, fecha, costo, atribución y SHA-256 de los bytes. Las licencias no son inferidas a partir de un dominio. Los permisos de personas, propiedad y marcas deben revisarse de manera independiente. No se almacenan claves ni recursos de clientes en Git.
+
+El contrato opcional `media_policy` activa la inspección de todos los clips. La política por defecto del módulo es comercial, gratuita, recursos externos y geográficos habilitados, aspecto nativo estricto. Renderizar cada orientación con una EDL independiente: 16:9, 9:16 o 1:1 exactos después de rotación. El flujo anterior sin este campo mantiene compatibilidad; no se deduce la procedencia de sus medios. La cobertura actual comprende los vídeos de la EDL; audio, overlays y LUT se gestionan por su contrato vigente.
+
+Las acreditaciones obligatorias se superponen al vídeo y se incluyen en el informe para los créditos de distribución. No se deshabilitan con marca o subtítulos. Revisar obligaciones específicas del canal (por ejemplo, enlace de Videezy en publicaciones web). Si no consta una licencia compatible, se bloquea el recurso. Google Earth no se permite en publicidad; Google Maps y Street View no se ofrecen como fuentes descargables. No se certifican derechos legales mediante comprobación de esquema.

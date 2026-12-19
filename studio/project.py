@@ -28,6 +28,7 @@ def asset_names(spec):
         from studio.audio_mix import EXTENSIONS
         for track in audio["tracks"]:extensions[track["file"]]=EXTENSIONS
     if spec.get("lyrics_alignment"):extensions[spec["lyrics_alignment"]["file"]]=(".json",)
+    if spec.get("media_policy"):extensions[spec["media_policy"]["catalog"]]=(".json",)
     return extensions
 
 def relative(name):

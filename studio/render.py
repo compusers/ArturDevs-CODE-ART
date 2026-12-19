@@ -104,7 +104,7 @@ def audio_track(plan,root,work,inventory,out=None):
 def single_pass_eligible(plan):
     # A simple music base has one whole-source piece per cut. Complex
     # timelines keep the recoverable two-pass path; do not weaken its gates.
-    return (plan["profile"]=="music" and not plan["captions"] and not plan.get("scene_events") and
+    return (plan["profile"]=="music" and not plan["captions"] and not plan.get("scene_events") and not plan.get("media_policy") and
             all(not (c["transition"] or c["stabilize"] or c["fade"] or c["overlays"] or c["blur"] or c["lut"] or c["vignette"])
                 and c["frames"]<=plan["segment_frames"] for c in plan["clips"]))
 
@@ -180,12 +180,16 @@ def render(plan,root,output,checkpoint_dir=None,*,budget_seconds=None,attempts=1
                     done=[]
                     for i,piece in enumerate(pieces):
                         used=[piece["clip"]] if piece["kind"]=="body" else [piece["clip"]-1,piece["clip"]]
+                        from studio.stock_catalog import credits_for,credit_ass
+                        credits=credits_for(plan,piece,inventory);credit=None
+                        if credits:
+                            credit=work/f"credit-{name}-{i:04}.ass";credit.write_text(credit_ass(credits,size,piece["frames"]),encoding="utf-8")
                         dependency=digest({"engine":engine,"stage":"visual","format":name,"size":size,"piece":piece,
                             "sources":[ck.state["artifacts"][paths[j].name]["sha256"] for j in used],
                             "logo":sha256(logo) if logo else None,"position":pos,
-                            "captions":sha256(captions) if captions else None,"motion":sha256(motion) if motion else None})
+                            "captions":sha256(captions) if captions else None,"motion":sha256(motion) if motion else None,"credit":sha256(credit) if credit else None})
                         path,_=ck.get(f"{name}-segment-{i:04}.mp4",
-                            lambda p:render_piece(piece,paths,p,work,size,codec,logo,captions,pos,motion),
+                            lambda p:render_piece(piece,paths,p,work,size,codec,logo,captions,pos,motion,credit),
                             lambda p:verify(p,size,piece["frames"],False),dependency=dependency)
                         done.append(path)
                 listed=work/f"join-{name}.txt"
@@ -204,6 +208,8 @@ def render(plan,root,output,checkpoint_dir=None,*,budget_seconds=None,attempts=1
                 if plan["covers"]:ff("-i",result,"-frames:v","1",stage/f"{name}.jpg")
             if len({r["audio_hash"] for r in reports.values()})!=1:raise ValueError("audio differs between formats")
             if preflight(plan,root)!=inventory:raise ValueError("source assets changed during render")
+            if "media_policy" in plan:
+                (stage/"media-credits.json").write_text(json.dumps({k:v["media_metadata"] for k,v in inventory.items() if "media_metadata" in v},ensure_ascii=False,indent=2))
             if "academy" in plan:
                 from studio.academy import export
                 export(plan["academy"],stage,plan["formats"][0],plan["captions"],plan["duration"])

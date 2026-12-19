@@ -1,10 +1,10 @@
 {
-  "version": "0.9.0-rc.1",
+  "version": "0.10.0-alpha.1",
   "stable_approved": false,
   "criteria": {
     "regression": {
-      "status": "passed",
-      "evidence": "Regresión final congelada: 238/238 pruebas Python en 178.475 s; 22 adicionales respecto a 0.6.4. Se corrigió la compatibilidad con clips antiguos sin clave blur y se repitió toda la suite."
+      "status": "pending",
+      "evidence": "Regresión acumulada de la ampliación pendiente hasta la beta."
     },
     "ingest_edl": {
       "status": "passed",
@@ -225,6 +225,18 @@
     "local_model_preflight": {
       "status": "passed",
       "evidence": "FFmpeg/FFprobe/PIL/NumPy available; faster-whisper/Whisper/PyTorch/Transformers/SafeTensors/Vosk/ONNX/PocketSphinx/Demucs and known weight caches absent; no fabricated inference."
+    },
+    "media_catalogue": {
+      "status": "passed",
+      "evidence": "5/5 pruebas locales; importación, rechazo de licencias, orientación rotada, píxeles de crédito en MP4 y restauración ZIP con hash idéntico."
+    },
+    "external_provider_live": {
+      "status": "pending",
+      "evidence": "Requiere claves gratuitas autorizadas y prueba real de descarga; no se presume acceso."
+    },
+    "geo_real_dataset_pilot": {
+      "status": "pending",
+      "evidence": "Requiere conjunto geográfico real autorizado y revisión perceptual."
     }
   }
 }

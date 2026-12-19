@@ -1,5 +1,10 @@
 # Studio 0.9.0-rc.1
 
+## Studio 0.10.0-alpha.1
+
+- Catálogo, licencias, orientación y créditos visibles
+- Evidencia: 5/5 pruebas locales; importación, rechazo de licencias, orientación rotada, píxeles de crédito en MP4 y restauración ZIP con hash idéntico.
+
 - Candidato local: mezcla por pistas, ducking, máscaras animadas y producción secuencial recuperable.
 
 # Studio 0.8.0-beta.1

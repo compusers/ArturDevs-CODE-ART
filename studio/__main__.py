@@ -91,9 +91,13 @@ def main():
         if name=="project-run":
             cmd.add_argument("--budget-seconds",type=int);cmd.add_argument("--command-timeout",type=int,default=1800)
             cmd.add_argument("--attempts",type=int,choices=(1,2,3),default=1)
+    imp=sub.add_parser("stock-import");imp.add_argument("file",type=Path);imp.add_argument("--assets",type=Path,required=True);imp.add_argument("--catalog",type=Path,required=True);imp.add_argument("--metadata",type=Path,required=True)
     args=p.parse_args()
     try:
-        if args.command=="gate":
+        if args.command=="stock-import":
+            from studio.stock_catalog import register
+            result=register(args.file,args.assets,args.catalog,load(args.metadata))
+        elif args.command=="gate":
             from studio.gate import evaluate
             result=evaluate();print(json.dumps(result,indent=2));return 0 if result["stable_approved"] else 1
         elif args.command=="doctor":

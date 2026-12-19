@@ -1,4 +1,4 @@
-# CODE ART STUDIO — 0.9.0-rc.1
+# CODE ART STUDIO — 0.10.0-alpha.1
 
 Modalidad candidata de edición y posproducción híbrida. Direct conserva su contrato, versión y gates. STUDIO trabaja sobre material nuevo aportado o autorizado para el proyecto; no obliga a generar ilustraciones ni reemplazar personas grabadas. El motor no adquiere derechos de uso ni verifica identidades.
 
@@ -263,7 +263,7 @@ Las capas PNG de un clip admiten `"motion":{"x":0.8,"y":0.2,"ease":"smooth"}` co
 
 Desde el reproductor se exporta progreso JSON. `python -m studio academy-xapi progreso.json --account alumno-prueba --account-homepage https://example.org --activity https://example.org/curso --output declaracion.json` genera una declaración local; sustituir identificadores por los autorizados. No incluye envío al LRS. Los flujos LMS reales requieren prueba y validación independiente.
 
-## Producción local avanzada — 0.9.0-rc.1
+## Producción local avanzada — 0.10.0-alpha.1
 
 Modo nuevo `audio.mode="mix"` con `tracks` de 1–12 entradas: file, role (voice/music/sfx), start, in, out, gain (opcional), fade_in y fade_out (opcional), en segundos. `audio.ducking=true` requiere voz y música; mixtura y limitador producen una única pista compartida por formatos. `audio.mode="master"` sigue preservado. Filtrado de ruido es optativo en la voz; normalización final es optativa. No se estiman datos ausentes.
 
@@ -272,3 +272,7 @@ Máscara móvil: `"blur":{"horizontal":{"from":[0.1,0.3,0.25,0.3],"to":[0.6,0.3]
 Cola: `python -m studio batch-run lote.json --workspace /privado/proyectos --journal /privado/cola --budget-seconds 300`, con formato `{"schema":1,"jobs":[{"id":"curso-1","project":"curso-1"}]}`. Cada proyecto debe existir e inicializarse; ruta relativa sin escape. `batch-status --journal /privado/cola` consulta la bitácora. Reejecutar el mismo comando para reutilizar entregas verificadas y checkpoints. El presupuesto es cooperativo; una operación en ejecución puede terminar después del límite. Los fallos se conservan hasta reintento; `--continue-on-error` procesa el resto.
 
 Prueba reproducible sin activos privados: `python -m examples.studio_academy_smoke /ruta/nueva`. Genera una demo sintética dual, animaciones, marcas, mezcla, cuestionario, puntos de interés, paquete HTML5 y ZIP SCORM. No es una lección narrada ni certificación LMS/ASR.
+
+### Stock Media Engine: importación local
+`python -m studio stock-import clip.mp4 --assets assets --catalog assets/catalog.json --metadata metadata.json`
+importa un vídeo revisado, valida decodificación, SHA-256 y registra una copia deduplicada. Añadir `"media_policy":{"catalog":"catalog.json","external":true,"geo":true,"native_orientation":true,"purpose":"commercial","budget":"free"}` a la EDL. Todos los clips requieren una entrada; el catálogo se incluye en project-init/pack/restore. Las EDL independientes permiten preservar el aspecto nativo de todos los planos. La atribución visible nunca depende de la marca de agua.

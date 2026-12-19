@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-VERSION = "0.9.0-rc.1"
+VERSION = "0.10.0-alpha.1"
 FORMATS = {"horizontal": (1920, 1080), "vertical": (1080, 1920), "square": (1080, 1080)}
 PROFILES = ("music", "academy", "commercial", "documentary", "real-estate", "social")
 COLORS = ("natural", "teal-orange", "golden", "noir", "vintage", "cyberpunk", "dark", "cold", "dreamy")
@@ -165,7 +165,7 @@ def clip(item, root):
 
 
 def resolve(obj, root):
-    fields(obj, ("schema","profile","formats","quality","clips","audio","captions","caption_mode","lyrics_alignment","watermark","watermark_style","segment_seconds","covers","academy","music_revision","scene_events"), ("schema","profile","clips"))
+    fields(obj, ("schema","profile","formats","quality","clips","audio","captions","caption_mode","lyrics_alignment","watermark","watermark_style","segment_seconds","covers","academy","music_revision","scene_events","media_policy"), ("schema","profile","clips"))
     if obj["schema"] != 1 or type(obj["schema"]) is not int or obj["profile"] not in PROFILES:
         raise ValueError("unsupported schema/profile")
     if not isinstance(obj["clips"],list) or not 1 <= len(obj["clips"]) <= MAX_CLIPS:
@@ -242,6 +242,9 @@ def resolve(obj, root):
     if "academy" in obj:
         from studio.academy import validate
         result["academy"] = validate(obj["academy"],result["duration"])
+    if "media_policy" in obj:
+        from studio.stock_policy import policy
+        result["media_policy"]=policy(obj["media_policy"],root)
     return result
 
 

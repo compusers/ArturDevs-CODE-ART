@@ -23,7 +23,7 @@ def timeline(clips,max_frames=450):
     if clock!=sum(c["frames"]-c["transition"] for c in clips):raise ValueError("segment clock mismatch")
     return result
 
-def render_piece(piece,paths,dest,work,size,codec,logo=None,captions=None,position=None,motion=None):
+def render_piece(piece,paths,dest,work,size,codec,logo=None,captions=None,position=None,motion=None,credit=None):
     """Composition with absolute subtitle PTS (karaoke survives cuts)."""
     i=piece["clip"];n=piece["frames"]
     if piece["kind"]=="body":
@@ -51,5 +51,7 @@ def render_piece(piece,paths,dest,work,size,codec,logo=None,captions=None,positi
         # Keep original cue clock; shift PTS before libass and return to clip clock.
         graph.append(f"[{current}]settb=1/30,setpts=PTS+{piece['start']},ass={captions.name},setpts=PTS-STARTPTS[words]")
         current="words"
+    if credit:
+        graph.append(f"[{current}]ass={credit.name}[credited]");current="credited"
     graph.append(f"[{current}]setsar=1,format=yuv420p,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709[out]")
     ff(*args,"-filter_complex",";".join(graph),"-map","[out]","-r",FPS,"-fps_mode","cfr","-t",seconds(n),"-frames:v",n,"-an",*codec(),dest,cwd=work)

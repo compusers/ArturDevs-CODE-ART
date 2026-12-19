@@ -70,6 +70,9 @@ def preflight(plan,root):
     if plan.get("lyrics_alignment"):
         name=plan["lyrics_alignment"]["file"]
         inventory[name]={"sha256":sha256(source(root,name,(".json",))),"kind":"lyric_alignment"}
+    if "media_policy" in plan:
+        from studio.stock_policy import validate
+        validate(plan,root,inventory)
     return inventory
 
 def verify(path, size, count, audio):

@@ -1,0 +1,10 @@
+{
+  "version": "0.10.0-alpha.1",
+  "release_channel": "candidate",
+  "scope": "Catálogo, licencias, orientación y créditos visibles",
+  "evidence": "5/5 pruebas locales; importación, rechazo de licencias, orientación rotada, píxeles de crédito en MP4 y restauración ZIP con hash idéntico.",
+  "stable_approved": false,
+  "base_revision": "55b18d0a9298f96053a21194f0db4fed8596ed02",
+  "external_live_download": false,
+  "cost_additional": 0
+}
