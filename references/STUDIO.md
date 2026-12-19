@@ -1,4 +1,4 @@
-# CODE ART STUDIO — 0.10.0-alpha.5
+# CODE ART STUDIO — 0.10.0-beta.1
 
 Modalidad candidata de edición y posproducción híbrida. Direct conserva su contrato, versión y gates. STUDIO trabaja sobre material nuevo aportado o autorizado para el proyecto; no obliga a generar ilustraciones ni reemplazar personas grabadas. El motor no adquiere derechos de uso ni verifica identidades.
 
@@ -263,7 +263,7 @@ Las capas PNG de un clip admiten `"motion":{"x":0.8,"y":0.2,"ease":"smooth"}` co
 
 Desde el reproductor se exporta progreso JSON. `python -m studio academy-xapi progreso.json --account alumno-prueba --account-homepage https://example.org --activity https://example.org/curso --output declaracion.json` genera una declaración local; sustituir identificadores por los autorizados. No incluye envío al LRS. Los flujos LMS reales requieren prueba y validación independiente.
 
-## Producción local avanzada — 0.10.0-alpha.5
+## Producción local avanzada — 0.10.0-beta.1
 
 Modo nuevo `audio.mode="mix"` con `tracks` de 1–12 entradas: file, role (voice/music/sfx), start, in, out, gain (opcional), fade_in y fade_out (opcional), en segundos. `audio.ducking=true` requiere voz y música; mixtura y limitador producen una única pista compartida por formatos. `audio.mode="master"` sigue preservado. Filtrado de ruido es optativo en la voz; normalización final es optativa. No se estiman datos ausentes.
 
@@ -294,3 +294,9 @@ renderiza una animación de 0.5–30 s, 30 FPS, formatos nativos independientes.
 
 ### Geo Motion perspectiva y relieve (alpha.5)
 El modo `"mode":"3d"` añade keyframes `pitch` (0–60°), `heading` (−180–180°) y perspectiva local. Los polígonos de edificio pueden tener `height_m` (0–600) explícita; sin altura quedan planos. Opcional `terrain:{"file":"heights.json","sha256":"…","metadata":{…},"exaggeration":1}` referencia una malla regional local `{"schema":1,"bbox":[oeste,sur,este,norte],"heights_m":[[...],[...]]}` orientada de sur a norte, máximo 41×41. Se valida licencia y huella de ambas fuentes y se mantienen las atribuciones. Relieve y edificios constituyen cartografía estilizada; no representan una reconstrucción fotográfica, navegación ni medición topográfica precisa.
+
+
+### Integración y revisión (beta.1)
+El menú de producción permite habilitar el catálogo, activar stock y geo, exigir aspecto nativo y elegir destino; el presupuesto se mantiene gratuito. Si la EDL ya exige catálogo, el menú no permite retirar la política. Para proyectos nuevos con medios externos, activar explícitamente la política comercial. El menú no sustituye el preflight del motor. `doctor` informa disponibilidad de herramientas y presencia de claves sin revelar valores ni certificar llamadas en vivo. Los informes de recursos compuestos conservan metadatos, huellas y atribución de los componentes; no se acepta una licencia comercial agregada que oculte una dependencia restringida. El motor no descarga de Maps/Earth/Street View. Las páginas de stock sin adaptador pueden importarse localmente después de comprobar su licencia y descarga autorizada.
+
+El piloto geográfico de 3 s emplea geometría regional Natural Earth 1:110m, marcador aproximado de Guadalajara, ambos aspectos Full HD y cámara 3D estilizada sin elevación. Su alcance no incluye calles, navegación, fotogrametría ni reconstrucción de la Glorieta de La Minerva. Se conservan las huellas de datos y MP4 en el informe de beta. El registro de licencia no sustituye revisión de permisos específicos, y las llamadas reales de búsqueda/descarga necesitan una clave gratuita válida.

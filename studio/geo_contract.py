@@ -59,7 +59,7 @@ def resolve_geo(obj,assets):
     mode=obj.get("mode","2d")
     path=source(assets,obj["dataset"],(".geojson",".json"))
     if sha256(path)!=obj["dataset_sha256"]:raise ValueError("geographic dataset changed")
-    commercial,_=grant(obj["metadata"])
+    commercial,_=grant(obj["metadata"],True)
     if not commercial or obj["metadata"]["kind"]!="geo" or obj["metadata"]["provider"] not in ("local","natural-earth","openstreetmap","copernicus"):raise ValueError("geographic licence not eligible for commercial local rendering")
     formats=obj["formats"]
     if not isinstance(formats,list) or not formats or len(set(formats))!=len(formats) or any(f not in ("horizontal","vertical","square") for f in formats):raise ValueError("invalid geo formats")
@@ -82,7 +82,7 @@ def resolve_geo(obj,assets):
     if type(progress) is not bool:raise ValueError("route_progress must be boolean")
     title=obj.get("title","")
     if title:clean_text(title,90)
-    result={"schema":1,"mode":mode,"dataset":path.relative_to(Path(assets).resolve()).as_posix(),"dataset_sha256":obj["dataset_sha256"],"metadata":obj["metadata"],"title":title,"formats":formats,"quality":quality,"frames":n,"camera":keys,"route_progress":progress,"features":dataset(path)}
+    result={"schema":1,"mode":mode,"dataset":path.relative_to(Path(assets).resolve()).as_posix(),"dataset_sha256":obj["dataset_sha256"],"metadata":obj["metadata"],"dataset_metadata":obj["metadata"],"title":title,"formats":formats,"quality":quality,"frames":n,"camera":keys,"route_progress":progress,"features":dataset(path)}
     if "terrain" in obj:
         if mode!="3d":raise ValueError("terrain requires 3d mode")
         from studio.geo_terrain import validate_terrain

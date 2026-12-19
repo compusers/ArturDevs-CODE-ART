@@ -17,3 +17,7 @@ Se admite GeoJSON FeatureCollection revisado y vinculado por SHA-256: puntos, l�
 
 ## Perspectiva local (alpha.5)
 El modo 3D utiliza CPU/Pillow con proyección perspectiva, cámara inclinada y rumbo interpolado, malla de elevación regional y extrusiones con alturas explícitas. Orden de pintado aproximado; no fotorrealismo, oclusión física, texturas satelitales ni navegación. No se inventan datos topográficos: si no se proporciona malla, se renderiza plano. La atribución combinada de la cartografía y la elevación se integra en la imagen, y ambas huellas figuran en el informe. MapLibre, Blender y proveedores de DEM adicionales quedan como alternativas futuras, no dependencias requeridas.
+
+
+## Integración beta.1
+Habilitación desde el menú de producción y comprobación en `doctor`, límite global de análisis de escena, políticas de orientación nativa y presupuesto gratuito aplicadas al aprobar el montaje. La política de recursos no puede deshabilitarse desde un menú que edita un proyecto ya sujeto a ella. La procedencia compuesta conserva el expediente y la huella de cada insumo; una dependencia incompatible bloquea el uso comercial. El piloto cartográfico usa un subconjunto regional de Natural Earth, sin textura satelital ni elevación real, y genera dos clips separados listos para catálogo y EDL. Las pruebas de los adaptadores usan transporte simulado; no se afirma una descarga real con credenciales. El catálogo todavía se limita a clips de vídeo.

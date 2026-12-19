@@ -1,0 +1,182 @@
+{
+  "version": "0.10.0-beta.1",
+  "release_channel": "beta",
+  "scope": "Integración de catálogo y Geo, configuración, recuperación y regresión",
+  "evidence": "Local automated regression, integration and geographically sourced dual-format pilot; no external stock API credential or real-browser certification.",
+  "stable_approved": false,
+  "base_revision": "55b18d0a9298f96053a21194f0db4fed8596ed02",
+  "external_live_download": false,
+  "cost_additional": 0,
+  "date": "2026-12-19",
+  "test_results": {
+    "studio": {
+      "passed": 134,
+      "failed": 0,
+      "seconds": 126.194
+    },
+    "direct": {
+      "passed": 121,
+      "failed": 0,
+      "seconds": 3.064
+    },
+    "final_targeted_stock": {
+      "passed": 15,
+      "failed": 0,
+      "seconds": 8.615,
+      "note": "includes one additional test after suite discovery, others overlap the Studio suite"
+    },
+    "studio_node_dom": {
+      "scripts_passed": 5,
+      "menu_checks": 20,
+      "lesson_checks": 18,
+      "learning_checks": 17,
+      "lms_api_simulated_checks": 14,
+      "karaoke": "passed",
+      "real_browser": false
+    }
+  },
+  "configuration": {
+    "external": true,
+    "geo": true,
+    "native_orientation": true,
+    "purpose": "commercial",
+    "budget": "free"
+  },
+  "provider_credentials_present": {
+    "pixabay": false,
+    "pexels": false
+  },
+  "geo_pilot": {
+    "source_evidence": {
+      "source_sha256": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f",
+      "subset_sha256": "207b0abd01793fab41effe0b9ac32d04c058bbf8c4c05ddcfd76b909e20068ae",
+      "source_download": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson",
+      "source_size_bytes": 838726,
+      "place_marker": "approximate city centre, not street or building"
+    },
+    "manifest": {
+      "schema": 1,
+      "mode": "3d",
+      "dataset": "mexico-regional.geojson",
+      "dataset_sha256": "207b0abd01793fab41effe0b9ac32d04c058bbf8c4c05ddcfd76b909e20068ae",
+      "metadata": {
+        "provider": "natural-earth",
+        "license": "public-domain",
+        "kind": "geo",
+        "asset_id": "ne-110m-admin0-mexico-regional",
+        "author": "Natural Earth",
+        "source_url": "https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/",
+        "license_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+        "reviewed": true,
+        "review_date": "2026-12-19",
+        "credit": "Cartografía: Natural Earth | Guadalajara: ubicación aproximada IIEG Jalisco",
+        "tags": [
+          "mexico",
+          "guadalajara",
+          "location",
+          "map"
+        ],
+        "rights_confirmed": true,
+        "cost": "free"
+      },
+      "title": "México · Guadalajara, Jalisco",
+      "quality": "full-hd",
+      "formats": [
+        "horizontal",
+        "vertical"
+      ],
+      "duration": 3,
+      "camera": [
+        {
+          "time": 0,
+          "center": [
+            -103,
+            23
+          ],
+          "span": 45,
+          "pitch": 28,
+          "heading": 0
+        },
+        {
+          "time": 3,
+          "center": [
+            -103.35,
+            20.67
+          ],
+          "span": 12,
+          "pitch": 42,
+          "heading": 10
+        }
+      ]
+    },
+    "render_report": {
+      "built": 6,
+      "cartography": "stylized from supplied geometry; not satellite imagery",
+      "frames": 90,
+      "mode": "3d",
+      "outputs": {
+        "horizontal": {
+          "audio_hash": "",
+          "decoded": true,
+          "duration": 3.0,
+          "frames": 90,
+          "sha256": "4d1c32587ffb0b24b435a7cdc44150339d8099111165eddf42fac64f07416d71",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "vertical": {
+          "audio_hash": "",
+          "decoded": true,
+          "duration": 3.0,
+          "frames": 90,
+          "sha256": "35ae2453ca297c9290ab51a4547179ebaa69f77a5a8249a688c2044ff2ebd4b4",
+          "size": [
+            1080,
+            1920
+          ]
+        }
+      },
+      "reused": 0,
+      "signature": "05314450ea172a0e11f3c58bfce4c33ba456e530c56248bc3490069fb4bc2bf1",
+      "source": "mexico-regional.geojson",
+      "source_sha256": "207b0abd01793fab41effe0b9ac32d04c058bbf8c4c05ddcfd76b909e20068ae",
+      "terrain": null
+    },
+    "sample_times_reviewed": [
+      0,
+      1.5,
+      2.9
+    ],
+    "visual_review": "Visible title, regional coastline, approximate Guadalajara marker and attribution in both orientations; no photorealistic imagery; no real elevation data.",
+    "catalogue_imports": 2,
+    "native_edl_preflights": 2,
+    "horizontal_project_output": {
+      "frames": 90,
+      "size": [
+        1920,
+        1080
+      ],
+      "duration": 3.0,
+      "sha256": "b02e56cf73e7c620e5c07fa78733d9f1f3bc2352c69cd833585770115d41e94e",
+      "audio_hash": "",
+      "decoded": true
+    }
+  },
+  "pending": [
+    "academy_browser",
+    "real_music_pilot",
+    "learner_pilot",
+    "maintainer_stable_acceptance",
+    "studio_menu_browser",
+    "sung_lyrics_asr",
+    "cross_chat_host",
+    "karaoke_editor_browser",
+    "phonetic_neural_inference",
+    "phonetic_sung_accuracy",
+    "neural_vocal_separation",
+    "lms_live",
+    "external_provider_live"
+  ]
+}

@@ -1,10 +1,10 @@
 {
-  "version": "0.10.0-alpha.5",
+  "version": "0.10.0-beta.1",
   "stable_approved": false,
   "criteria": {
     "regression": {
-      "status": "pending",
-      "evidence": "Regresión acumulada de la ampliación pendiente hasta la beta."
+      "status": "passed",
+      "evidence": "134 Studio + 121 Direct checks passed in sequential suites; final targeted stock/geo integration rerun: 15 passed (one additional cache-bypass case). 5 Studio Node DOM smoke scripts passed."
     },
     "ingest_edl": {
       "status": "passed",
@@ -60,7 +60,7 @@
     },
     "studio_menu_dom": {
       "status": "passed",
-      "evidence": "16 simulated checks: existing EDL/export settings and optional Academy player caption delivery."
+      "evidence": "16 existing + 4 new media-policy simulated DOM checks; real browser pending."
     },
     "studio_menu_browser": {
       "status": "pending",
@@ -235,8 +235,8 @@
       "evidence": "Requiere claves gratuitas autorizadas y prueba real de descarga; no se presume acceso."
     },
     "geo_real_dataset_pilot": {
-      "status": "pending",
-      "evidence": "Requiere conjunto geográfico real autorizado y revisión perceptual."
+      "status": "passed",
+      "evidence": "Reviewed Natural Earth regional public-domain data, 3 s 90 frames at 30 FPS, native 1920×1080 and 1080×1920 MP4 verified full decode; visual samples at 0, 1.5, 2.9 s inspected; both imported with component provenance and separate EDLs; horizontal project-run verified."
     },
     "stock_providers": {
       "status": "passed",
@@ -253,6 +253,10 @@
     "geo_motion_3d": {
       "status": "passed",
       "evidence": "3/3 pruebas Geo acumuladas; render H.264 real de perspectiva y malla sintética, interpolación de elevación y rechazo de fuente alterada."
+    },
+    "stock_geo_integration": {
+      "status": "passed",
+      "evidence": "5 integration cases: real rotated MP4, restricted Google policy, transition credits, interrupted geographic render and verified checkpoint reuse, acoustic onsets, invalid untracked cache. Full-Hd real-data pilot catalog import, dual EDL preflight and horizontal project-run completed."
     }
   }
 }

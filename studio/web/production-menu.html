@@ -14,7 +14,7 @@ header{border-bottom:1px solid #3b3d40;padding-bottom:22px;margin-bottom:26px}h1
 </style>
 </head>
 <body><main>
-<header><h1>CODE ART <span style="color:#eec477">STUDIO</span></h1><p>Configuración del montaje · 0.10.0-alpha.5</p></header>
+<header><h1>CODE ART <span style="color:#eec477">STUDIO</span></h1><p>Configuración del montaje · 0.10.0-beta.1</p></header>
 <div class="layout"><form id="config">
 <section><h2>Exportación</h2>
 <div class="formats">
@@ -27,6 +27,16 @@ header{border-bottom:1px solid #3b3d40;padding-bottom:22px;margin-bottom:26px}h1
 <label for="segment">Duración máxima de cada segmento final (s)</label><input id="segment" type="number" min="1" max="30" step="1" required>
 <p class="hint">Los planos y segmentos verificados se conservan automáticamente; reejecutar el mismo proyecto continúa desde el respaldo local.</p>
 </section>
+<section><h2>Procedencia audiovisual</h2>
+<label class="check"><input type="checkbox" id="media-enabled">Activar catálogo y control de licencias</label>
+<div id="media-controls" hidden>
+<label for="media-catalog">Catálogo JSON (ruta relativa a assets)</label><input id="media-catalog" type="text" maxlength="250" placeholder="catalog.json">
+<label class="check"><input type="checkbox" id="media-external">Permitir recursos externos revisados</label>
+<label class="check"><input type="checkbox" id="media-geo">Permitir animaciones geográficas revisadas</label>
+<label class="check"><input type="checkbox" id="media-native">Exigir orientación nativa exacta</label>
+<label for="media-purpose">Destino de producción</label><select id="media-purpose"><option value="commercial">Comercial</option><option value="educational">Educativo no promocional</option><option value="entertainment">Entretenimiento no promocional</option></select>
+<p class="hint">Presupuesto adicional: gratuito únicamente. Con orientación nativa, exporta una EDL independiente por formato. La atribución de terceros se mantiene incluso sin marca de agua.</p>
+</div></section>
 <section id="clock-review" hidden><h2>Reloj musical actualizado</h2>
 <p id="clock-summary"></p><label class="check"><input type="checkbox" id="clock-reviewed">Revisé el nuevo montaje y la sincronización de las actuaciones</label>
 </section>
@@ -64,7 +74,8 @@ header{border-bottom:1px solid #3b3d40;padding-bottom:22px;margin-bottom:26px}h1
 const original=JSON.parse(document.getElementById('manifest').textContent);
 const el=id=>document.getElementById(id);
 const formats=()=>Array.from(document.querySelectorAll('[name=format]:checked'),v=>v.value);
-const style=original.watermark_style||{};
+const style=original.watermark_style||{}, media=original.media_policy||{};
+el('media-enabled').checked=!!original.media_policy;el('media-enabled').disabled=!!original.media_policy;el('media-catalog').value=media.catalog||'';el('media-external').checked=media.external!==false;el('media-geo').checked=media.geo!==false;el('media-native').checked=media.native_orientation!==false;el('media-purpose').value=media.purpose||'commercial';
 for(const input of document.querySelectorAll('[name=format]'))input.checked=(original.formats||['horizontal','vertical']).includes(input.value);
 el('quality').value=original.quality||'full-hd';el('covers').checked=original.covers!==false;
 el('segment').value=original.segment_seconds||15;el('captions').value=original.caption_mode||'auto';
@@ -78,6 +89,7 @@ if(original.music_revision){
  el('clock-reviewed').checked=original.music_revision.reviewed===true;
 }
 function update(){
+ el('media-controls').hidden=!el('media-enabled').checked;
  const mode=el('captions').value, fmt=el('preview-format').value,mark=el('mark'),enabled=el('watermark').checked;
  el('alignment').hidden=mode==='off';el('brand-settings').hidden=!enabled;mark.hidden=!enabled;
  el('sample').hidden=mode==='off'||(!!original.academy&&el('caption-delivery').value==='player');el('highlight').classList.toggle('highlight',mode==='karaoke'||mode==='auto');
@@ -102,6 +114,12 @@ function configuration(){
   next.music_revision.reviewed=el('clock-reviewed').checked;
   if(!next.music_revision.reviewed)throw new Error('Revisa el nuevo reloj musical antes de exportar.');
   if(next.caption_mode==='phrase'&&!file&&!next.captions?.length)throw new Error('Añade frases temporizadas del nuevo audio.');
+ }
+ if(el('media-enabled').checked||original.media_policy){
+  const catalog=el('media-catalog').value.trim();
+  if(!catalog)throw new Error('Selecciona un catálogo de recursos revisado.');
+  next.media_policy={catalog,external:el('media-external').checked,geo:el('media-geo').checked,native_orientation:el('media-native').checked,purpose:el('media-purpose').value,budget:'free'};
+  if(next.media_policy.native_orientation&&next.formats.length!==1)throw new Error('Usa una EDL independiente por orientación nativa.');
  }
  if(!next.formats.length)throw new Error('Selecciona al menos un formato.');
  if(!Number.isFinite(next.segment_seconds)||next.segment_seconds<1||next.segment_seconds>30)throw new Error('Duración de segmento fuera de rango.');

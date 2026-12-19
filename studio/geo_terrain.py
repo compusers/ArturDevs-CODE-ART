@@ -8,7 +8,7 @@ def validate_terrain(spec,assets):
     fields(spec,("file","sha256","metadata","exaggeration"),("file","sha256","metadata"))
     p=source(assets,spec["file"],(".json",))
     if sha256(p)!=spec["sha256"]:raise ValueError("terrain hash mismatch")
-    commercial,_=grant(spec["metadata"])
+    commercial,_=grant(spec["metadata"],True)
     if not commercial or spec["metadata"]["kind"]!="geo" or spec["metadata"]["provider"] not in ("local","natural-earth","openstreetmap","copernicus"):raise ValueError("terrain licence not eligible")
     obj=load(p);fields(obj,("schema","bbox","heights_m"),("schema","bbox","heights_m"))
     if obj["schema"]!=1 or not isinstance(obj["bbox"],list) or len(obj["bbox"])!=4:raise ValueError("invalid terrain bounds")

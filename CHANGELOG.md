@@ -1,5 +1,10 @@
 # Studio 0.9.0-rc.1
 
+## Studio 0.10.0-beta.1
+
+- Integración de catálogo y Geo, configuración, recuperación y regresión
+- Evidencia: 134 pruebas Studio + 121 Direct, 15 pruebas dirigidas finales y cinco suites DOM simuladas; piloto geográfico real en Full HD horizontal y vertical. Ver tests/reports/studio-0.10.0-beta.1.json.
+
 ## Studio 0.10.0-alpha.5
 
 - Cámara perspectiva 3D, alturas explícitas y malla de relieve local con huella y licencias

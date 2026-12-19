@@ -1,5 +1,6 @@
 """Local readiness report; no installation, network or claims of perceptual quality."""
 import importlib.util
+import os
 import shutil
 import sys
 from studio.execution import command
@@ -21,7 +22,7 @@ def doctor(phonetic_model=None,asr_model_dir=None,asr_manifest=None):
     from studio.phonetic_model import readiness
     from studio.asr_backend import readiness as asr_readiness
     asr=asr_readiness(asr_model_dir,asr_manifest)
-    return {"acoustic_guide":{"available":bool(dependencies["numpy"] and all(tools.get(x,{}).get("available") for x in ("ffmpeg","ffprobe"))),
+    return {"stock_media":{"local_import_ready":bool(all(tools.get(x,{}).get("available") for x in ("ffmpeg","ffprobe"))),"network_opt_in":True,"provider_keys":{k:bool(os.getenv(k)) for k in ("PIXABAY_API_KEY","PEXELS_API_KEY")},"provider_live_verified":False,"free_only":True},"geo_motion":{"local_ready":bool(dependencies["PIL"] and all(tools.get(x,{}).get("available") for x in ("ffmpeg","ffprobe"))),"modes":["2d","3d"],"network_required":False}, "acoustic_guide":{"available":bool(dependencies["numpy"] and all(tools.get(x,{}).get("available") for x in ("ffmpeg","ffprobe"))),
                               "requires_weights":False,"word_alignment":False,"provider_calls":False},
             "phonetic":readiness(phonetic_model),"version":VERSION,"python":sys.version.split()[0],"tools":tools,"dependencies":dependencies,
             "local_asr_ready":asr["ready_to_attempt"],"asr":asr,"note":"ASR additionally requires supplied verified local weights and song accuracy review."}

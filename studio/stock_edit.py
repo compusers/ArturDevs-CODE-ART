@@ -53,7 +53,7 @@ def suggest(brief,assets,catalogue,master_name=None,detect_scenes=True):
     assets=Path(assets).resolve();cat=source(assets,catalogue,(".json",))
     master=source(assets,master_name,(".mp3",".wav",".m4a",".aac",".flac",".ogg")) if master_name else None
     boundaries,requested,queries,transition,observed=clock(brief,master)
-    pool=candidates(assets,cat);cuts_cache={};plans={}
+    pool=candidates(assets,cat);cuts_cache={};plans={};analyzed=0
     for fmt in brief["formats"]:
         clips=[];used=set();unresolved=[]
         for i,q in enumerate(queries):
@@ -63,9 +63,11 @@ def suggest(brief,assets,catalogue,master_name=None,detect_scenes=True):
             selected=None
             for score,name,path,total in ranked[:8]:
                 if name not in cuts_cache:
+                    if detect_scenes and (analyzed>=20 or total>600*FPS):continue
                     cuts_cache[name]=[0,total]
-                    if detect_scenes and total<=600*FPS:
+                    if detect_scenes:
                         from studio.analysis import diagnostics
+                        analyzed+=1
                         cuts_cache[name]=sorted(set([0,total]+[frames(x) for x in diagnostics(path).get("scene_candidates",[]) if 0<frames(x)<total]))
                 spans=[(b-a,a) for a,b in zip(cuts_cache[name],cuts_cache[name][1:]) if b-a>=need]
                 if not spans:continue

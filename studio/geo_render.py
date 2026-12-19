@@ -33,7 +33,9 @@ def generate(obj,assets,output,checkpoint=None,budget_seconds=None):
                 listing=work/f"{fmt}-geo-join.txt";assert write_listing(listing,parts)==plan["frames"]
                 p,r=ck.get(f"{fmt}-geo-verified.mp4",lambda p:ff("-f","concat","-safe","1","-i",listing,"-map","0:v:0","-c","copy","-t",sec(plan["frames"]),"-movflags","+faststart",p,cwd=work),lambda p:verify(p,size,plan["frames"],False))
                 dest=stage/f"{fmt}.mp4";shutil.copyfile(p,dest)
-                metadata={**plan["metadata"],"asset_id":f"geo-{key[:24]}-{fmt}"};atomic_json(stage/f"{fmt}-metadata.json",metadata)
+                components=[{"sha256":plan["dataset_sha256"],"metadata":plan["dataset_metadata"]}]
+                if plan.get("terrain"):components.append({"sha256":plan["terrain"]["sha256"],"metadata":plan["terrain"]["metadata"]})
+                metadata={**plan["metadata"],"asset_id":f"geo-{key[:24]}-{fmt}","components":components};atomic_json(stage/f"{fmt}-metadata.json",metadata)
                 reports[fmt]=r
             if sha256(Path(assets)/plan["dataset"])!=plan["dataset_sha256"]:raise ValueError("dataset changed during render")
             if plan.get("terrain") and sha256(Path(assets)/plan["terrain"]["file"])!=plan["terrain"]["sha256"]:raise ValueError("terrain changed during render")

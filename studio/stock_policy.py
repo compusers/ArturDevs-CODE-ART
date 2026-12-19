@@ -3,7 +3,7 @@ import re
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
-from studio.contract import fields, boolean, string, load, source, sha256
+from studio.contract import fields, boolean, string, load, source, sha256, FORMATS
 
 VIDEO_EXTENSIONS=(".mp4",".mov",".mkv",".webm",".m4v")
 # Explicitly supported grants only. A licence name is not proof of rights.
@@ -37,9 +37,10 @@ def clean_text(value,limit):
         raise ValueError("unsafe attribution or metadata text")
     return value
 
-def grant(metadata):
+def grant(metadata,component=False):
     keys=("provider","license","kind","asset_id","author","source_url","license_url","reviewed","review_date","credit","tags","rights_confirmed","cost")
-    fields(metadata,keys,keys)
+    fields(metadata,keys+("components",),keys)
+    if component and "components" in metadata:raise ValueError("nested provenance components unsupported")
     provider=clean_text(metadata["provider"],40); licence=clean_text(metadata["license"],40)
     rule=GRANTS.get((provider,licence))
     if not rule or rule[2]!=metadata["kind"]:raise ValueError("unsupported or ambiguous licence")
@@ -63,6 +64,14 @@ def grant(metadata):
     tags=metadata["tags"]
     if not isinstance(tags,list) or len(tags)>50:raise ValueError("invalid tags")
     for tag in tags:clean_text(tag,80)
+    if "components" in metadata:
+        items=metadata["components"]
+        if not isinstance(items,list) or not 1<=len(items)<=4:raise ValueError("invalid provenance components")
+        for item in items:
+            fields(item,("sha256","metadata"),("sha256","metadata"))
+            if not isinstance(item["sha256"],str) or not re.fullmatch("[0-9a-f]{64}",item["sha256"]):raise ValueError("invalid component hash")
+            cc,cr=grant(item["metadata"],True);commercial=commercial and cc;required=required or cr
+            if cr and item["metadata"]["credit"] not in credit:raise ValueError("component attribution missing")
     return commercial,required
 
 def policy(obj,root):
@@ -89,7 +98,7 @@ def display_dimensions(v):
 def orientation(v):
     w,h=display_dimensions(v)
     # Strict aspect ratio, not simply landscape/portrait; no cross-format crop.
-    for name,(x,y) in __import__("studio.contract",fromlist=["FORMATS"]).FORMATS.items():
+    for name,(x,y) in FORMATS.items():
         if w*y==h*x:return name
     return "other"
 

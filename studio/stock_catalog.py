@@ -7,10 +7,17 @@ from studio.checkpoint import atomic_json,lock
 from studio.stock_policy import grant,catalog,VIDEO_EXTENSIONS
 from studio.media import probe,stream,duration,ff
 
+def validate_video(path):
+    m=probe(path);v=stream(m,"video")
+    if not v or not 0<v["width"]<=8192 or not 0<v["height"]<=8192:raise ValueError("invalid video")
+    duration(m,"video");ff("-xerror","-i",path,"-map","0:v:0","-an","-f","null","-")
+
 def register(file,assets,catalogue,metadata):
     grant(metadata)
     assets=Path(assets).resolve();assets.mkdir(parents=True,exist_ok=True)
-    catalogue=Path(catalogue).resolve()
+    catalogue=Path(catalogue)
+    if catalogue.is_symlink():raise ValueError("catalogue symlink not allowed")
+    catalogue=catalogue.resolve()
     if not catalogue.is_relative_to(assets) or catalogue.suffix!=".json":raise ValueError("catalogue must be inside assets")
     file=Path(file)
     if file.is_symlink() or not file.is_file() or file.suffix.lower() not in VIDEO_EXTENSIONS or not 0<file.stat().st_size<=4*1024**3:
@@ -27,11 +34,10 @@ def register(file,assets,catalogue,metadata):
                 stage=Path(tmp)/dest.name
                 shutil.copyfile(file,stage)
                 if sha256(stage)!=digest:raise ValueError("source changed during copy")
-                m=probe(stage);v=stream(m,"video")
-                if not v or not 0<v["width"]<=8192 or not 0<v["height"]<=8192:raise ValueError("invalid video")
-                duration(m,"video");ff("-xerror","-i",stage,"-map","0:v:0","-an","-f","null","-")
+                validate_video(stage)
                 stage.rename(dest)
         elif sha256(dest)!=digest:raise ValueError("catalogued asset corrupt")
+        elif name not in rows:validate_video(dest)
         rows[name]=row;atomic_json(catalogue,{"schema":1,"entries":list(rows.values())})
         return row
 
