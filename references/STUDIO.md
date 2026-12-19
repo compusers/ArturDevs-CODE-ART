@@ -1,4 +1,4 @@
-# CODE ART STUDIO — 0.10.0-alpha.2
+# CODE ART STUDIO — 0.10.0-alpha.3
 
 Modalidad candidata de edición y posproducción híbrida. Direct conserva su contrato, versión y gates. STUDIO trabaja sobre material nuevo aportado o autorizado para el proyecto; no obliga a generar ilustraciones ni reemplazar personas grabadas. El motor no adquiere derechos de uso ni verifica identidades.
 
@@ -263,7 +263,7 @@ Las capas PNG de un clip admiten `"motion":{"x":0.8,"y":0.2,"ease":"smooth"}` co
 
 Desde el reproductor se exporta progreso JSON. `python -m studio academy-xapi progreso.json --account alumno-prueba --account-homepage https://example.org --activity https://example.org/curso --output declaracion.json` genera una declaración local; sustituir identificadores por los autorizados. No incluye envío al LRS. Los flujos LMS reales requieren prueba y validación independiente.
 
-## Producción local avanzada — 0.10.0-alpha.2
+## Producción local avanzada — 0.10.0-alpha.3
 
 Modo nuevo `audio.mode="mix"` con `tracks` de 1–12 entradas: file, role (voice/music/sfx), start, in, out, gain (opcional), fade_in y fade_out (opcional), en segundos. `audio.ducking=true` requiere voz y música; mixtura y limitador producen una única pista compartida por formatos. `audio.mode="master"` sigue preservado. Filtrado de ruido es optativo en la voz; normalización final es optativa. No se estiman datos ausentes.
 
@@ -284,3 +284,6 @@ python -m studio stock-download /ruta/privada/candidatos.json --id ID --format h
 ```
 Configurar `PIXABAY_API_KEY` o `PEXELS_API_KEY` por variables de entorno privadas solo con acceso gratuito autorizado. Sin `--allow-network`, la búsqueda se limita al caché válido y la descarga se bloquea. El comando de búsqueda no prueba la licencia del recurso. Seleccionar y revisar una ficha específica antes del comando de descarga. La edición, render y recuperación no necesitan red; no se incluyen claves, archivos descargados ni cachés en el repositorio.
 - Documentación: https://pixabay.com/api/docs/ y https://www.pexels.com/api/documentation/
+
+### Selección asistida y reloj musical
+`stock-suggest brief.json --assets assets --catalog catalog.json --master master.mp3 --output draft.json` produce una propuesta por formato. El brief declara duración, formatos independientes y escenas contiguas `{"end":segundos,"query":"palabras clave"}`. Opcionalmente `snap_seconds` (0–0.25) ajusta cortes cercanos a onsets medidos, y `transition` (0–0.5) define fundidos. Se buscan coincidencias léxicas en etiquetas, duración nativa y límites de escena candidatos obtenidos por FFmpeg; el resultado no es reconocimiento semántico del vídeo ni una certificación de ritmo o sincronización labial. No se rellenan huecos con recursos ajenos o repetidos. `stock-approve draft.json --assets assets --format horizontal --confirm-review --output edit.json` exige revisión humana expresa, comprueba huellas, duración y preflight, y exporta una EDL sin publicar ni renderizar.

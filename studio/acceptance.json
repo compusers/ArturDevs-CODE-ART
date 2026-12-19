@@ -1,5 +1,5 @@
 {
-  "version": "0.10.0-alpha.2",
+  "version": "0.10.0-alpha.3",
   "stable_approved": false,
   "criteria": {
     "regression": {
@@ -241,6 +241,10 @@
     "stock_providers": {
       "status": "passed",
       "evidence": "8/8 pruebas acumuladas de Stock; respuestas API y transporte simulados, importación MP4 real, caché y rechazo de permisos/URL. Sin claves configuradas."
+    },
+    "stock_editorial": {
+      "status": "passed",
+      "evidence": "10/10 pruebas acumuladas; selección por aspecto y clips reales sintéticos, análisis de escenas FFmpeg, reloj de onsets simulado y rechazo de propuestas sin coincidencias."
     }
   }
 }

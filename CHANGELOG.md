@@ -1,5 +1,10 @@
 # Studio 0.9.0-rc.1
 
+## Studio 0.10.0-alpha.3
+
+- Selección léxica, candidatos de escena, reloj y aprobación EDL
+- Evidencia: 10/10 pruebas acumuladas; selección por aspecto y clips reales sintéticos, análisis de escenas FFmpeg, reloj de onsets simulado y rechazo de propuestas sin coincidencias.
+
 ## Studio 0.10.0-alpha.2
 
 - Adaptadores opt-in Pixabay/Pexels; caché, límites y validación CDN

@@ -1,0 +1,10 @@
+{
+  "version": "0.10.0-alpha.3",
+  "release_channel": "candidate",
+  "scope": "Selección léxica, candidatos de escena, reloj y aprobación EDL",
+  "evidence": "10/10 pruebas acumuladas; selección por aspecto y clips reales sintéticos, análisis de escenas FFmpeg, reloj de onsets simulado y rechazo de propuestas sin coincidencias.",
+  "stable_approved": false,
+  "base_revision": "55b18d0a9298f96053a21194f0db4fed8596ed02",
+  "external_live_download": false,
+  "cost_additional": 0
+}

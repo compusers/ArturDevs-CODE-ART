@@ -94,6 +94,8 @@ def main():
     imp=sub.add_parser("stock-import");imp.add_argument("file",type=Path);imp.add_argument("--assets",type=Path,required=True);imp.add_argument("--catalog",type=Path,required=True);imp.add_argument("--metadata",type=Path,required=True)
     ss=sub.add_parser("stock-search");ss.add_argument("provider",choices=("pixabay","pexels"));ss.add_argument("query");ss.add_argument("--cache",type=Path,required=True);ss.add_argument("--output",type=Path,required=True);ss.add_argument("--allow-network",action="store_true")
     sd=sub.add_parser("stock-download");sd.add_argument("candidates",type=Path);sd.add_argument("--id",required=True);sd.add_argument("--format",choices=("horizontal","vertical","square"),required=True);sd.add_argument("--metadata",type=Path,required=True);sd.add_argument("--assets",type=Path,required=True);sd.add_argument("--catalog",type=Path,required=True);sd.add_argument("--allow-network",action="store_true")
+    sg=sub.add_parser("stock-suggest");sg.add_argument("brief",type=Path);sg.add_argument("--assets",type=Path,required=True);sg.add_argument("--catalog",required=True);sg.add_argument("--master");sg.add_argument("--output",type=Path,required=True);sg.add_argument("--skip-scene-detection",action="store_true")
+    sa=sub.add_parser("stock-approve");sa.add_argument("draft",type=Path);sa.add_argument("--assets",type=Path,required=True);sa.add_argument("--format",choices=("horizontal","vertical","square"),required=True);sa.add_argument("--confirm-review",action="store_true");sa.add_argument("--output",type=Path,required=True)
     args=p.parse_args()
     try:
         if args.command=="stock-import":
@@ -107,6 +109,12 @@ def main():
         elif args.command=="stock-download":
             from studio.stock_providers import download
             result=download(load(args.candidates),args.id,args.format,load(args.metadata),args.assets,args.catalog,args.allow_network)
+        elif args.command in ("stock-suggest","stock-approve"):
+            from studio.stock_edit import suggest,approve
+            from studio.checkpoint import atomic_json
+            if args.output.exists():raise ValueError("output exists")
+            obj=suggest(load(args.brief),args.assets,args.catalog,args.master,not args.skip_scene_detection) if args.command=="stock-suggest" else approve(load(args.draft),args.format,args.assets,args.confirm_review)
+            args.output.parent.mkdir(parents=True,exist_ok=True);atomic_json(args.output,obj);result={"output":str(args.output),"review_required":args.command=="stock-suggest"}
         elif args.command=="gate":
             from studio.gate import evaluate
             result=evaluate();print(json.dumps(result,indent=2));return 0 if result["stable_approved"] else 1
