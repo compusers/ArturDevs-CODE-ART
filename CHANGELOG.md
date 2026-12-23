@@ -213,3 +213,7 @@ blender bridge · pruebas en tests/test_three.py.
 ### Studio 0.11.0-alpha.2 · parametric-modeling
 
 parametric modeling · pruebas en tests/test_three.py.
+
+### Studio 0.11.0-alpha.3 · technical-camera
+
+technical camera · pruebas en tests/test_three.py.

@@ -12,3 +12,9 @@ class Technical(unittest.TestCase):
         parts=list(model({'radius':.45},0))
         self.assertEqual(parts[2]['size'][0],.9)
         self.assertEqual(len(parts),len({p['name'] for p in parts}))
+
+    def test_camera(self):
+        from studio.three.camera import size,pose
+        self.assertEqual(size(dict(format='vertical',quality='full')),(1080,1920))
+        self.assertNotEqual(pose({},.5),pose({},0))
+        self.assertLess(pose({'camera':'detail'},.5)[2],pose({},0)[2])

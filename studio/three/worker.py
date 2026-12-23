@@ -52,9 +52,9 @@ def draw(p):
     ob.active_material=materials[p['color']]
     ob.hide_render=False
 
-scene.camera.location=(4,-6,4)
-scene.camera.rotation_euler=(Vector((0,0,1))-scene.camera.location).to_track_quat('-Z','Y').to_euler()
-scene.camera.data.lens=32
+from studio.three.camera import pose,size
+scene.render.resolution_x,scene.render.resolution_y=size(spec)
+scene.camera.data.type="ORTHO"
 for i in range(spec['frames']):
     scene.frame_set(i)
     t=i/max(1,spec['frames']-1)
@@ -62,5 +62,9 @@ for i in range(spec['frames']):
         ob.hide_render=True
     for p in BUILD[spec['kind']](spec,t):
         draw(p)
+    target,direction,scale=pose(spec,t)
+    scene.camera.location=Vector(target)+Vector(direction)*50
+    scene.camera.rotation_euler=(-Vector(direction)).to_track_quat("-Z","Y").to_euler()
+    scene.camera.data.ortho_scale=scale
     scene.render.filepath=str(root/f'{i:05}.png')
     bpy.ops.render.render(write_still=True)
