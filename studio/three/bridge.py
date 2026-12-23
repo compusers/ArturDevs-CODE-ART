@@ -4,10 +4,10 @@ import shutil
 import subprocess
 from pathlib import Path
 
-KINDS = {'model','architecture','crank'}
+KINDS = {'model','architecture','crank','flow'}
 
 def validate(scene):
-    if not isinstance(scene, dict) or set(scene)-{'kind','frames','format','quality','radius','camera','explode','cutaway','rooms','walls','width','depth','height','mark','label'}:
+    if not isinstance(scene, dict) or set(scene)-{'kind','frames','format','quality','radius','camera','explode','cutaway','rooms','walls','width','depth','height','mark','label','medium'}:
         raise ValueError('unknown 3D fields')
     if scene.get('kind') not in KINDS:
         raise ValueError('unsupported model')
@@ -27,6 +27,7 @@ def validate(scene):
         from .models import BUILD
         if scene['mark'] not in {p['name'] for p in BUILD[scene['kind']](scene,0)}: raise ValueError('mark')
     if not isinstance(scene.get('label',''),str) or len(scene.get('label',''))>40: raise ValueError('label')
+    if scene.get('medium','datos') not in ('eléctrico','hidráulico','datos'): raise ValueError('medium')
     return scene
 
 def run(scene, output):

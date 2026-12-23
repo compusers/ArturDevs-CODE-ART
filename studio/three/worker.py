@@ -71,7 +71,10 @@ for i in range(spec['frames']):
     points={}
     for key,ob in objects.items():
         if not ob.hide_render:
-            v=world_to_camera_view(scene,scene.camera,ob.matrix_world.translation)
+            anchor=ob.matrix_world.translation.copy()
+            if key.startswith("room"):
+                anchor.z=objects["wall0"].scale.z+.06
+            v=world_to_camera_view(scene,scene.camera,anchor)
             points[key]=[v.x*scene.render.resolution_x,(1-v.y)*scene.render.resolution_y]
     (root/f"{i:05}.json").write_text(json.dumps(points))
     scene.render.filepath=str(root/f'{i:05}.png')

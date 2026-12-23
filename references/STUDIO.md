@@ -1,4 +1,4 @@
-# CODE ART STUDIO — 0.12.0-alpha.2
+# CODE ART STUDIO — 0.12.0-beta.1
 
 Modalidad candidata de edición y posproducción híbrida. Direct conserva su contrato, versión y gates. STUDIO trabaja sobre material nuevo aportado o autorizado para el proyecto; no obliga a generar ilustraciones ni reemplazar personas grabadas. El motor no adquiere derechos de uso ni verifica identidades.
 
@@ -263,7 +263,7 @@ Las capas PNG de un clip admiten `"motion":{"x":0.8,"y":0.2,"ease":"smooth"}` co
 
 Desde el reproductor se exporta progreso JSON. `python -m studio academy-xapi progreso.json --account alumno-prueba --account-homepage https://example.org --activity https://example.org/curso --output declaracion.json` genera una declaración local; sustituir identificadores por los autorizados. No incluye envío al LRS. Los flujos LMS reales requieren prueba y validación independiente.
 
-## Producción local avanzada — 0.12.0-alpha.2
+## Producción local avanzada — 0.12.0-beta.1
 
 Modo nuevo `audio.mode="mix"` con `tracks` de 1–12 entradas: file, role (voice/music/sfx), start, in, out, gain (opcional), fade_in y fade_out (opcional), en segundos. `audio.ducking=true` requiere voz y música; mixtura y limitador producen una única pista compartida por formatos. `audio.mode="master"` sigue preservado. Filtrado de ruido es optativo en la voz; normalización final es optativa. No se estiman datos ausentes.
 

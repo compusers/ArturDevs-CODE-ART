@@ -46,3 +46,8 @@ class Technical(unittest.TestCase):
     def test_anchor(self):
         validate(dict(kind='crank',frames=10,mark='pin'))
         self.assertRaises(ValueError,validate,dict(kind='crank',frames=10,mark='bad'))
+
+    def test_pulse(self):
+        from studio.three.models import flow
+        for i in range(101):
+            self.assertEqual(sum(p['name']=='pulse' for p in flow({},i/100)),1)

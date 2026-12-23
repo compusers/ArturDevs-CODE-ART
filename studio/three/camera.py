@@ -19,8 +19,8 @@ def pose(s,t):
     if mode=='detail':
         span*=1-.58*sin(pi*u)
     if s.get('kind')=='architecture':
-        if mode=='reveal': pitch=1.57079-.78*smooth((t-.15)/.72)
-        span=hypot(s['width'],s['depth'])+s.get('height',2.7)+1
+        if mode=='reveal': pitch=1.57079-.62*smooth((t-.15)/.72)
+        span=hypot(s["width"],s["depth"])+.6*s.get("height",2.7)+.6
         target=(0,0,s.get('height',2.7)*.4)
     w,h=size(s)
     return target,(sin(angle)*cos(pitch),-cos(angle)*cos(pitch),sin(pitch)),span*max(w/h,h/w)

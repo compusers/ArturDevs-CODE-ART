@@ -23,7 +23,7 @@ def annotate(src,dest,s,points,t):
             for j,(name,x,y,a,b) in enumerate(s['rooms']):
                 X,Y=points['room'+str(j)]
                 tag(X,Y,f'{j+1}',size=10)
-            tag(w/2,h-23*k,'01    /    Distribución')
+            tag(w/2,h-23*k,'Distribución    ·    Vista superior')
         else:
             j=min(len(s['rooms'])-1,int((t-.35)/.65*len(s['rooms'])))
             name,x,y,a,b=s['rooms'][j]
@@ -39,4 +39,6 @@ def annotate(src,dest,s,points,t):
         for delta in (-.45,.45):
             d.line((X,Y,X-12*k*cos(a+delta),Y-12*k*sin(a+delta)),fill='#ffcc5c',width=round(k*2))
         tag(x,y,s.get('label',s['mark']))
+    if s['kind']=='flow':
+        tag(w/2,26*k,('Ida' if t<.5 else 'Retorno')+'    ·    '+s.get('medium','eléctrico'))
     img.save(dest)

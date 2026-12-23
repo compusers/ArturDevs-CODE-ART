@@ -37,3 +37,22 @@ def architecture(s,t):
     return plan(s,t)
 
 BUILD.update(architecture=architecture,crank=crank)
+
+def flow(s,t):
+    # Cylinders along an XZ polyline. The coloured pulse travels by arc length.
+    points=[(-1.4,.3),(-1.4,1.7),(1.4,1.7),(1.4,.3),(-1.4,.3)]
+    color={'eléctrico':'gold','hidráulico':'blue','datos':'mint'}[s.get('medium','eléctrico')]
+    distance=t*8.4
+    yield part('panel',(0,.25,1),(3.4,.35,2.1),'ink')
+    for i,((x,z),(X,Z)) in enumerate(zip(points,points[1:])):
+        length=hypot(X-x,Z-z)
+        yield part('cable'+str(i),((x+X)/2,0,(z+Z)/2),(.1,.1,length),
+                   'copper' if i<2 else 'steel','cylinder',(0,atan2(X-x,Z-z),0))
+        if 0<=distance<length or (i==3 and distance>=0):
+            u=min(1,distance/length)
+            yield part('pulse',(x+u*(X-x),-.1,z+u*(Z-z)),(.29,.29,.18),color,'cylinder',(pi/2,0,0))
+            distance=-10
+        elif distance>=0:
+            distance-=length
+
+BUILD['flow']=flow

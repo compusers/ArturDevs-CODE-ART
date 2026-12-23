@@ -229,3 +229,7 @@ mechanical motion and floor plans · pruebas en tests/test_three.py.
 ### Studio 0.12.0-alpha.2 · technical-overlay
 
 technical overlay · pruebas en tests/test_three.py.
+
+### Studio 0.12.0-beta.1 · signal-flow
+
+signal flow · pruebas en tests/test_three.py.
