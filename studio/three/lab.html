@@ -1,0 +1,59 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CODE ART · Laboratorio 3D</title>
+<style>
+body{background:#0b1c29;color:#ecf6fa;margin:auto;padding:20px;max-width:820px;font:16px system-ui}
+small,output{color:#82e7c8}canvas{display:block;width:100%;background:#132d40;border-radius:16px;margin:16px 0}
+button,select{font:inherit;background:#b1eed7;border:0;border-radius:8px;padding:9px;color:#102635;max-width:100%}
+label{display:block;margin:14px 0}input{width:100%;accent-color:#72dbc2}h1{font-size:24px}
+</style>
+<small>ARTURDEVS ACADEMY　/　CODE ART STUDIO 3D</small><h1 id="title"></h1>
+<canvas width="1000" height="620" aria-label="Vista tridimensional simplificada"></canvas>
+<button id="play">Reproducir</button> <select aria-label="Inspeccionar componente"><option value="">Ver conjunto</option></select>
+<label>Tiempo · <output></output><input id="time" type="range" min="0" max="1000" value="0"></label>
+<label>Giro de cámara<input id="yaw" type="range" min="-180" max="180" value="0"></label>
+<label>Elevación<input id="pitch" type="range" min="5" max="90" value="50"></label>
+<button id="reset">Restablecer vista</button>
+<script>
+const [s,frames,palette]=__DATA__, $=x=>document.querySelector(x), ctx=$('canvas').getContext('2d'),
+time=$('#time'),yaw=$('#yaw'),pitch=$('#pitch'),sel=$('select'),play=$('#play'),{cos,sin,PI}=Math;
+$('#title').textContent=({architecture:'Distribución de la vivienda',flow:'Recorrido de señal',balance:'Péndulo invertido',model:'Despiece',crank:'Biela y pistón'})[s.kind];
+for(const p of frames[0][0]){
+ const r=p.name.startsWith('room')&&s.rooms?.[+p.name.slice(4)];
+ if(!s.rooms||r)sel.add(new Option(r?r[0]+' · '+(r[3]*r[4]).toFixed(2)+' m²':p.name,p.name));
+}
+function rotate(v,i,j,a){let x=v[i],y=v[j];v[i]=x*cos(a)-y*sin(a);v[j]=y*cos(a)+x*sin(a)}
+function draw(){
+ const t=time.value/1000,[parts,[target,dir,span]]=frames[Math.round(t*(frames.length-1))],faces=[];
+ $('output').textContent=(t*(s.frames-1)/30).toFixed(2)+' s';
+ const zoom=550/(s.rooms?Math.hypot(s.width,s.depth)+s.height*.5||span:5);
+ for(const p of parts){
+  const n=p.shape==='box'?4:p.shape==='bolt'?6:20, vertices=[];
+  for(let k=0;k<2;k++)for(let j=0;j<n;j++){
+   let a=(j+.5)*2*PI/n,r=p.shape==='box'?Math.SQRT1_2:.5;
+   let v=[r*cos(a),r*sin(a),k-.5].map((x,l)=>x*p.size[l]);
+   rotate(v,1,2,p.rotation[0]);rotate(v,2,0,p.rotation[1]);rotate(v,0,1,p.rotation[2]);
+   v=v.map((x,l)=>x+p.xyz[l]-target[l]);rotate(v,0,1,yaw.value*PI/180);rotate(v,1,2,pitch.value*PI/180);
+   vertices.push([500+zoom*v[0],310-zoom*v[2],v[1]]);
+  }
+  function face(v,b){
+   const rgb=(p.name===sel.value?[1,.51,.04]:palette[p.color]).map(x=>Math.round(255*b*Math.sqrt(x)));
+   faces.push([v.reduce((a,q)=>a+q[2],0)/v.length,v,'rgb('+rgb.join(',')+')']);
+  }
+  face(vertices.slice(0,n),.65);face(vertices.slice(n),1);
+  for(let j=0;j<n;j++){let l=(j+1)%n;face([vertices[j],vertices[l],vertices[l+n],vertices[j+n]],.72+.17*cos(2*PI*j/n))}
+ }
+ ctx.clearRect(0,0,1000,620);
+ for(const [,v,c] of faces.sort((a,b)=>b[0]-a[0])){
+  ctx.beginPath();for(const [x,y] of v)ctx.lineTo(x,y);ctx.closePath();ctx.fillStyle=c;ctx.fill();
+  ctx.strokeStyle='#07192344';ctx.stroke();
+ }
+}
+let timer;
+function stop(){clearInterval(timer);timer=null;play.textContent='Reproducir'}
+play.onclick=()=>{if(timer)return stop();if(+time.value>=1000)time.value=0;
+ const start=performance.now()-time.value*s.frames/30;play.textContent='Pausar';
+ timer=setInterval(()=>{time.value=(performance.now()-start)*30/s.frames;draw();if(+time.value>=1000)stop()},33)};
+for(const el of [time,yaw,pitch,sel])el.oninput=()=>{stop();draw()};
+$('#reset').onclick=()=>{stop();time.value=yaw.value=0;pitch.value=50;sel.value='';draw()};draw();
+</script></html>

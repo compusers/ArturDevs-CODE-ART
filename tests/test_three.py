@@ -64,3 +64,12 @@ class Technical(unittest.TestCase):
         self.assertEqual(a[0]['deg'],22.5)
         self.assertLess(a[1]['deg_s'],0)
         self.assertEqual(a[30]['seconds'],1)
+
+    def test_viewer(self):
+        from studio.three.interactive import export
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        with TemporaryDirectory() as tmp:
+            dest=Path(tmp)/'lab.html'
+            export(dict(kind='model',frames=3,label='</script>'),dest)
+            self.assertEqual(dest.read_text().count('</script>'),1)

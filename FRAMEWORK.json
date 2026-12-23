@@ -21,7 +21,7 @@
   ],
   "stable_approved": false,
   "studio": {
-    "version": "0.13.0-beta.1",
+    "version": "0.14.0-alpha.1",
     "base": "08cc3cdf5c6e5af3e6bf2788fa2880312acd417f",
     "branch": "studio/pilot",
     "decision": "docs/decisions/studio-stock-geo.md",
