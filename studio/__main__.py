@@ -97,9 +97,13 @@ def main():
     sg=sub.add_parser("stock-suggest");sg.add_argument("brief",type=Path);sg.add_argument("--assets",type=Path,required=True);sg.add_argument("--catalog",required=True);sg.add_argument("--master");sg.add_argument("--output",type=Path,required=True);sg.add_argument("--skip-scene-detection",action="store_true")
     sa=sub.add_parser("stock-approve");sa.add_argument("draft",type=Path);sa.add_argument("--assets",type=Path,required=True);sa.add_argument("--format",choices=("horizontal","vertical","square"),required=True);sa.add_argument("--confirm-review",action="store_true");sa.add_argument("--output",type=Path,required=True)
     geo=sub.add_parser("geo-render");geo.add_argument("manifest",type=Path);geo.add_argument("--assets",type=Path,required=True);geo.add_argument("--output",type=Path,required=True);geo.add_argument("--checkpoint-dir",type=Path);geo.add_argument("--budget-seconds",type=int)
+    three=sub.add_parser("render-3d");three.add_argument("manifest",type=Path);three.add_argument("--output",type=Path,required=True)
     args=p.parse_args()
     try:
-        if args.command=="stock-import":
+        if args.command=="render-3d":
+            from studio.three.bridge import run
+            result=run(load(args.manifest),args.output)
+        elif args.command=="stock-import":
             from studio.stock_catalog import register
             result=register(args.file,args.assets,args.catalog,load(args.metadata))
         elif args.command=="stock-search":

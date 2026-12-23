@@ -205,3 +205,7 @@
 - Audio maestro común, procesamiento de audio fuente, SRT y ASS por frase/palabra, diagnóstico heurístico.
 - Exportación de lecciones HTML5 con capítulos y cuestionarios; prueba real de navegador pendiente.
 - Direct 1.0.0-rc.2 preservado; sin promoción estable ni nuevos servicios, cargos o flujos CI.
+
+### Studio 0.11.0-alpha.1 · blender-bridge
+
+blender bridge · pruebas en tests/test_three.py.
