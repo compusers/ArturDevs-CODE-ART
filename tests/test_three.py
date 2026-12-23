@@ -42,3 +42,7 @@ class Technical(unittest.TestCase):
         for i in range(31):
             _,pin,rod,piston,_=crank({},i/30)
             self.assertAlmostEqual(hypot(pin['xyz'][0]-piston['xyz'][0],pin['xyz'][2]-1),rod['size'][0])
+
+    def test_anchor(self):
+        validate(dict(kind='crank',frames=10,mark='pin'))
+        self.assertRaises(ValueError,validate,dict(kind='crank',frames=10,mark='bad'))

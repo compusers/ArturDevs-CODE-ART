@@ -225,3 +225,7 @@ exploded view · pruebas en tests/test_three.py.
 ### Studio 0.12.0-alpha.1 · mechanical-motion-and-floor-plans
 
 mechanical motion and floor plans · pruebas en tests/test_three.py.
+
+### Studio 0.12.0-alpha.2 · technical-overlay
+
+technical overlay · pruebas en tests/test_three.py.

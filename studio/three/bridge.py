@@ -7,7 +7,7 @@ from pathlib import Path
 KINDS = {'model','architecture','crank'}
 
 def validate(scene):
-    if not isinstance(scene, dict) or set(scene)-{'kind','frames','format','quality','radius','camera','explode','cutaway','rooms','walls','width','depth','height'}:
+    if not isinstance(scene, dict) or set(scene)-{'kind','frames','format','quality','radius','camera','explode','cutaway','rooms','walls','width','depth','height','mark','label'}:
         raise ValueError('unknown 3D fields')
     if scene.get('kind') not in KINDS:
         raise ValueError('unsupported model')
@@ -23,6 +23,10 @@ def validate(scene):
     if scene['kind']=='architecture':
         from .architecture import check
         check(scene)
+    if 'mark' in scene:
+        from .models import BUILD
+        if scene['mark'] not in {p['name'] for p in BUILD[scene['kind']](scene,0)}: raise ValueError('mark')
+    if not isinstance(scene.get('label',''),str) or len(scene.get('label',''))>40: raise ValueError('label')
     return scene
 
 def run(scene, output):
@@ -36,4 +40,8 @@ def run(scene, output):
     subprocess.run([binary,'-b','--factory-startup','--disable-autoexec','-t','4',
                     '--python-exit-code','1','-P',str(Path(__file__).with_name('worker.py').resolve()),
                     '--',str(output)],check=True,timeout=1800,stdout=subprocess.DEVNULL)
+    from .overlay import annotate
+    for i in range(scene["frames"]):
+        src=output/f"{i:05}.png"
+        annotate(src,src,scene,json.loads(src.with_suffix(".json").read_text()),i/max(1,scene["frames"]-1))
     return {'directory':str(output),'frames':scene['frames']}
