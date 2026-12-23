@@ -1,7 +1,7 @@
 {
   "name": "CODE ART STUDIO",
-  "version": "0.11.0-alpha.3",
-  "channel": "alpha",
+  "version": "0.11.0-beta.1",
+  "channel": "beta",
   "base_direct": "1.0.0-rc.2",
   "stable_approved": false,
   "schema": 1,
@@ -91,7 +91,8 @@
     "stock_geo_integration",
     "blender-bridge",
     "parametric-modeling",
-    "technical-camera"
+    "technical-camera",
+    "exploded-view"
   ],
   "network_opt_in_commands": [
     "stock-search",

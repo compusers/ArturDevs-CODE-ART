@@ -217,3 +217,7 @@ parametric modeling · pruebas en tests/test_three.py.
 ### Studio 0.11.0-alpha.3 · technical-camera
 
 technical camera · pruebas en tests/test_three.py.
+
+### Studio 0.11.0-beta.1 · exploded-view
+
+exploded view · pruebas en tests/test_three.py.

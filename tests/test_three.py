@@ -18,3 +18,10 @@ class Technical(unittest.TestCase):
         self.assertEqual(size(dict(format='vertical',quality='full')),(1080,1920))
         self.assertNotEqual(pose({},.5),pose({},0))
         self.assertLess(pose({'camera':'detail'},.5)[2],pose({},0)[2])
+
+    def test_explosion(self):
+        from studio.three.models import model
+        z=lambda t:list(model({'explode':True},t))[4]['xyz'][2]
+        self.assertEqual(z(0),z(1))
+        self.assertGreater(z(.5),z(0))
+        self.assertNotIn('ring1',[p['name'] for p in model({'cutaway':True},.5)])

@@ -13,7 +13,9 @@ def model(s,t):
     yield part('base',(0,0,.1),(3,2,.2),'ink')
     yield part('shaft',(0,0,1.3),(.55,.55,2.35),'steel','cylinder')
     for i in range(3):
-        yield part('ring'+str(i),(0,0,.58+.65*i),(2*r,2*r,.45),'copper','cylinder')
+        lift=.45*(i+1)*sin(pi*t)**2 if s.get("explode") else 0
+        if s.get("cutaway") and i==1: continue
+        yield part('ring'+str(i),(0,0,.58+.65*i+lift),(2*r,2*r,.45),'copper','cylinder')
     for x in (-1.2,1.2):
         for y in (-.75,.75):
             yield part(f'bolt{x}{y}',(x,y,.24),(.19,.19,.08),'steel','bolt')

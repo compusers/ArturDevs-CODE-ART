@@ -7,7 +7,7 @@ from pathlib import Path
 KINDS = {'model'}
 
 def validate(scene):
-    if not isinstance(scene, dict) or set(scene)-{'kind','frames','format','quality','radius','camera'}:
+    if not isinstance(scene, dict) or set(scene)-{'kind','frames','format','quality','radius','camera','explode','cutaway'}:
         raise ValueError('unknown 3D fields')
     if scene.get('kind') not in KINDS:
         raise ValueError('unsupported model')
@@ -18,6 +18,8 @@ def validate(scene):
     if scene.get('camera','orbit') not in ('orbit','detail','front','plan','follow'): raise ValueError('invalid camera')
     from .camera import size
     size(scene)
+    for k in ['explode','cutaway']:
+        if type(scene.get(k,False)) is not bool: raise ValueError(k)
     return scene
 
 def run(scene, output):

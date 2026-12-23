@@ -14,6 +14,7 @@ def pose(s,t):
     angle={'orbit':2*pi*u,'detail':.8*u,'front':0,'plan':0,'follow':.3}[mode]
     pitch=1.57079 if mode=='plan' else .42
     span=4.5
+    if s.get("explode"): span=6
     target=(0,0,1.1)
     if mode=='detail':
         span*=1-.58*sin(pi*u)
