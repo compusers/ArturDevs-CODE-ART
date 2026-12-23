@@ -6,3 +6,9 @@ class Technical(unittest.TestCase):
         for bad in [0,False,18001,3.5]:
             self.assertRaises(ValueError,validate,dict(kind='model',frames=bad))
         self.assertRaises(ValueError,validate,dict(kind='model',frames=3,script='bad'))
+
+    def test_radius(self):
+        from studio.three.models import model
+        parts=list(model({'radius':.45},0))
+        self.assertEqual(parts[2]['size'][0],.9)
+        self.assertEqual(len(parts),len({p['name'] for p in parts}))

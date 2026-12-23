@@ -12,8 +12,55 @@ scene.cycles.use_denoising = False
 scene.render.resolution_percentage = 100
 scene.render.resolution_x, scene.render.resolution_y = 640,360
 scene.render.fps = 30
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from studio.three.models import PALETTE, BUILD
+from mathutils import Vector
+
+bpy.data.objects.remove(bpy.data.objects['Cube'],do_unlink=True)
+scene.world.node_tree.nodes['Background'].inputs[0].default_value=(.035,.06,.09,1)
+for loc,power in [((3,-4,7),850),((-4,1,5),600),((0,5,7),850)]:
+    bpy.ops.object.light_add(type='AREA',location=loc)
+    lamp=bpy.context.object
+    lamp.rotation_euler=(-lamp.location).to_track_quat('-Z','Y').to_euler()
+    lamp.data.energy=power
+    lamp.data.size=5
+materials={}
+for name,rgb in PALETTE.items():
+    m=bpy.data.materials.new(name)
+    m.diffuse_color=(*rgb,1)
+    m.metallic=.68 if name in ('copper','steel') else .05
+    m.roughness=.31
+    materials[name]=m
+
+objects={}
+def draw(p):
+    key=p['name']
+    if key not in objects:
+        if p['shape']=='box':
+            bpy.ops.mesh.primitive_cube_add(size=1)
+        else:
+            bpy.ops.mesh.primitive_cylinder_add(vertices=6 if p['shape']=='bolt' else 64,radius=.5,depth=1)
+        ob=objects[key]=bpy.context.object
+        ob.name=key
+        bevel=ob.modifiers.new('Edge','BEVEL')
+        bevel.width=.025
+        bevel.segments=3
+    ob=objects[key]
+    ob.location=p['xyz']
+    ob.scale=p['size']
+    ob.rotation_euler=p['rotation']
+    ob.active_material=materials[p['color']]
+    ob.hide_render=False
+
+scene.camera.location=(4,-6,4)
+scene.camera.rotation_euler=(Vector((0,0,1))-scene.camera.location).to_track_quat('-Z','Y').to_euler()
+scene.camera.data.lens=32
 for i in range(spec['frames']):
     scene.frame_set(i)
-    bpy.data.objects['Cube'].rotation_euler.z = i/30
-    scene.render.filepath = str(root/f'{i:05}.png')
+    t=i/max(1,spec['frames']-1)
+    for ob in objects.values():
+        ob.hide_render=True
+    for p in BUILD[spec['kind']](spec,t):
+        draw(p)
+    scene.render.filepath=str(root/f'{i:05}.png')
     bpy.ops.render.render(write_still=True)

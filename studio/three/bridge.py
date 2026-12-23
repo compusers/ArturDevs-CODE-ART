@@ -7,13 +7,14 @@ from pathlib import Path
 KINDS = {'model'}
 
 def validate(scene):
-    if not isinstance(scene, dict) or set(scene)-{'kind','frames','format','quality'}:
+    if not isinstance(scene, dict) or set(scene)-{'kind','frames','format','quality','radius'}:
         raise ValueError('unknown 3D fields')
     if scene.get('kind') not in KINDS:
         raise ValueError('unsupported model')
     n = scene.get('frames')
     if type(n) is not int or not 1 <= n <= 18000:
         raise ValueError('invalid frame count')
+    if type(scene.get('radius',.65)) not in (float,int) or not .3 <= scene.get('radius',.65) <= 1: raise ValueError('invalid radius')
     return scene
 
 def run(scene, output):

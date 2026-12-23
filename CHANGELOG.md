@@ -209,3 +209,7 @@
 ### Studio 0.11.0-alpha.1 · blender-bridge
 
 blender bridge · pruebas en tests/test_three.py.
+
+### Studio 0.11.0-alpha.2 · parametric-modeling
+
+parametric modeling · pruebas en tests/test_three.py.
