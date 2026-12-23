@@ -25,3 +25,20 @@ class Technical(unittest.TestCase):
         self.assertEqual(z(0),z(1))
         self.assertGreater(z(.5),z(0))
         self.assertNotIn('ring1',[p['name'] for p in model({'cutaway':True},.5)])
+
+    def test_plan(self):
+        from pathlib import Path
+        import json
+        from studio.three.models import architecture
+        s=validate(json.loads(Path('examples/three/home.json').read_text()))
+        self.assertEqual(sum(a*b for _,x,y,a,b in s['rooms']),80)
+        self.assertEqual(list(architecture(s,1))[-1]['size'][2],2.7)
+        self.assertRaises(ValueError,validate,dict(s,rooms=s['rooms']*2))
+        self.assertRaises(ValueError,validate,dict(s,walls=[[0,0,11,3]]))
+
+    def test_link(self):
+        from studio.three.models import crank
+        from math import hypot
+        for i in range(31):
+            _,pin,rod,piston,_=crank({},i/30)
+            self.assertAlmostEqual(hypot(pin['xyz'][0]-piston['xyz'][0],pin['xyz'][2]-1),rod['size'][0])

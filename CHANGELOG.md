@@ -221,3 +221,7 @@ technical camera · pruebas en tests/test_three.py.
 ### Studio 0.11.0-beta.1 · exploded-view
 
 exploded view · pruebas en tests/test_three.py.
+
+### Studio 0.12.0-alpha.1 · mechanical-motion-and-floor-plans
+
+mechanical motion and floor plans · pruebas en tests/test_three.py.

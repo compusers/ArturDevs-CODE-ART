@@ -21,3 +21,19 @@ def model(s,t):
             yield part(f'bolt{x}{y}',(x,y,.24),(.19,.19,.08),'steel','bolt')
 
 BUILD = {'model':model}
+
+def crank(s,t):
+    a=2*pi*t
+    x,z=.46*cos(a),1+.46*sin(a)
+    end=x+(1.25**2-(z-1)**2)**.5
+    yield part('wheel',(-.8,0,1),(1.3,1.3,.22),'steel','cylinder',(pi/2,0,0))
+    yield part('pin',(x-.8,-.2,z),(.18,.18,.25),'gold','cylinder',(pi/2,0,0))
+    yield part('rod',((x+end)/2-.8,-.32,(1+z)/2),(1.25,.11,.13),'copper','box',(0,atan2(z-1,end-x),0))
+    yield part('piston',(end-.8,-.22,1),(.35,.36,.52),'teal')
+    yield part('rail',(.6,-.22,.68),(1.8,.4,.10),'steel')
+
+def architecture(s,t):
+    from .architecture import plan
+    return plan(s,t)
+
+BUILD.update(architecture=architecture,crank=crank)

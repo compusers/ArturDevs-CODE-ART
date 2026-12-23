@@ -4,10 +4,10 @@ import shutil
 import subprocess
 from pathlib import Path
 
-KINDS = {'model'}
+KINDS = {'model','architecture','crank'}
 
 def validate(scene):
-    if not isinstance(scene, dict) or set(scene)-{'kind','frames','format','quality','radius','camera','explode','cutaway'}:
+    if not isinstance(scene, dict) or set(scene)-{'kind','frames','format','quality','radius','camera','explode','cutaway','rooms','walls','width','depth','height'}:
         raise ValueError('unknown 3D fields')
     if scene.get('kind') not in KINDS:
         raise ValueError('unsupported model')
@@ -15,11 +15,14 @@ def validate(scene):
     if type(n) is not int or not 1 <= n <= 18000:
         raise ValueError('invalid frame count')
     if type(scene.get('radius',.65)) not in (float,int) or not .3 <= scene.get('radius',.65) <= 1: raise ValueError('invalid radius')
-    if scene.get('camera','orbit') not in ('orbit','detail','front','plan','follow'): raise ValueError('invalid camera')
+    if scene.get('camera','orbit') not in ('orbit','detail','front','plan','follow','reveal'): raise ValueError('invalid camera')
     from .camera import size
     size(scene)
     for k in ['explode','cutaway']:
         if type(scene.get(k,False)) is not bool: raise ValueError(k)
+    if scene['kind']=='architecture':
+        from .architecture import check
+        check(scene)
     return scene
 
 def run(scene, output):
