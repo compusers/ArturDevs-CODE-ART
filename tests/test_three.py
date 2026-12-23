@@ -57,3 +57,10 @@ class Technical(unittest.TestCase):
         self.assertLess(abs(trajectory(180,30,3,24)[-1][0]),.001)
         self.assertGreater(trajectory(180,30,0,0)[-1][0],1)
         self.assertEqual(trajectory(2,0,3,24)[1],(0,0))
+
+    def test_telemetry(self):
+        from studio.three.physics import samples
+        a=samples(dict(frames=31,angle=22.5))
+        self.assertEqual(a[0]['deg'],22.5)
+        self.assertLess(a[1]['deg_s'],0)
+        self.assertEqual(a[30]['seconds'],1)

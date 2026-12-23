@@ -41,4 +41,11 @@ def annotate(src,dest,s,points,t):
         tag(x,y,s.get('label',s['mark']))
     if s['kind']=='flow':
         tag(w/2,26*k,('Ida' if t<.5 else 'Retorno')+'    ·    '+s.get('medium','eléctrico'))
+    if s["kind"]=="balance":
+        from .physics import state,degrees
+        a,v=state(s,t)
+        tag(w/2,h-47*k,f"{degrees(a):+.1f}°     |     {degrees(v):+.1f}°/s".replace(".",","),"#7ff1ca")
+        count=round((s["frames"]-1)*t)
+        history=[(w/2+(j-count+45)*2*k,h-19*k-degrees(state(s,j/max(1,s["frames"]-1))[0])*k*.22) for j in range(max(0,count-90),count+1)]
+        if count: d.line(history,fill="#7ff1ca",width=round(k*2))
     img.save(dest)

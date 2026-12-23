@@ -27,3 +27,7 @@ def balance(s,t):
     yield part('pivot',(0,0,.48),(.52,.52,.48),'copper','cylinder',(1.570796,0,0))
     yield part('lever',(.5*sin(a),0,.48+.5*cos(a)),(.13,.14,1),'ivory','box',(0,a,0))
     yield part('mass',(sin(a),0,.48+cos(a)),(.55,.52,.45),'teal','box',(0,a,0))
+
+def samples(s):
+    return [{'frame':i,'seconds':i/30,'deg':round(degrees(a),4),'deg_s':round(degrees(v),4)}
+            for i,(a,v) in enumerate(trajectory(s['frames'],s.get('angle',24),s.get('damping',3),s.get('gain',24)))]

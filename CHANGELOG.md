@@ -237,3 +237,7 @@ signal flow · pruebas en tests/test_three.py.
 ### Studio 0.13.0-alpha.1 · pendulum-physics
 
 pendulum physics · pruebas en tests/test_three.py.
+
+### Studio 0.13.0-beta.1 · signed-telemetry
+
+signed telemetry · pruebas en tests/test_three.py.

@@ -44,6 +44,9 @@ def run(scene, output):
     subprocess.run([binary,'-b','--factory-startup','--disable-autoexec','-t','4',
                     '--python-exit-code','1','-P',str(Path(__file__).with_name('worker.py').resolve()),
                     '--',str(output)],check=True,timeout=1800,stdout=subprocess.DEVNULL)
+    if scene["kind"]=="balance":
+        from .physics import samples
+        (output/"telemetry.json").write_text(json.dumps(samples(scene)))
     from .overlay import annotate
     for i in range(scene["frames"]):
         src=output/f"{i:05}.png"
