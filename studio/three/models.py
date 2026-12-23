@@ -56,3 +56,9 @@ def flow(s,t):
             distance-=length
 
 BUILD['flow']=flow
+
+def pendulum(s,t):
+    from .physics import balance
+    return balance(s,t)
+
+BUILD['balance']=pendulum

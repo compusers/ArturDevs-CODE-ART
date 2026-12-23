@@ -22,5 +22,10 @@ def pose(s,t):
         if mode=='reveal': pitch=1.57079-.62*smooth((t-.15)/.72)
         span=hypot(s["width"],s["depth"])+.6*s.get("height",2.7)+.6
         target=(0,0,s.get('height',2.7)*.4)
+    if mode=='follow' and s.get('kind')=='balance':
+        from .physics import state
+        a,_=state(s,t)
+        target=(sin(a),0,.48+cos(a))
+        span=3.5
     w,h=size(s)
     return target,(sin(angle)*cos(pitch),-cos(angle)*cos(pitch),sin(pitch)),span*max(w/h,h/w)

@@ -233,3 +233,7 @@ technical overlay · pruebas en tests/test_three.py.
 ### Studio 0.12.0-beta.1 · signal-flow
 
 signal flow · pruebas en tests/test_three.py.
+
+### Studio 0.13.0-alpha.1 · pendulum-physics
+
+pendulum physics · pruebas en tests/test_three.py.

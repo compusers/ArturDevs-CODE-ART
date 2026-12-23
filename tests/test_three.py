@@ -51,3 +51,9 @@ class Technical(unittest.TestCase):
         from studio.three.models import flow
         for i in range(101):
             self.assertEqual(sum(p['name']=='pulse' for p in flow({},i/100)),1)
+
+    def test_stability(self):
+        from studio.three.physics import trajectory
+        self.assertLess(abs(trajectory(180,30,3,24)[-1][0]),.001)
+        self.assertGreater(trajectory(180,30,0,0)[-1][0],1)
+        self.assertEqual(trajectory(2,0,3,24)[1],(0,0))
