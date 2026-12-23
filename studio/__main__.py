@@ -98,6 +98,8 @@ def main():
     sa=sub.add_parser("stock-approve");sa.add_argument("draft",type=Path);sa.add_argument("--assets",type=Path,required=True);sa.add_argument("--format",choices=("horizontal","vertical","square"),required=True);sa.add_argument("--confirm-review",action="store_true");sa.add_argument("--output",type=Path,required=True)
     geo=sub.add_parser("geo-render");geo.add_argument("manifest",type=Path);geo.add_argument("--assets",type=Path,required=True);geo.add_argument("--output",type=Path,required=True);geo.add_argument("--checkpoint-dir",type=Path);geo.add_argument("--budget-seconds",type=int)
     three=sub.add_parser("render-3d");three.add_argument("manifest",type=Path);three.add_argument("--output",type=Path,required=True)
+    three.add_argument("--start",type=int,default=0);three.add_argument("--end",type=int)
+    three.add_argument("--chunk",type=int,default=30);three.add_argument("--frames-only",action="store_true")
     lab=sub.add_parser("lab-3d");lab.add_argument("manifest",type=Path);lab.add_argument("--output",type=Path,required=True)
     args=p.parse_args()
     try:
@@ -106,7 +108,7 @@ def main():
             result=export(load(args.manifest),args.output)
         elif args.command=="render-3d":
             from studio.three.bridge import run
-            result=run(load(args.manifest),args.output)
+            result=run(load(args.manifest),args.output,start=args.start,end=args.end,chunk=args.chunk,assemble=not args.frames_only)
         elif args.command=="stock-import":
             from studio.stock_catalog import register
             result=register(args.file,args.assets,args.catalog,load(args.metadata))

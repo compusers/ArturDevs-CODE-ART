@@ -26,7 +26,7 @@ function rotate(v,i,j,a){let x=v[i],y=v[j];v[i]=x*cos(a)-y*sin(a);v[j]=y*cos(a)+
 function draw(){
  const t=time.value/1000,[parts,[target,dir,span]]=frames[Math.round(t*(frames.length-1))],faces=[];
  $('output').textContent=(t*(s.frames-1)/30).toFixed(2)+' s';
- const zoom=550/(s.rooms?Math.hypot(s.width,s.depth)+s.height*.5||span:5);
+ const zoom=520/(s.rooms?Math.hypot(s.width,s.depth)+(s.height??2.7)*.5:5);
  for(const p of parts){
   const n=p.shape==='box'?4:p.shape==='bolt'?6:20, vertices=[];
   for(let k=0;k<2;k++)for(let j=0;j<n;j++){

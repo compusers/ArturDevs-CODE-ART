@@ -64,3 +64,6 @@ Tras aceptar el núcleo estable, construir interfaz de escritorio separada con b
 | 0.10.0-alpha.5 | Cámara, relieve y extrusión local |
 | 0.10.0-beta.1 | Integración, recuperación, regresión y evidencia candidata |
 La aceptación estable mantiene todos los gates previos; sin fase Windows ni promoción automática.
+
+### 3D local
+0.11 Blender, geometría, cámara y despiece. 0.12 biela, planos, etiquetas y señales. 0.13 péndulo y telemetría. 0.14 laboratorio HTML y recuperación por bloques. Pendientes de producción: simulación general de ensamblajes, CAD, validación visual de navegador y piloto de larga duración Full HD.

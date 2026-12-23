@@ -73,3 +73,27 @@ class Technical(unittest.TestCase):
             dest=Path(tmp)/'lab.html'
             export(dict(kind='model',frames=3,label='</script>'),dest)
             self.assertEqual(dest.read_text().count('</script>'),1)
+
+    def test_cache(self):
+        from studio.three.render import verified,write,sha256
+        from PIL import Image
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            png=root/'00000.png'
+            info=root/'00000.json'
+            Image.new('RGB',(10,10)).save(png)
+            write(info,{})
+            write(root/'00000.ok',[sha256(png),sha256(info)])
+            self.assertTrue(verified(root,0,(10,10)))
+            self.assertFalse(verified(root,0,(11,10)))
+            write(info,{'x':5})
+            self.assertFalse(verified(root,0,(10,10)))
+
+    def test_ranges(self):
+        from studio.three.bridge import run
+        from pathlib import Path
+        from unittest.mock import patch
+        with patch('shutil.which',return_value='blender'):
+            self.assertRaises(ValueError,run,dict(kind='model',frames=5),Path('bad'),start=2,end=1)

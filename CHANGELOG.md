@@ -245,3 +245,7 @@ signed telemetry · pruebas en tests/test_three.py.
 ### Studio 0.14.0-alpha.1 · academy-interactive
 
 academy interactive · pruebas en tests/test_three.py.
+
+### Studio 0.14.0-beta.1 · render-optimization
+
+render optimization · pruebas en tests/test_three.py.

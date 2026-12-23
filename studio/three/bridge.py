@@ -1,8 +1,4 @@
 """Offline scenes. Only our worker runs in Blender. Input is declarative."""
-import json
-import shutil
-import subprocess
-from pathlib import Path
 
 KINDS = {'model','architecture','crank','flow','balance'}
 
@@ -33,22 +29,6 @@ def validate(scene):
         if key in scene: scalar(scene[key],lo,hi)
     return scene
 
-def run(scene, output):
-    validate(scene)
-    binary = shutil.which('blender')
-    if not binary:
-        raise ValueError('install Blender 4.3')
-    output = output.resolve()
-    output.mkdir(parents=True, exist_ok=False)
-    (output/'scene.json').write_text(json.dumps(scene))
-    subprocess.run([binary,'-b','--factory-startup','--disable-autoexec','-t','4',
-                    '--python-exit-code','1','-P',str(Path(__file__).with_name('worker.py').resolve()),
-                    '--',str(output)],check=True,timeout=1800,stdout=subprocess.DEVNULL)
-    if scene["kind"]=="balance":
-        from .physics import samples
-        (output/"telemetry.json").write_text(json.dumps(samples(scene)))
-    from .overlay import annotate
-    for i in range(scene["frames"]):
-        src=output/f"{i:05}.png"
-        annotate(src,src,scene,json.loads(src.with_suffix(".json").read_text()),i/max(1,scene["frames"]-1))
-    return {'directory':str(output),'frames':scene['frames']}
+def run(scene,output,**options):
+    from .render import render
+    return render(validate(scene),output,**options)

@@ -55,7 +55,9 @@ def draw(p):
 from studio.three.camera import pose,size
 scene.render.resolution_x,scene.render.resolution_y=size(spec)
 scene.camera.data.type="ORTHO"
-for i in range(spec['frames']):
+scene.cycles.samples={"draft":4,"hd":12,"full":24}[spec.get("quality","draft")]
+scene.cycles.seed=0
+for i in map(int,sys.argv[sys.argv.index("--")+2:]):
     scene.frame_set(i)
     t=i/max(1,spec['frames']-1)
     for ob in objects.values():

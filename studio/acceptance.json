@@ -1,5 +1,5 @@
 {
-  "version": "0.14.0-alpha.1",
+  "version": "0.14.0-beta.1",
   "stable_approved": false,
   "criteria": {
     "regression": {
@@ -257,6 +257,14 @@
     "stock_geo_integration": {
       "status": "passed",
       "evidence": "5 integration cases: real rotated MP4, restricted Google policy, transition credits, interrupted geographic render and verified checkpoint reuse, acoustic onsets, invalid untracked cache. Full-Hd real-data pilot catalog import, dual EDL preflight and horizontal project-run completed."
+    },
+    "technical_3d": {
+      "status": "passed",
+      "evidence": "13 unit tests, 5 local Cycles smoke scenes, corrupted frame rebuilt with identical MP4 digest, 150-frame plan, Node canvas stub."
+    },
+    "technical_3d_production": {
+      "status": "pending",
+      "evidence": "Browser visual review and sustained Full HD render pending."
     }
   }
 }
